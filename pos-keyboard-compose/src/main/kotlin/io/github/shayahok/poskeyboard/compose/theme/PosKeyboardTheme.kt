@@ -200,6 +200,8 @@ public object PosKeyboardDefaults {
         icons = icons
     )
 
+    public fun lightTheme(): PosKeyboardTheme = theme(colors = lightColors())
+
     public fun darkTheme(): PosKeyboardTheme = theme(colors = darkColors())
 
     public fun highContrastTheme(): PosKeyboardTheme = theme(colors = highContrastColors())

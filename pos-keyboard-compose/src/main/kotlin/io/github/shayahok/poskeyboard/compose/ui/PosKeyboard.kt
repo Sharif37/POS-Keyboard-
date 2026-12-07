@@ -3,10 +3,7 @@ package io.github.shayahok.poskeyboard.compose.ui
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.Dp
 import io.github.shayahok.poskeyboard.compose.controller.PosKeyboardController
@@ -115,41 +112,11 @@ private fun StandaloneKeyboard(
         )
         KeyboardType.CUSTOM -> {
             require(customLayout != null) { "KeyboardType.CUSTOM requires a customLayout." }
-            // Public CustomKeyboard is introduced with the layout DSL; reuse the renderer here.
-            StandaloneCustom(customLayout, modifier, config, theme, keyboardHeight, maxKeyboardWidth, keyContent, onKeyEvent)
-        }
-    }
-}
-
-@Composable
-private fun StandaloneCustom(
-    layout: KeyboardLayout,
-    modifier: Modifier,
-    config: KeyboardConfig,
-    theme: PosKeyboardTheme,
-    keyboardHeight: Dp,
-    maxKeyboardWidth: Dp,
-    keyContent: (@Composable (KeyDefinition, KeyVisualState, defaultContent: @Composable () -> Unit) -> Unit)?,
-    onKeyEvent: (PosKeyEvent) -> Unit
-) {
-    androidx.compose.runtime.key(layout) {
-        var pageId by rememberSaveable { mutableStateOf(layout.initialPageId) }
-        KeyboardGridRenderer(
-            page = layout.pageOrDefault(pageId),
-            theme = theme,
-            triggerMode = config.triggerMode,
-            hapticFeedbackEnabled = config.hapticFeedbackEnabled,
-            repeatInitialDelayMs = config.backspaceRepeatInitialDelayMs,
-            repeatIntervalMs = config.backspaceRepeatIntervalMs,
-            shiftState = io.github.shayahok.poskeyboard.core.state.ShiftState.OFF,
-            isNumericStyle = true,
-            keyboardHeight = keyboardHeight,
-            maxKeyboardWidth = maxKeyboardWidth,
-            modifier = modifier,
-            keyContent = keyContent
-        ) { key, action, _ ->
-            if (action is io.github.shayahok.poskeyboard.core.model.KeyAction.SwitchPage) pageId = action.pageId
-            action.toPosKeyEvent(key.id)?.let(onKeyEvent)
+            CustomKeyboard(
+                customLayout, modifier, config.triggerMode, config.hapticFeedbackEnabled,
+                config.backspaceRepeatInitialDelayMs, config.backspaceRepeatIntervalMs,
+                theme, keyboardHeight, maxKeyboardWidth, keyContent, onKeyEvent
+            )
         }
     }
 }
