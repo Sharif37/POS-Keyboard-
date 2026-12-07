@@ -47,7 +47,7 @@ dependencies {
 }
 ```
 
-> `0.1.0` is not on Maven Central yet. Until it is, use `./gradlew publishToMavenLocal` or include the modules directly.
+`pos-keyboard-core` is pulled in transitively.
 
 ## Quick start (5 lines)
 
