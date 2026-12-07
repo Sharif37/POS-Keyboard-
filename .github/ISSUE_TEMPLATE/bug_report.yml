@@ -1,0 +1,38 @@
+name: Bug report
+description: Something does not work as documented
+labels: [bug]
+body:
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: Describe the problem and what you expected instead.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce
+      description: Minimal code or steps. Mention keyboard type, presentation mode and field type.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: POSKeyBoard version
+      placeholder: 0.1.0
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Device, Android version and Compose BOM
+      placeholder: Pixel 7, Android 15 (API 35), BOM 2026.06.00
+    validations:
+      required: true
+  - type: checkboxes
+    id: ime
+    attributes:
+      label: System keyboard
+      options:
+        - label: The Android system keyboard appeared unexpectedly

@@ -15,27 +15,37 @@ public object QwertyLayoutFactory {
 
     /** Page id of the letters page. */
     public const val PAGE_ALPHA: String = "alpha"
+
     /** Page id of the primary symbols page (`?123`). */
     public const val PAGE_SYMBOLS_PRIMARY: String = "symbols_primary"
+
     /** Page id of the secondary symbols page (`#+=`). */
     public const val PAGE_SYMBOLS_SECONDARY: String = "symbols_secondary"
 
     /** Key id of the Shift key. */
     public const val KEY_SHIFT: String = "key_shift"
+
     /** Key id of the Space bar. */
     public const val KEY_SPACE: String = "key_space"
+
     /** Key id of the Backspace key. */
     public const val KEY_BACKSPACE: String = NumericLayoutFactory.KEY_BACKSPACE
+
     /** Key id of the submit key. */
     public const val KEY_SUBMIT: String = NumericLayoutFactory.KEY_SUBMIT
+
     /** Key id of the Hide-keyboard key. */
     public const val KEY_HIDE: String = NumericLayoutFactory.KEY_HIDE
+
     /** Key id of the key switching to the primary symbols page. */
     public const val KEY_TO_SYMBOLS: String = "key_to_symbols"
+
     /** Key id of the key switching to the secondary symbols page. */
     public const val KEY_TO_SECONDARY: String = "key_to_secondary"
+
     /** Key id of the key switching back to letters. */
     public const val KEY_TO_ALPHA: String = "key_to_alpha"
+
     /** Key id of the key switching to the primary symbols page. */
     public const val KEY_TO_PRIMARY: String = "key_to_primary"
 
@@ -69,8 +79,12 @@ public object DefaultEnglishQwertyLayoutProvider : QwertyLayoutProvider {
 
         val backspace = vis(
             KeyDefinition(
-                QwertyLayoutFactory.KEY_BACKSPACE, "⌫", KeyAction.Backspace, KeyRole.BACKSPACE,
-                weight = 1.5f, contentDescription = "Backspace"
+                QwertyLayoutFactory.KEY_BACKSPACE,
+                "⌫",
+                KeyAction.Backspace,
+                KeyRole.BACKSPACE,
+                weight = 1.5f,
+                contentDescription = "Backspace"
             )
         )
         fun switchKey(id: String, label: String, page: String, desc: String, weight: Float = 1.5f) = vis(
@@ -80,21 +94,32 @@ public object DefaultEnglishQwertyLayoutProvider : QwertyLayoutProvider {
         val period = vis(KeyDefinition("key_period", ".", KeyAction.InsertText("."), contentDescription = "Period"))
         val space = vis(
             KeyDefinition(
-                QwertyLayoutFactory.KEY_SPACE, "space", KeyAction.Space, KeyRole.SPACE,
-                weight = 4f, contentDescription = "Space"
+                QwertyLayoutFactory.KEY_SPACE,
+                "space",
+                KeyAction.Space,
+                KeyRole.SPACE,
+                weight = 4f,
+                contentDescription = "Space"
             )
         )
         val submit = vis(
             KeyDefinition(
-                QwertyLayoutFactory.KEY_SUBMIT, config.submitLabel, KeyAction.Submit, KeyRole.SUBMIT,
-                weight = 1.8f, contentDescription = config.submitLabel
+                QwertyLayoutFactory.KEY_SUBMIT,
+                config.submitLabel,
+                KeyAction.Submit,
+                KeyRole.SUBMIT,
+                weight = 1.8f,
+                contentDescription = config.submitLabel
             )
         )
         val hideKey = if (config.showHideKey) {
             listOf(
                 vis(
                     KeyDefinition(
-                        QwertyLayoutFactory.KEY_HIDE, "⌄", KeyAction.HideKeyboard, KeyRole.HIDE_KEYBOARD,
+                        QwertyLayoutFactory.KEY_HIDE,
+                        "⌄",
+                        KeyAction.HideKeyboard,
+                        KeyRole.HIDE_KEYBOARD,
                         contentDescription = "Hide keyboard"
                     )
                 )
@@ -103,8 +128,7 @@ public object DefaultEnglishQwertyLayoutProvider : QwertyLayoutProvider {
             emptyList()
         }
 
-        fun bottomRow(modeKey: KeyDefinition) =
-            KeyboardRow(listOf(modeKey) + hideKey + listOf(comma, space, period, submit))
+        fun bottomRow(modeKey: KeyDefinition) = KeyboardRow(listOf(modeKey) + hideKey + listOf(comma, space, period, submit))
 
         val numberRow = KeyboardRow("1234567890".map(::digit))
         val alphaRows = buildList {
@@ -116,8 +140,12 @@ public object DefaultEnglishQwertyLayoutProvider : QwertyLayoutProvider {
                     listOf(
                         vis(
                             KeyDefinition(
-                                QwertyLayoutFactory.KEY_SHIFT, "⇧", KeyAction.ToggleShift, KeyRole.SHIFT,
-                                weight = 1.5f, contentDescription = "Shift"
+                                QwertyLayoutFactory.KEY_SHIFT,
+                                "⇧",
+                                KeyAction.ToggleShift,
+                                KeyRole.SHIFT,
+                                weight = 1.5f,
+                                contentDescription = "Shift"
                             )
                         )
                     ) + "zxcvbnm".map(::letter) + backspace

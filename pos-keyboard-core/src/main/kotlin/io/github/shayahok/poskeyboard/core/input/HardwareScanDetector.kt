@@ -43,6 +43,7 @@ public class HardwareScanDetector(
     /** Handles a terminator key at [timeMs] and resets the buffer. */
     public fun onTerminator(timeMs: Long): HardwareScanResult {
         val isScan = buffer.length >= minLength && timeMs - lastTimeMs <= interKeyTimeoutMs
+
         /** The scanned code, without terminator. */
         val code = buffer.toString()
         buffer.setLength(0)

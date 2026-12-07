@@ -54,6 +54,7 @@ import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 
 @Composable
+@Suppress("CyclomaticComplexMethod", "LongMethod", "ComplexCondition")
 internal fun PosKeyButton(
     key: KeyDefinition,
     theme: PosKeyboardTheme,
@@ -331,16 +332,25 @@ private fun resolveKeyBackgroundColor(
     if (isToggled) return theme.colors.shiftActiveBackground
     return when (role) {
         KeyRole.CHARACTER, KeyRole.SPACE -> {
-            if (isPressed) theme.colors.characterKeyPressedBackground
-            else theme.colors.characterKeyBackground
+            if (isPressed) {
+                theme.colors.characterKeyPressedBackground
+            } else {
+                theme.colors.characterKeyBackground
+            }
         }
         KeyRole.SUBMIT -> {
-            if (isPressed) theme.colors.submitKeyPressedBackground
-            else theme.colors.submitKeyBackground
+            if (isPressed) {
+                theme.colors.submitKeyPressedBackground
+            } else {
+                theme.colors.submitKeyBackground
+            }
         }
         KeyRole.CLEAR -> {
-            if (isPressed) theme.colors.clearKeyPressedBackground
-            else theme.colors.clearKeyBackground
+            if (isPressed) {
+                theme.colors.clearKeyPressedBackground
+            } else {
+                theme.colors.clearKeyBackground
+            }
         }
         KeyRole.BACKSPACE,
         KeyRole.SHIFT,
@@ -348,18 +358,16 @@ private fun resolveKeyBackgroundColor(
         KeyRole.HIDE_KEYBOARD,
         KeyRole.CUSTOM,
         KeyRole.SPACER -> {
-            if (isPressed) theme.colors.functionKeyPressedBackground
-            else theme.colors.functionKeyBackground
+            if (isPressed) {
+                theme.colors.functionKeyPressedBackground
+            } else {
+                theme.colors.functionKeyBackground
+            }
         }
     }
 }
 
-private fun resolveKeyContentColor(
-    role: KeyRole,
-    isEnabled: Boolean,
-    isToggled: Boolean,
-    theme: PosKeyboardTheme
-): Color {
+private fun resolveKeyContentColor(role: KeyRole, isEnabled: Boolean, isToggled: Boolean, theme: PosKeyboardTheme): Color {
     if (!isEnabled) return theme.colors.disabledKeyContent
     if (isToggled) return theme.colors.shiftActiveContent
     return when (role) {
@@ -375,11 +383,7 @@ private fun resolveKeyContentColor(
     }
 }
 
-private fun resolveKeyTextStyle(
-    role: KeyRole,
-    isNumericStyle: Boolean,
-    theme: PosKeyboardTheme
-): TextStyle = when (role) {
+private fun resolveKeyTextStyle(role: KeyRole, isNumericStyle: Boolean, theme: PosKeyboardTheme): TextStyle = when (role) {
     KeyRole.CHARACTER -> if (isNumericStyle) theme.typography.numericKey else theme.typography.characterKey
     KeyRole.SUBMIT -> theme.typography.submitKey
     KeyRole.SPACE,

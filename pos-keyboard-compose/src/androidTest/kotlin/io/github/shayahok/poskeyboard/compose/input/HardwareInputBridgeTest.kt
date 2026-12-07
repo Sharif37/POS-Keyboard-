@@ -55,9 +55,14 @@ class HardwareInputBridgeTest {
         rule.onNodeWithTag("f").performKeyInput {
             code.forEach { c ->
                 val k = digitKeys[c - '0']
-                keyDown(k); advanceEventTime(1); keyUp(k); advanceEventTime(gapMs)
+                keyDown(k)
+                advanceEventTime(1)
+                keyUp(k)
+                advanceEventTime(gapMs)
             }
-            keyDown(Key.Enter); advanceEventTime(1); keyUp(Key.Enter)
+            keyDown(Key.Enter)
+            advanceEventTime(1)
+            keyUp(Key.Enter)
         }
         rule.waitForIdle()
     }
@@ -83,9 +88,14 @@ class HardwareInputBridgeTest {
     fun numpadEnterTerminatesScan() {
         rule.onNodeWithTag("f").performKeyInput {
             "55555".forEach { c ->
-                keyDown(digitKeys[c - '0']); advanceEventTime(1); keyUp(digitKeys[c - '0']); advanceEventTime(5)
+                keyDown(digitKeys[c - '0'])
+                advanceEventTime(1)
+                keyUp(digitKeys[c - '0'])
+                advanceEventTime(5)
             }
-            keyDown(Key.NumPadEnter); advanceEventTime(1); keyUp(Key.NumPadEnter)
+            keyDown(Key.NumPadEnter)
+            advanceEventTime(1)
+            keyUp(Key.NumPadEnter)
         }
         rule.waitForIdle()
         assertEquals(listOf("55555"), scans)
@@ -102,9 +112,16 @@ class HardwareInputBridgeTest {
     @Test
     fun physicalBackspaceAndArrowNavigation_workAlongsideInAppKeys() {
         rule.onNodeWithTag("f").performKeyInput {
-            listOf(Key.One, Key.Two, Key.Three).forEach { keyDown(it); keyUp(it); advanceEventTime(300) }
-            keyDown(Key.DirectionLeft); keyUp(Key.DirectionLeft); advanceEventTime(300)
-            keyDown(Key.Backspace); keyUp(Key.Backspace)
+            listOf(Key.One, Key.Two, Key.Three).forEach {
+                keyDown(it)
+                keyUp(it)
+                advanceEventTime(300)
+            }
+            keyDown(Key.DirectionLeft)
+            keyUp(Key.DirectionLeft)
+            advanceEventTime(300)
+            keyDown(Key.Backspace)
+            keyUp(Key.Backspace)
         }
         rule.waitForIdle()
         assertEquals("13", state.text.toString())
@@ -116,7 +133,8 @@ class HardwareInputBridgeTest {
             assertEquals(TextRange(2), state.selection)
         }
         rule.onNodeWithTag("f").performKeyInput {
-            keyDown(Key.DirectionRight); keyUp(Key.DirectionRight)
+            keyDown(Key.DirectionRight)
+            keyUp(Key.DirectionRight)
         }
         rule.runOnIdle { assertEquals(TextRange(3), state.selection) }
         assertEquals(emptyList<String>(), scans)

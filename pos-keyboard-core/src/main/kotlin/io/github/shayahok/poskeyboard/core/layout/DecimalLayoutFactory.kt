@@ -17,16 +17,22 @@ public object DecimalLayoutFactory {
 
     /** Id of the single page of this layout. */
     public const val PAGE_ID: String = "decimal_main"
+
     /** Key id of the decimal separator key. */
     public const val KEY_SEPARATOR: String = "key_decimal"
+
     /** Key id of the Backspace key. */
     public const val KEY_BACKSPACE: String = NumericLayoutFactory.KEY_BACKSPACE
+
     /** Key id of the Clear key. */
     public const val KEY_CLEAR: String = NumericLayoutFactory.KEY_CLEAR
+
     /** Key id of the Hide-keyboard key. */
     public const val KEY_HIDE: String = NumericLayoutFactory.KEY_HIDE
+
     /** Key id of the submit key. */
     public const val KEY_SUBMIT: String = NumericLayoutFactory.KEY_SUBMIT
+
     /** Key id of the `00` key. */
     public const val KEY_DOUBLE_ZERO: String = NumericLayoutFactory.KEY_DOUBLE_ZERO
 
@@ -124,8 +130,7 @@ public object DecimalLayoutFactory {
         return KeyboardLayout(id = "decimal", pages = listOf(KeyboardPage(PAGE_ID, rows)))
     }
 
-    private fun digit(d: String, hidden: Set<String>) =
-        key(hidden, KeyDefinition("key_$d", d, KeyAction.InsertText(d), KeyRole.CHARACTER))
+    private fun digit(d: String, hidden: Set<String>) = key(hidden, KeyDefinition("key_$d", d, KeyAction.InsertText(d), KeyRole.CHARACTER))
 
     private fun spacer(id: String) = KeyDefinition(
         id = id,
@@ -136,10 +141,9 @@ public object DecimalLayoutFactory {
         isEnabled = false
     )
 
-    private fun key(hidden: Set<String>, key: KeyDefinition): KeyDefinition =
-        if (key.id in hidden) {
-            key.copy(action = KeyAction.None, role = KeyRole.SPACER, isVisible = false, isEnabled = false)
-        } else {
-            key
-        }
+    private fun key(hidden: Set<String>, key: KeyDefinition): KeyDefinition = if (key.id in hidden) {
+        key.copy(action = KeyAction.None, role = KeyRole.SPACER, isVisible = false, isEnabled = false)
+    } else {
+        key
+    }
 }

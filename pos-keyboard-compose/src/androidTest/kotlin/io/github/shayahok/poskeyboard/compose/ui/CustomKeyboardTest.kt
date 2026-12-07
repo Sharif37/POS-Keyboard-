@@ -29,9 +29,21 @@ class CustomKeyboardTest {
 
     private val tender = keyboardLayout("cash_tender") {
         page("main") {
-            row { key("1"); key("2"); customKey("exact", "EXACT", "EXACT_TENDER", weight = 2f) }
-            row { key("4"); key("5", isEnabled = false); customKey("cash_10", "$10", "QUICK_CASH", "10") }
-            row { key("7"); key("8", isVisible = false); submitKey("PAY") }
+            row {
+                key("1")
+                key("2")
+                customKey("exact", "EXACT", "EXACT_TENDER", weight = 2f)
+            }
+            row {
+                key("4")
+                key("5", isEnabled = false)
+                customKey("cash_10", "$10", "QUICK_CASH", "10")
+            }
+            row {
+                key("7")
+                key("8", isVisible = false)
+                submitKey("PAY")
+            }
         }
     }
 
@@ -101,8 +113,18 @@ class CustomKeyboardTest {
     @Test
     fun pageKey_switchesPages() {
         val layout = keyboardLayout("pages") {
-            page("a") { row { key("x"); pageKey("go", "NEXT", "b") } }
-            page("b") { row { key("y"); pageKey("back", "PREV", "a") } }
+            page("a") {
+                row {
+                    key("x")
+                    pageKey("go", "NEXT", "b")
+                }
+            }
+            page("b") {
+                row {
+                    key("y")
+                    pageKey("back", "PREV", "a")
+                }
+            }
         }
         rule.setContent { CustomKeyboard(layout, onKeyEvent = { events.add(it) }) }
         rule.onNodeWithText("x").assertIsDisplayed()

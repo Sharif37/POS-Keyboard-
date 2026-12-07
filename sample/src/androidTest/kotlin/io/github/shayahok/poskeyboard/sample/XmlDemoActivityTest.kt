@@ -30,16 +30,24 @@ class XmlDemoActivityTest {
         rule.runOnUiThread { quantity.requestFocus() }
         rule.waitForIdle()
         key("DONE").assertIsDisplayed()
-        key("4").performClick(); key("2").performClick()
+        key("4").performClick()
+        key("2").performClick()
         rule.runOnIdle { assertEquals("42", quantity.text.toString()) }
 
         rule.runOnUiThread { price.requestFocus() }
         rule.waitForIdle()
         key("Decimal point").assertIsDisplayed()
-        key("9").performClick(); key("Decimal point").performClick(); key("5").performClick(); key("Decimal point").performClick()
+        key("9").performClick()
+        key("Decimal point").performClick()
+        key("5").performClick()
+        key("Decimal point").performClick()
         rule.runOnIdle { assertEquals("9.5", price.text.toString()) }
 
         val end = System.currentTimeMillis() + 1000
-        while (System.currentTimeMillis() < end) { rule.waitForIdle(); assertFalse(imeVisible()); Thread.sleep(100) }
+        while (System.currentTimeMillis() < end) {
+            rule.waitForIdle()
+            assertFalse(imeVisible())
+            Thread.sleep(100)
+        }
     }
 }

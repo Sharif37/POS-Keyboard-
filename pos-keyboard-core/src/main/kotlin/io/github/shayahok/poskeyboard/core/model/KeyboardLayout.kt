@@ -39,14 +39,12 @@ public data class KeyDefinition(
     /**
      * Resolves the display label for the given [shifted] state.
      */
-    public fun resolveLabel(shifted: Boolean): String =
-        if (shifted && shiftedLabel != null) shiftedLabel else primaryLabel
+    public fun resolveLabel(shifted: Boolean): String = if (shifted && shiftedLabel != null) shiftedLabel else primaryLabel
 
     /**
      * Resolves the action for the given [shifted] state.
      */
-    public fun resolveAction(shifted: Boolean): KeyAction =
-        if (shifted && shiftedAction != null) shiftedAction else action
+    public fun resolveAction(shifted: Boolean): KeyAction = if (shifted && shiftedAction != null) shiftedAction else action
 }
 
 /**
@@ -98,7 +96,6 @@ public data class KeyboardLayout(
     /**
      * Returns the [KeyboardPage] matching [pageId], or the initial page if not found.
      */
-    public fun pageOrDefault(pageId: String?): KeyboardPage =
-        pages.firstOrNull { it.id == pageId }
-            ?: pages.first { it.id == initialPageId }
+    public fun pageOrDefault(pageId: String?): KeyboardPage = pages.firstOrNull { it.id == pageId }
+        ?: pages.first { it.id == initialPageId }
 }

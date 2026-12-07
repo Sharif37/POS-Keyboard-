@@ -66,12 +66,27 @@ fun PlaygroundScenario() {
                     FilterChip(selected = theme == t, onClick = { theme = t }, label = { Text(t) }, modifier = Modifier.testTag("theme_$t"))
                 }
             }
-            PosKeyboardField(rememberTextFieldState(), KeyboardType.NUMERIC, Modifier.fillMaxWidth().testTag("pg_pin"), isMasked = true, placeholder = { Text("PIN") })
             PosKeyboardField(
-                rememberTextFieldState(), KeyboardType.DECIMAL, Modifier.fillMaxWidth().testTag("pg_price"),
-                decimalConfig = DecimalConfig(), placeholder = { Text("Price") }
+                rememberTextFieldState(),
+                KeyboardType.NUMERIC,
+                Modifier.fillMaxWidth().testTag(
+                    "pg_pin"
+                ),
+                isMasked = true,
+                placeholder = {
+                    Text("PIN")
+                }
             )
-            PosKeyboardField(rememberTextFieldState(), KeyboardType.QWERTY, Modifier.fillMaxWidth().testTag("pg_note"), placeholder = { Text("Order note") })
+            PosKeyboardField(
+                rememberTextFieldState(),
+                KeyboardType.DECIMAL,
+                Modifier.fillMaxWidth().testTag("pg_price"),
+                decimalConfig = DecimalConfig(),
+                placeholder = { Text("Price") }
+            )
+            PosKeyboardField(rememberTextFieldState(), KeyboardType.QWERTY, Modifier.fillMaxWidth().testTag("pg_note"), placeholder = {
+                Text("Order note")
+            })
             val sku = rememberTextFieldState()
             Material3SkuField(sku, Modifier.fillMaxWidth().testTag("pg_sku"))
             Button(

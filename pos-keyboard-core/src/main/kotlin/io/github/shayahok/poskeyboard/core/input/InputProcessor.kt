@@ -31,20 +31,14 @@ public sealed interface TextEditResult {
  * Supports insertion at the caret, selection replacement, Backspace (collapsed and ranged,
  * surrogate-pair safe) and Clear, enforcing [InputConstraints] and an optional [DecimalConfig].
  */
-public class InputProcessor(
-    private val constraints: InputConstraints = InputConstraints()
-) {
+public class InputProcessor(private val constraints: InputConstraints = InputConstraints()) {
 
     /**
      * Applies [action] to [snapshot]. When [decimalConfig] is non-null the candidate text is also
      * validated with a [DecimalValidator] and a leading separator is prefixed with `0` if
      * [DecimalConfig.autoPrefixLeadingZero] is enabled.
      */
-    public fun apply(
-        snapshot: TextSnapshot,
-        action: KeyAction,
-        decimalConfig: DecimalConfig? = null
-    ): TextEditResult = when (action) {
+    public fun apply(snapshot: TextSnapshot, action: KeyAction, decimalConfig: DecimalConfig? = null): TextEditResult = when (action) {
         is KeyAction.InsertText -> insert(snapshot, action.text, decimalConfig)
         KeyAction.Space -> insert(snapshot, " ", decimalConfig)
         KeyAction.Backspace -> backspace(snapshot)

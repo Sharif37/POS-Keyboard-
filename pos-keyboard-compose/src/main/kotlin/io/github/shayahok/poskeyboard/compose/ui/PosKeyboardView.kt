@@ -31,11 +31,8 @@ import io.github.shayahok.poskeyboard.core.state.TextSnapshot
  * View-system entry point: drop it into an XML layout and call [attachTo] to drive a classic
  * [EditText] with the in-app keyboard. The view is invisible (zero height) while the keyboard is hidden.
  */
-public class PosKeyboardView @JvmOverloads constructor(
-    context: Context,
-    attrs: AttributeSet? = null,
-    defStyleAttr: Int = 0
-) : AbstractComposeView(context, attrs, defStyleAttr) {
+public class PosKeyboardView @JvmOverloads constructor(context: Context, attrs: AttributeSet? = null, defStyleAttr: Int = 0) :
+    AbstractComposeView(context, attrs, defStyleAttr) {
 
     private val controller = PosKeyboardController()
     private var themeState by mutableStateOf<PosKeyboardTheme?>(null)
@@ -67,12 +64,16 @@ public class PosKeyboardView @JvmOverloads constructor(
     /** Theme override; defaults to [PosKeyboardDefaults.theme]. */
     public var theme: PosKeyboardTheme?
         get() = themeState
-        set(value) { themeState = value }
+        set(value) {
+            themeState = value
+        }
 
     /** Receives every key event. */
     public var onKeyEvent: ((PosKeyEvent) -> Unit)?
         get() = eventListener
-        set(value) { eventListener = value }
+        set(value) {
+            eventListener = value
+        }
 
     /**
      * Drives [editText] with this keyboard: disables the system keyboard for it

@@ -7,7 +7,10 @@ import org.junit.Test
 class HardwareScanDetectorTest {
     private fun burst(d: HardwareScanDetector, code: String, gap: Long, start: Long = 0L): Long {
         var t = start
-        code.forEach { d.onCharacter(it.toString(), t); t += gap }
+        code.forEach {
+            d.onCharacter(it.toString(), t)
+            t += gap
+        }
         return t - gap
     }
 
@@ -34,7 +37,8 @@ class HardwareScanDetectorTest {
 
     @Test fun `too short burst is not a scan and buffer resets`() {
         val d = HardwareScanDetector(minLength = 4)
-        d.onCharacter("1", 0); d.onCharacter("2", 5)
+        d.onCharacter("1", 0)
+        d.onCharacter("2", 5)
         assertEquals(HardwareScanResult.NotAScan, d.onTerminator(10))
         val last = burst(d, "ABCDEF", gap = 5, start = 20)
         assertEquals(HardwareScanResult.Scan("ABCDEF"), d.onTerminator(last + 5))

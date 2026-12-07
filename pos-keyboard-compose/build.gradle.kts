@@ -1,4 +1,9 @@
+import com.vanniktech.maven.publish.AndroidSingleVariantLibrary
+import com.vanniktech.maven.publish.JavadocJar
+import com.vanniktech.maven.publish.SourcesJar
+
 plugins {
+    alias(libs.plugins.vanniktech.publish)
     alias(libs.plugins.dokka)
     alias(libs.plugins.android.library)
     alias(libs.plugins.kotlin.compose)
@@ -32,11 +37,12 @@ kotlin {
 dependencies {
     api(project(":pos-keyboard-core"))
 
-    implementation(platform(libs.androidx.compose.bom))
+    // These types appear in the public API, so consumers need them on their compile classpath.
+    api(platform(libs.androidx.compose.bom))
+    api(libs.androidx.compose.foundation)
+    api(libs.androidx.compose.ui)
+    api(libs.androidx.compose.ui.graphics)
     implementation(libs.androidx.compose.animation)
-    implementation(libs.androidx.compose.foundation)
-    implementation(libs.androidx.compose.ui)
-    implementation(libs.androidx.compose.ui.graphics)
     implementation(libs.androidx.compose.ui.tooling.preview)
 
     testImplementation(libs.junit)
@@ -66,5 +72,20 @@ dokka {
                 suppress.set(true)
             }
         }
+    }
+}
+
+mavenPublishing {
+    configure(
+        AndroidSingleVariantLibrary(
+            variant = "release",
+            sourcesJar = SourcesJar.Sources(),
+            javadocJar = JavadocJar.Dokka("dokkaGeneratePublicationHtml")
+        )
+    )
+    publishToMavenCentral(automaticRelease = true)
+    // Signing is enabled whenever a key is supplied (CI release); local publishToMavenLocal works unsigned.
+    if (providers.gradleProperty("signingInMemoryKey").isPresent) {
+        signAllPublications()
     }
 }

@@ -6,7 +6,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.SemanticsActions
@@ -64,12 +63,18 @@ class PosKeyboardSwitchingTest {
             Column {
                 PosKeyboardField(pin, KeyboardType.NUMERIC, Modifier.testTag("pin"), controller, isMasked = true)
                 PosKeyboardField(
-                    rememberTextFieldState(), KeyboardType.DECIMAL, Modifier.testTag("price"), controller,
+                    rememberTextFieldState(),
+                    KeyboardType.DECIMAL,
+                    Modifier.testTag("price"),
+                    controller,
                     decimalConfig = DecimalConfig(decimalSeparator = ',')
                 )
                 PosKeyboardField(rememberTextFieldState(), KeyboardType.QWERTY, Modifier.testTag("name"), controller)
                 PosKeyboardField(
-                    rememberTextFieldState(), KeyboardType.CUSTOM, Modifier.testTag("tender"), controller,
+                    rememberTextFieldState(),
+                    KeyboardType.CUSTOM,
+                    Modifier.testTag("tender"),
+                    controller,
                     customLayout = tender
                 )
                 if (controller.isVisible) {
@@ -82,24 +87,29 @@ class PosKeyboardSwitchingTest {
     @Test
     fun focusAcrossFields_switchesVisibleLayout_withoutSystemIme() {
         setForm()
-        rule.onNodeWithTag("pin").performClick(); rule.waitForIdle()
+        rule.onNodeWithTag("pin").performClick()
+        rule.waitForIdle()
         rule.onNodeWithText("DONE").assertIsDisplayed()
         rule.onNodeWithText(",").assertDoesNotExist()
         rule.onNodeWithText("q").assertDoesNotExist()
         assertFalse(imeVisible())
 
-        rule.onNodeWithTag("price").performClick(); rule.waitForIdle()
+        rule.onNodeWithTag("price").performClick()
+        rule.waitForIdle()
         rule.onNodeWithText(",").assertIsDisplayed()
 
-        rule.onNodeWithTag("name").performClick(); rule.waitForIdle()
+        rule.onNodeWithTag("name").performClick()
+        rule.waitForIdle()
         rule.onNodeWithText("q").assertIsDisplayed()
         rule.onNodeWithText("?123").assertIsDisplayed()
 
-        rule.onNodeWithTag("tender").performClick(); rule.waitForIdle()
+        rule.onNodeWithTag("tender").performClick()
+        rule.waitForIdle()
         rule.onNodeWithText("EXACT").assertIsDisplayed()
         rule.onNodeWithText("q").assertDoesNotExist()
 
-        rule.onNodeWithTag("pin").performClick(); rule.waitForIdle()
+        rule.onNodeWithTag("pin").performClick()
+        rule.waitForIdle()
         rule.onNodeWithText("DONE").assertIsDisplayed()
         assertEquals(KeyboardType.NUMERIC, controller.currentType)
         assertFalse(imeVisible())
@@ -108,11 +118,14 @@ class PosKeyboardSwitchingTest {
     @Test
     fun shiftIsResetWhenFocusMovesToAnotherField() {
         setForm()
-        rule.onNodeWithTag("name").performClick(); rule.waitForIdle()
+        rule.onNodeWithTag("name").performClick()
+        rule.waitForIdle()
         rule.onNodeWithContentDescription("Shift").performClick()
         rule.runOnIdle { assertTrue(controller.shiftState != io.github.shayahok.poskeyboard.core.state.ShiftState.OFF) }
-        rule.onNodeWithTag("pin").performClick(); rule.waitForIdle()
-        rule.onNodeWithTag("name").performClick(); rule.waitForIdle()
+        rule.onNodeWithTag("pin").performClick()
+        rule.waitForIdle()
+        rule.onNodeWithTag("name").performClick()
+        rule.waitForIdle()
         rule.runOnIdle {
             assertEquals(io.github.shayahok.poskeyboard.core.state.ShiftState.OFF, controller.shiftState)
         }
@@ -121,10 +134,16 @@ class PosKeyboardSwitchingTest {
     @Test
     fun everyKeyExposesButtonRole_andMinimumTouchTarget() {
         setForm()
-        rule.onNodeWithTag("name").performClick(); rule.waitForIdle()
-        val nodes = rule.onAllNodes(hasClickAction().and(SemanticsMatcher("is key") {
-            it.config.getOrNull(SemanticsProperties.Role) != null || it.config.getOrNull(SemanticsProperties.ContentDescription) != null
-        })).fetchSemanticsNodes()
+        rule.onNodeWithTag("name").performClick()
+        rule.waitForIdle()
+        val nodes = rule.onAllNodes(
+            hasClickAction().and(
+                SemanticsMatcher("is key") {
+                    it.config.getOrNull(SemanticsProperties.Role) != null ||
+                        it.config.getOrNull(SemanticsProperties.ContentDescription) != null
+                }
+            )
+        ).fetchSemanticsNodes()
         val keyNodes = nodes.filter { it.config.getOrNull(SemanticsProperties.Role) == Role.Button }
         assertTrue("expected many keys, got ${keyNodes.size}", keyNodes.size >= 28)
         val minPx = 48f * rule.activity.resources.displayMetrics.density
@@ -136,7 +155,8 @@ class PosKeyboardSwitchingTest {
     @Test
     fun shiftExposesDynamicStateDescription() {
         setForm()
-        rule.onNodeWithTag("name").performClick(); rule.waitForIdle()
+        rule.onNodeWithTag("name").performClick()
+        rule.waitForIdle()
         fun assertState(expected: String) = rule.onNodeWithContentDescription("Shift").assert(
             SemanticsMatcher.expectValue(SemanticsProperties.StateDescription, expected)
         )
@@ -148,7 +168,8 @@ class PosKeyboardSwitchingTest {
     @Test
     fun maskedPinField_doesNotLeakDigits() {
         setForm()
-        rule.onNodeWithTag("pin").performClick(); rule.waitForIdle()
+        rule.onNodeWithTag("pin").performClick()
+        rule.waitForIdle()
         listOf("1", "2", "3", "4").forEach { rule.onNodeWithText(it).performClick() }
         rule.runOnIdle { assertEquals("1234", pin.text.toString()) }
 
@@ -168,7 +189,8 @@ class PosKeyboardSwitchingTest {
     @Test
     fun unmaskedFields_keepDigitClickLabels() {
         setForm()
-        rule.onNodeWithTag("price").performClick(); rule.waitForIdle()
+        rule.onNodeWithTag("price").performClick()
+        rule.waitForIdle()
         val labels = rule.onAllNodes(hasClickAction()).fetchSemanticsNodes()
             .mapNotNull { it.config.getOrNull(SemanticsActions.OnClick)?.label }
         assertTrue(labels.contains("5"))

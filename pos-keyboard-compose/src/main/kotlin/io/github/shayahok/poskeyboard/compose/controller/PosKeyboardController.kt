@@ -2,8 +2,8 @@
 package io.github.shayahok.poskeyboard.compose.controller
 
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.State
 import androidx.compose.runtime.Stable
+import androidx.compose.runtime.State
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.listSaver
@@ -66,10 +66,13 @@ public class PosKeyboardController(
 
     /** Whether the keyboard is visible. */
     public val isVisible: Boolean get() = _state.value.isVisible
+
     /** Currently active keyboard type. */
     public val currentType: KeyboardType get() = _state.value.keyboardType
+
     /** Current Shift / Caps Lock state. */
     public val shiftState: ShiftState get() = _state.value.shiftState
+
     /** Id of the active layout page, or `null` for the default page. */
     public val activePageId: String? get() = _state.value.activePageId
 
@@ -77,10 +80,7 @@ public class PosKeyboardController(
     public val systemKeyboardRequested: Boolean get() = activeTarget?.useSystemKeyboard == true
 
     /** Shows the keyboard, optionally switching to [type] (and [customLayout] for custom keyboards). */
-    public fun show(
-        type: KeyboardType = currentType,
-        customLayout: KeyboardLayout? = this.customLayout
-    ) {
+    public fun show(type: KeyboardType = currentType, customLayout: KeyboardLayout? = this.customLayout) {
         this.customLayout = customLayout
         _state.value = _state.value.copy(
             isVisible = true,

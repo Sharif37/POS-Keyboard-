@@ -57,8 +57,9 @@ public fun PosKeyboard(
             remember(decimal) { DecimalLayoutFactory.create(decimal) }
         }
         KeyboardType.QWERTY -> remember(cfg.qwerty) { QwertyLayoutFactory.create(cfg.qwerty) }
-        KeyboardType.CUSTOM -> controller.customLayout ?: customLayout
-            ?: remember { NumericLayoutFactory.create() }
+        KeyboardType.CUSTOM ->
+            controller.customLayout ?: customLayout
+                ?: remember { NumericLayoutFactory.create() }
     }
     val page = remember(layout, state.activePageId) { layout.pageOrDefault(state.activePageId) }
 

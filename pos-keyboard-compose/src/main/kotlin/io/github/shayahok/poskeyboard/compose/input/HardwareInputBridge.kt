@@ -1,7 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 package io.github.shayahok.poskeyboard.compose.input
 
-import android.view.KeyEvent as AndroidKeyEvent
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
@@ -19,6 +18,7 @@ import androidx.compose.ui.input.key.type
 import androidx.compose.ui.input.key.utf16CodePoint
 import io.github.shayahok.poskeyboard.core.input.HardwareScanDetector
 import io.github.shayahok.poskeyboard.core.input.HardwareScanResult
+import android.view.KeyEvent as AndroidKeyEvent
 
 /**
  * Configuration of the hardware keyboard / HID barcode scanner bridge.
@@ -74,8 +74,11 @@ internal fun handleHardwareKey(
     }
     if (event.type != KeyEventType.KeyDown) return false
     val codePoint = event.utf16CodePoint
-    val printable = codePoint > 0 && !Character.isISOControl(codePoint) &&
-        !event.isCtrlPressed && !event.isAltPressed && !event.isMetaPressed &&
+    val printable = codePoint > 0 &&
+        !Character.isISOControl(codePoint) &&
+        !event.isCtrlPressed &&
+        !event.isAltPressed &&
+        !event.isMetaPressed &&
         event.nativeKeyEvent.keyCode != AndroidKeyEvent.KEYCODE_UNKNOWN
     if (printable) {
         detector.onCharacter(String(Character.toChars(codePoint)), event.nativeKeyEvent.eventTime)

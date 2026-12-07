@@ -14,13 +14,12 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertTextEquals
-import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.getBoundsInRoot
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
+import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTouchInput
-import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.core.view.ViewCompat
@@ -49,7 +48,8 @@ class PosKeyboardHostTest {
                 Column { PosKeyboardField(rememberTextFieldState(), KeyboardType.NUMERIC, Modifier.testTag("f")) }
             }
         }
-        rule.onNodeWithTag("f").performClick(); rule.waitForIdle()
+        rule.onNodeWithTag("f").performClick()
+        rule.waitForIdle()
         rule.onNodeWithTag(KEYBOARD_TAG).assertIsDisplayed()
         rule.waitUntil(3000) { rule.onNodeWithTag("f").getBoundsInRoot().bottom <= rule.onNodeWithTag(KEYBOARD_TAG).getBoundsInRoot().top }
         assertFalse(imeVisible())
@@ -65,7 +65,8 @@ class PosKeyboardHostTest {
                 PosKeyboardField(rememberTextFieldState(), KeyboardType.NUMERIC, Modifier.testTag("f"))
             }
         }
-        rule.onNodeWithTag("f").performClick(); rule.waitForIdle()
+        rule.onNodeWithTag("f").performClick()
+        rule.waitForIdle()
         val field = rule.onNodeWithTag("f").getBoundsInRoot()
         val kb = rule.onNodeWithTag(KEYBOARD_TAG).getBoundsInRoot()
         assertTrue(kb.top >= field.bottom)
@@ -86,7 +87,8 @@ class PosKeyboardHostTest {
                 }
             }
         }
-        rule.onNodeWithTag("f").performClick(); rule.waitForIdle()
+        rule.onNodeWithTag("f").performClick()
+        rule.waitForIdle()
 
         fun assertInside() {
             val p = rule.onNodeWithTag("parent").getBoundsInRoot()
@@ -97,14 +99,30 @@ class PosKeyboardHostTest {
             assertTrue("bottom ${k.bottom} > ${p.bottom}", k.bottom <= p.bottom + 0.5.dp)
         }
         assertInside()
-        rule.onNodeWithTag(DRAG_HANDLE_TAG).performTouchInput { down(center); moveBy(Offset(6000f, 6000f)); up() }
-        rule.waitForIdle(); assertInside()
-        rule.onNodeWithTag(DRAG_HANDLE_TAG).performTouchInput { down(center); moveBy(Offset(-12000f, -12000f)); up() }
-        rule.waitForIdle(); assertInside()
-        rule.onNodeWithTag(DRAG_HANDLE_TAG).performTouchInput { down(center); moveBy(Offset(6000f, 6000f)); up() }
+        rule.onNodeWithTag(DRAG_HANDLE_TAG).performTouchInput {
+            down(center)
+            moveBy(Offset(6000f, 6000f))
+            up()
+        }
+        rule.waitForIdle()
+        assertInside()
+        rule.onNodeWithTag(DRAG_HANDLE_TAG).performTouchInput {
+            down(center)
+            moveBy(Offset(-12000f, -12000f))
+            up()
+        }
+        rule.waitForIdle()
+        assertInside()
+        rule.onNodeWithTag(DRAG_HANDLE_TAG).performTouchInput {
+            down(center)
+            moveBy(Offset(6000f, 6000f))
+            up()
+        }
         rule.waitForIdle()
         size.value = 420 to 520 // window shrinks (e.g. split-screen / rotation)
-        rule.waitForIdle(); rule.waitForIdle(); assertInside()
+        rule.waitForIdle()
+        rule.waitForIdle()
+        assertInside()
     }
 
     @Test
@@ -120,15 +138,23 @@ class PosKeyboardHostTest {
                 }
             }
         }
-        rule.onNodeWithTag("plain").performClick(); rule.waitForIdle()
-        rule.runOnIdle { controller.dispatchAction(KeyAction.InsertText("1")); controller.dispatchAction(KeyAction.InsertText("2")) }
+        rule.onNodeWithTag("plain").performClick()
+        rule.waitForIdle()
+        rule.runOnIdle {
+            controller.dispatchAction(KeyAction.InsertText("1"))
+            controller.dispatchAction(KeyAction.InsertText("2"))
+        }
         rule.waitForIdle()
         rule.onNodeWithTag(PREVIEW_TAG).assertTextEquals("12")
         // full-screen keyboard covers the fields: dismiss then focus the PIN via the controller-independent path
         rule.runOnIdle { controller.hide() }
         rule.waitForIdle()
-        rule.onNodeWithTag("pin").performClick(); rule.waitForIdle()
-        rule.runOnIdle { controller.dispatchAction(KeyAction.InsertText("7")); controller.dispatchAction(KeyAction.InsertText("8")) }
+        rule.onNodeWithTag("pin").performClick()
+        rule.waitForIdle()
+        rule.runOnIdle {
+            controller.dispatchAction(KeyAction.InsertText("7"))
+            controller.dispatchAction(KeyAction.InsertText("8"))
+        }
         rule.waitForIdle()
         rule.onNodeWithTag(PREVIEW_TAG).assertTextEquals("••")
     }
@@ -148,10 +174,17 @@ class PosKeyboardHostTest {
                 }
             }
         }
-        rule.onNodeWithTag("dlg").performClick(); rule.waitForIdle()
+        rule.onNodeWithTag("dlg").performClick()
+        rule.waitForIdle()
         rule.onNodeWithTag(KEYBOARD_TAG).assertIsDisplayed()
         val end = System.currentTimeMillis() + 2000
-        while (System.currentTimeMillis() < end) { rule.waitForIdle(); assertFalse("IME appeared in dialog", imeVisible()); Thread.sleep(100) }
+        while (System.currentTimeMillis() <
+            end
+        ) {
+            rule.waitForIdle()
+            assertFalse("IME appeared in dialog", imeVisible())
+            Thread.sleep(100)
+        }
 
         // Control: an unprotected field inside a Dialog does open the system IME on this device.
         showPos.value = false

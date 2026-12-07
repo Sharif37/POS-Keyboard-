@@ -20,10 +20,7 @@ import kotlinx.coroutines.flow.collectLatest
  * defensively hiding any already-visible system keyboard.
  */
 @Composable
-public fun SuppressSoftKeyboard(
-    suppress: Boolean = true,
-    content: @Composable () -> Unit
-) {
+public fun SuppressSoftKeyboard(suppress: Boolean = true, content: @Composable () -> Unit) {
     if (suppress) {
         val keyboard = LocalSoftwareKeyboardController.current
         LaunchedEffect(Unit) { keyboard?.hide() }
@@ -41,10 +38,7 @@ public fun SuppressSoftKeyboard(
  * (`useSystemKeyboard = true`), in which case text-input requests are forwarded to the platform.
  */
 @Composable
-internal fun ControllerSoftKeyboardGuard(
-    controller: PosKeyboardController,
-    content: @Composable () -> Unit
-) {
+internal fun ControllerSoftKeyboardGuard(controller: PosKeyboardController, content: @Composable () -> Unit) {
     val keyboard = LocalSoftwareKeyboardController.current
     LaunchedEffect(controller) {
         snapshotFlow { controller.activeTarget to controller.systemKeyboardRequested }

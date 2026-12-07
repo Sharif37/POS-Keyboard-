@@ -48,7 +48,6 @@ import io.github.shayahok.poskeyboard.compose.theme.LocalPosKeyboardTheme
 import io.github.shayahok.poskeyboard.compose.theme.PosKeyboardDefaults
 import io.github.shayahok.poskeyboard.compose.theme.PosKeyboardTheme
 import io.github.shayahok.poskeyboard.core.event.PosKeyEvent
-import io.github.shayahok.poskeyboard.core.model.KeyboardType
 import kotlin.math.roundToInt
 
 /** Where and how [PosKeyboardHost] presents the keyboard. */
@@ -203,7 +202,10 @@ private fun FloatingHost(
                         Modifier
                             .fillMaxWidth()
                             .height(24.dp)
-                            .background(LocalPosKeyboardTheme.current.colors.containerBorder, RoundedCornerShape(topStart = 12.dp, topEnd = 12.dp))
+                            .background(
+                                LocalPosKeyboardTheme.current.colors.containerBorder,
+                                RoundedCornerShape(topStart = 12.dp, topEnd = 12.dp)
+                            )
                             .semantics { contentDescription = "Drag keyboard" }
                             .testTag(DRAG_HANDLE_TAG)
                             .then(
@@ -220,7 +222,11 @@ private fun FloatingHost(
                             ),
                         contentAlignment = Alignment.Center
                     ) {
-                        Box(Modifier.width(40.dp).height(4.dp).background(LocalPosKeyboardTheme.current.colors.functionKeyContent, RoundedCornerShape(2.dp)))
+                        Box(
+                            Modifier.width(
+                                40.dp
+                            ).height(4.dp).background(LocalPosKeyboardTheme.current.colors.functionKeyContent, RoundedCornerShape(2.dp))
+                        )
                     }
                 }
                 keyboard(Modifier)

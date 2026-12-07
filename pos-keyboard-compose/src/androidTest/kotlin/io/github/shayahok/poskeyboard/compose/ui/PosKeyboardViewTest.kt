@@ -39,7 +39,10 @@ class PosKeyboardViewTest {
         rule.activityRule.scenario.onActivity { act ->
             edit = EditText(act).apply {
                 setText("1234")
-                setOnEditorActionListener { _, id, _ -> if (id == EditorInfo.IME_ACTION_DONE) editorActions++; true }
+                setOnEditorActionListener { _, id, _ ->
+                    if (id == EditorInfo.IME_ACTION_DONE) editorActions++
+                    true
+                }
             }
             view = PosKeyboardView(act).apply { onKeyEvent = { events.add(it) } }
             act.setContentView(
@@ -86,7 +89,11 @@ class PosKeyboardViewTest {
             assertTrue(events.any { it is PosKeyEvent.Submit })
         }
         val end = System.currentTimeMillis() + 1500
-        while (System.currentTimeMillis() < end) { rule.waitForIdle(); assertFalse(imeVisible()); Thread.sleep(100) }
+        while (System.currentTimeMillis() < end) {
+            rule.waitForIdle()
+            assertFalse(imeVisible())
+            Thread.sleep(100)
+        }
     }
 
     @Test

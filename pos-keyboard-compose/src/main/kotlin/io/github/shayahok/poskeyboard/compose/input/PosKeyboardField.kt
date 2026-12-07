@@ -30,8 +30,8 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.semantics.password
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.TextRange
+import androidx.compose.ui.text.TextStyle
 import io.github.shayahok.poskeyboard.compose.controller.LocalPosKeyboardController
 import io.github.shayahok.poskeyboard.compose.controller.PosKeyboardController
 import io.github.shayahok.poskeyboard.compose.controller.TextFieldStateTarget
@@ -282,9 +282,7 @@ public fun Modifier.posKeyboardTarget(
         }
 }
 
-private suspend fun androidx.compose.ui.input.pointer.PointerInputScope.awaitPointerEventScopeObserveDown(
-    onDown: () -> Unit
-) {
+private suspend fun androidx.compose.ui.input.pointer.PointerInputScope.awaitPointerEventScopeObserveDown(onDown: () -> Unit) {
     awaitPointerEventScope {
         while (true) {
             val event = awaitPointerEvent(PointerEventPass.Initial)

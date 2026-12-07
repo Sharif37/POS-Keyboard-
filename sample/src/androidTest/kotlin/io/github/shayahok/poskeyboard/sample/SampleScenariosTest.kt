@@ -2,7 +2,6 @@
 package io.github.shayahok.poskeyboard.sample
 
 import android.content.pm.ActivityInfo
-import android.widget.EditText
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
@@ -11,7 +10,6 @@ import androidx.compose.ui.test.SemanticsNodeInteraction
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
-import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
@@ -51,8 +49,7 @@ class SampleScenariosTest {
         rule.onNodeWithTag("scenario_${s.name}").assertIsDisplayed()
     }
 
-    private fun key(label: String): SemanticsNodeInteraction =
-        rule.onNode(hasContentDescription(label) and hasClickAction())
+    private fun key(label: String): SemanticsNodeInteraction = rule.onNode(hasContentDescription(label) and hasClickAction())
 
     private fun type(text: String) = text.forEach { key(it.toString()).performClick() }
 
@@ -61,12 +58,11 @@ class SampleScenariosTest {
         rule.waitForIdle()
     }
 
-    private fun text(tag: String): String =
-        rule.onNodeWithTag(tag).fetchSemanticsNode().config
-            .let { c ->
-                c.getOrNull(SemanticsProperties.EditableText)?.text
-                    ?: c.getOrNull(SemanticsProperties.Text)?.joinToString("") { it.text }
-            }.orEmpty()
+    private fun text(tag: String): String = rule.onNodeWithTag(tag).fetchSemanticsNode().config
+        .let { c ->
+            c.getOrNull(SemanticsProperties.EditableText)?.text
+                ?: c.getOrNull(SemanticsProperties.Text)?.joinToString("") { it.text }
+        }.orEmpty()
 
     @Test
     fun s1_login_maskedPin() {
@@ -92,8 +88,15 @@ class SampleScenariosTest {
 
         val digits = listOf(Key.Zero, Key.One, Key.Two, Key.Three, Key.Four, Key.Five, Key.Six, Key.Seven, Key.Eight, Key.Nine)
         rule.onNodeWithTag("search_field").performKeyInput {
-            "4006381333931".forEach { c -> keyDown(digits[c - '0']); advanceEventTime(1); keyUp(digits[c - '0']); advanceEventTime(3) }
-            keyDown(Key.NumPadEnter); advanceEventTime(1); keyUp(Key.NumPadEnter)
+            "4006381333931".forEach { c ->
+                keyDown(digits[c - '0'])
+                advanceEventTime(1)
+                keyUp(digits[c - '0'])
+                advanceEventTime(3)
+            }
+            keyDown(Key.NumPadEnter)
+            advanceEventTime(1)
+            keyUp(Key.NumPadEnter)
         }
         rule.waitForIdle()
         assertEquals("Last scan: 4006381333931", text("last_scan"))
@@ -126,7 +129,9 @@ class SampleScenariosTest {
         rule.waitForIdle()
         assertEquals("0.55", text("price_field"))
         key("Clear").performClick()
-        type("12"); key("Decimal point").performClick(); type("50")
+        type("12")
+        key("Decimal point").performClick()
+        type("50")
         rule.waitForIdle()
         assertEquals("Total with 8% tax: 13.50", text("price_total"))
         assertNoImeFor()
@@ -204,7 +209,9 @@ class SampleScenariosTest {
         assertEquals("42", text("qty_field"))
 
         rule.activityRule.scenario.onActivity { it.requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE }
-        rule.waitUntil(8000) { rule.activity.resources.configuration.orientation == android.content.res.Configuration.ORIENTATION_LANDSCAPE }
+        rule.waitUntil(8000) {
+            rule.activity.resources.configuration.orientation == android.content.res.Configuration.ORIENTATION_LANDSCAPE
+        }
         rule.waitForIdle()
         assertEquals("42", text("qty_field"))
         focus("qty_field")

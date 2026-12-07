@@ -17,14 +17,19 @@ public object NumericLayoutFactory {
 
     /** Id of the single page of this layout. */
     public const val PAGE_ID: String = "numeric_main"
+
     /** Key id of the Backspace key. */
     public const val KEY_BACKSPACE: String = "key_backspace"
+
     /** Key id of the Clear key. */
     public const val KEY_CLEAR: String = "key_clear"
+
     /** Key id of the Hide-keyboard key. */
     public const val KEY_HIDE: String = "key_hide"
+
     /** Key id of the submit key. */
     public const val KEY_SUBMIT: String = "key_submit"
+
     /** Key id of the `00` key. */
     public const val KEY_DOUBLE_ZERO: String = "key_00"
 
@@ -142,37 +147,34 @@ public object NumericLayoutFactory {
         )
     }
 
-    private fun digitKey(digit: String, hidden: Set<String>): KeyDefinition =
-        applyVisibility(
-            key = KeyDefinition(
-                id = "key_$digit",
-                primaryLabel = digit,
-                action = KeyAction.InsertText(digit),
-                role = KeyRole.CHARACTER
-            ),
-            hidden = hidden
-        )
+    private fun digitKey(digit: String, hidden: Set<String>): KeyDefinition = applyVisibility(
+        key = KeyDefinition(
+            id = "key_$digit",
+            primaryLabel = digit,
+            action = KeyAction.InsertText(digit),
+            role = KeyRole.CHARACTER
+        ),
+        hidden = hidden
+    )
 
-    private fun spacerKey(id: String, weight: Float = 1f): KeyDefinition =
-        KeyDefinition(
-            id = id,
-            primaryLabel = "",
+    private fun spacerKey(id: String, weight: Float = 1f): KeyDefinition = KeyDefinition(
+        id = id,
+        primaryLabel = "",
+        action = KeyAction.None,
+        role = KeyRole.SPACER,
+        weight = weight,
+        isVisible = false,
+        isEnabled = false
+    )
+
+    private fun applyVisibility(key: KeyDefinition, hidden: Set<String>): KeyDefinition = if (key.id in hidden) {
+        key.copy(
             action = KeyAction.None,
             role = KeyRole.SPACER,
-            weight = weight,
             isVisible = false,
             isEnabled = false
         )
-
-    private fun applyVisibility(key: KeyDefinition, hidden: Set<String>): KeyDefinition =
-        if (key.id in hidden) {
-            key.copy(
-                action = KeyAction.None,
-                role = KeyRole.SPACER,
-                isVisible = false,
-                isEnabled = false
-            )
-        } else {
-            key
-        }
+    } else {
+        key
+    }
 }

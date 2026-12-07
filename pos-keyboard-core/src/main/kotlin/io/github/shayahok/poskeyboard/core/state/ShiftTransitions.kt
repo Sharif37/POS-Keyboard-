@@ -26,10 +26,8 @@ public object ShiftTransitions {
     }
 
     /** Next state after a long-press / explicit Caps Lock request. */
-    public fun onLockCaps(current: ShiftState): ShiftState =
-        if (current == ShiftState.CAPS_LOCK) ShiftState.OFF else ShiftState.CAPS_LOCK
+    public fun onLockCaps(current: ShiftState): ShiftState = if (current == ShiftState.CAPS_LOCK) ShiftState.OFF else ShiftState.CAPS_LOCK
 
     /** Next state after one character was typed ([ShiftState.SHIFT_ONCE] auto-resets). */
-    public fun afterCharacter(current: ShiftState): ShiftState =
-        if (current == ShiftState.SHIFT_ONCE) ShiftState.OFF else current
+    public fun afterCharacter(current: ShiftState): ShiftState = if (current == ShiftState.SHIFT_ONCE) ShiftState.OFF else current
 }

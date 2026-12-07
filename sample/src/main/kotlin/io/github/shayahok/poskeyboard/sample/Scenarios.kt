@@ -105,7 +105,9 @@ fun QuantityScenario() {
                 modifier = Modifier.fillMaxWidth().testTag("qty_field"),
                 onSubmit = { cart = "Cart: ${qty.text.toString().ifEmpty { "0" }} x Cola 330ml" }
             )
-            Button(onClick = { cart = "Cart: ${qty.text} x Cola 330ml" }, modifier = Modifier.testTag("add_to_cart")) { Text("Add to cart") }
+            Button(onClick = {
+                cart = "Cart: ${qty.text} x Cola 330ml"
+            }, modifier = Modifier.testTag("add_to_cart")) { Text("Add to cart") }
             Text(cart, modifier = Modifier.testTag("cart_text"))
         }
     }
@@ -142,15 +144,21 @@ fun CustomerScenario() {
     PosKeyboardHost {
         Column(ScreenPadding, verticalArrangement = Arrangement.spacedBy(12.dp)) {
             PosKeyboardField(
-                name, KeyboardType.QWERTY, Modifier.fillMaxWidth().testTag("name_field"),
+                name,
+                KeyboardType.QWERTY,
+                Modifier.fillMaxWidth().testTag("name_field"),
                 placeholder = { Text("Customer name") }
             )
             PosKeyboardField(
-                phone, KeyboardType.NUMERIC, Modifier.fillMaxWidth().testTag("phone_field"),
+                phone,
+                KeyboardType.NUMERIC,
+                Modifier.fillMaxWidth().testTag("phone_field"),
                 constraints = InputConstraints(maxLength = 15),
                 placeholder = { Text("Phone") }
             )
-            Button(onClick = { saved = "Saved: ${name.text} / ${phone.text}" }, modifier = Modifier.testTag("save_customer")) { Text("Save customer") }
+            Button(onClick = {
+                saved = "Saved: ${name.text} / ${phone.text}"
+            }, modifier = Modifier.testTag("save_customer")) { Text("Save customer") }
             Text(saved, modifier = Modifier.testTag("customer_saved"))
         }
     }
@@ -159,33 +167,55 @@ fun CustomerScenario() {
 /** Quick-tender layout built with the `keyboardLayout` DSL. */
 val TenderLayout = keyboardLayout(id = "cash_tender") {
     page(id = "main") {
-        row { key("1"); key("2"); key("3"); customKey("exact", "EXACT", "EXACT_TENDER") }
-        row { key("4"); key("5"); key("6"); customKey("cash_10", "$10", "QUICK_CASH", "10") }
-        row { key("7"); key("8"); key("9"); customKey("cash_20", "$20", "QUICK_CASH", "20") }
-        row { key("."); key("0"); backspaceKey(); submitKey("PAY") }
+        row {
+            key("1")
+            key("2")
+            key("3")
+            customKey("exact", "EXACT", "EXACT_TENDER")
+        }
+        row {
+            key("4")
+            key("5")
+            key("6")
+            customKey("cash_10", "$10", "QUICK_CASH", "10")
+        }
+        row {
+            key("7")
+            key("8")
+            key("9")
+            customKey("cash_20", "$20", "QUICK_CASH", "20")
+        }
+        row {
+            key(".")
+            key("0")
+            backspaceKey()
+            submitKey("PAY")
+        }
     }
 }
 
-const val CheckoutTotal = 47.35
+const val CHECKOUT_TOTAL = 47.35
 
 /** 6. Checkout amount with a quick-tender custom keyboard. */
 @Composable
 fun CheckoutScenario() {
     val tendered = rememberTextFieldState()
-    var message by rememberSaveable { mutableStateOf("Amount due: %.2f".format(CheckoutTotal)) }
+    var message by rememberSaveable { mutableStateOf("Amount due: %.2f".format(CHECKOUT_TOTAL)) }
     val controller = rememberPosKeyboardController()
     fun setAmount(v: String) = tendered.edit { replace(0, length, v) }
     PosKeyboardHost(
         controller = controller,
         onKeyEvent = { e ->
-            if (e is PosKeyEvent.CustomAction) when (e.actionId) {
-                "EXACT_TENDER" -> setAmount("%.2f".format(CheckoutTotal))
-                "QUICK_CASH" -> setAmount(e.payload.orEmpty())
+            if (e is PosKeyEvent.CustomAction) {
+                when (e.actionId) {
+                    "EXACT_TENDER" -> setAmount("%.2f".format(CHECKOUT_TOTAL))
+                    "QUICK_CASH" -> setAmount(e.payload.orEmpty())
+                }
             }
         }
     ) {
         Column(ScreenPadding, verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            Text("Total: %.2f".format(CheckoutTotal))
+            Text("Total: %.2f".format(CHECKOUT_TOTAL))
             PosKeyboardField(
                 state = tendered,
                 keyboardType = KeyboardType.CUSTOM,
@@ -196,7 +226,14 @@ fun CheckoutScenario() {
                 placeholder = { Text("Cash tendered") },
                 onSubmit = {
                     val paid = tendered.text.toString().toDoubleOrNull() ?: 0.0
-                    message = if (paid >= CheckoutTotal) "Change due: %.2f".format(paid - CheckoutTotal) else "Short by %.2f".format(CheckoutTotal - paid)
+                    message =
+                        if (paid >=
+                            CHECKOUT_TOTAL
+                        ) {
+                            "Change due: %.2f".format(paid - CHECKOUT_TOTAL)
+                        } else {
+                            "Short by %.2f".format(CHECKOUT_TOTAL - paid)
+                        }
                 }
             )
             Text(message, modifier = Modifier.testTag("checkout_message"))
