@@ -2,8 +2,11 @@
 package io.github.sharif37.poskeyboard.compose.ui
 
 import android.content.Context
+import android.os.Build
 import android.util.AttributeSet
 import android.view.View
+import android.view.ViewTreeObserver
+import android.view.WindowInsets
 import android.view.inputmethod.EditorInfo
 import android.view.inputmethod.InputMethodManager
 import android.widget.EditText
@@ -45,6 +48,21 @@ public class PosKeyboardView @JvmOverloads constructor(context: Context, attrs: 
     )
 
     private val attachments = LinkedHashMap<EditText, Attachment>()
+
+    private val windowFocusListener = ViewTreeObserver.OnWindowFocusChangeListener { hasFocus ->
+        // Some devices (large screens, adjustResize windows) auto-show the IME when the window regains
+        // focus with a focused editor, regardless of showSoftInputOnFocus.
+        if (hasFocus) enforceNoSystemKeyboard()
+    }
+
+    init {
+        setOnApplyWindowInsetsListener { _, insets ->
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R && insets.isVisible(WindowInsets.Type.ime())) {
+                enforceNoSystemKeyboard()
+            }
+            insets
+        }
+    }
 
     /** Keyboard type shown for the attached field. */
     public var keyboardType: KeyboardType
@@ -128,7 +146,13 @@ public class PosKeyboardView @JvmOverloads constructor(context: Context, attrs: 
     public fun hide(): Unit = controller.hide()
 
     /** Detaches all attached fields when the view leaves the window. */
+    override fun onAttachedToWindow() {
+        super.onAttachedToWindow()
+        viewTreeObserver.addOnWindowFocusChangeListener(windowFocusListener)
+    }
+
     override fun onDetachedFromWindow() {
+        viewTreeObserver.removeOnWindowFocusChangeListener(windowFocusListener)
         super.onDetachedFromWindow()
         detach()
     }
@@ -147,6 +171,13 @@ public class PosKeyboardView @JvmOverloads constructor(context: Context, attrs: 
                     onKeyEvent = { eventListener?.invoke(it) }
                 )
             }
+        }
+    }
+
+    private fun enforceNoSystemKeyboard() {
+        attachments.keys.firstOrNull { it.hasFocus() }?.let { editText ->
+            hideSystemKeyboard(editText)
+            editText.post { hideSystemKeyboard(editText) }
         }
     }
 
