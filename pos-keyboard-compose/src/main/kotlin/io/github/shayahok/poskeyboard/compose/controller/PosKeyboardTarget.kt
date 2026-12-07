@@ -51,6 +51,7 @@ public interface PosKeyboardTarget {
  * [PosKeyboardTarget] backed by a Compose [TextFieldState].
  */
 public class TextFieldStateTarget(
+    /** The edited [TextFieldState]. */
     public val state: TextFieldState,
     override val keyboardType: KeyboardType,
     override val constraints: InputConstraints = InputConstraints(),

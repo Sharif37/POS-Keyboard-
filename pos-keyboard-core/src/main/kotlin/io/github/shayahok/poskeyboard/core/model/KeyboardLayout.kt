@@ -53,6 +53,7 @@ public data class KeyDefinition(
  * Horizontal row of keys inside a [KeyboardPage].
  */
 public data class KeyboardRow(
+    /** Keys of the row, left to right. */
     public val keys: List<KeyDefinition>
 ) {
     init {
@@ -64,7 +65,9 @@ public data class KeyboardRow(
  * A single page of rows (for example, alphabetic, primary symbols, or secondary symbols).
  */
 public data class KeyboardPage(
+    /** Unique identifier. */
     public val id: String,
+    /** Rows of the page, top to bottom. */
     public val rows: List<KeyboardRow>
 ) {
     init {
@@ -77,8 +80,11 @@ public data class KeyboardPage(
  * Complete declarative keyboard layout containing one or more [KeyboardPage]s.
  */
 public data class KeyboardLayout(
+    /** Unique identifier. */
     public val id: String,
+    /** Pages of the layout. */
     public val pages: List<KeyboardPage>,
+    /** Id of the page shown first. */
     public val initialPageId: String = pages.first().id
 ) {
     init {

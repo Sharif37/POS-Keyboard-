@@ -8,11 +8,14 @@ import io.github.shayahok.poskeyboard.core.state.ShiftState
  * High-level events emitted by POSKeyBoard components when a user interacts with keys.
  */
 public sealed interface PosKeyEvent {
+    /** Id of the key that produced the event. */
     public val keyId: String
 
     /** Emitted when a character or string key (including Space) is pressed. */
     public data class CharacterInput(
+        /** Id of the key that produced the event. */
         override val keyId: String,
+        /** The text. */
         public val text: String
     ) : PosKeyEvent
 
@@ -27,19 +30,25 @@ public sealed interface PosKeyEvent {
 
     /** Emitted when Shift or Caps Lock state changes. */
     public data class ShiftChanged(
+        /** Id of the key that produced the event. */
         override val keyId: String,
+        /** The new shift state. */
         public val shiftState: ShiftState
     ) : PosKeyEvent
 
     /** Emitted when switching pages within a multi-page layout (e.g., ABC <-> ?123). */
     public data class PageChanged(
+        /** Id of the key that produced the event. */
         override val keyId: String,
+        /** Id of the page. */
         public val pageId: String
     ) : PosKeyEvent
 
     /** Emitted when a key requests switching to a different [KeyboardType]. */
     public data class KeyboardTypeSwitchRequested(
+        /** Id of the key that produced the event. */
         override val keyId: String,
+        /** The requested keyboard type. */
         public val targetType: KeyboardType
     ) : PosKeyEvent
 
@@ -48,8 +57,11 @@ public sealed interface PosKeyEvent {
 
     /** Emitted when a custom key with a domain-specific action is pressed. */
     public data class CustomAction(
+        /** Id of the key that produced the event. */
         override val keyId: String,
+        /** Host-defined action id. */
         public val actionId: String,
+        /** Optional host-defined payload. */
         public val payload: String? = null
     ) : PosKeyEvent
 }

@@ -21,23 +21,41 @@ import androidx.compose.ui.unit.sp
  */
 @Immutable
 public data class PosKeyboardColors(
+    /** Color of the container background. */
     public val containerBackground: Color,
+    /** Color of the container border. */
     public val containerBorder: Color,
+    /** Color of the character key background. */
     public val characterKeyBackground: Color,
+    /** Color of the character key pressed background. */
     public val characterKeyPressedBackground: Color,
+    /** Color of the character key content. */
     public val characterKeyContent: Color,
+    /** Color of the function key background. */
     public val functionKeyBackground: Color,
+    /** Color of the function key pressed background. */
     public val functionKeyPressedBackground: Color,
+    /** Color of the function key content. */
     public val functionKeyContent: Color,
+    /** Color of the submit key background. */
     public val submitKeyBackground: Color,
+    /** Color of the submit key pressed background. */
     public val submitKeyPressedBackground: Color,
+    /** Color of the submit key content. */
     public val submitKeyContent: Color,
+    /** Color of the clear key background. */
     public val clearKeyBackground: Color,
+    /** Color of the clear key pressed background. */
     public val clearKeyPressedBackground: Color,
+    /** Color of the clear key content. */
     public val clearKeyContent: Color,
+    /** Color of the shift active background. */
     public val shiftActiveBackground: Color,
+    /** Color of the shift active content. */
     public val shiftActiveContent: Color,
+    /** Color of the disabled key background. */
     public val disabledKeyBackground: Color,
+    /** Color of the disabled key content. */
     public val disabledKeyContent: Color
 )
 
@@ -46,12 +64,19 @@ public data class PosKeyboardColors(
  */
 @Immutable
 public data class PosKeyboardDimensions(
+    /** Numeric key height. */
     public val numericKeyHeight: Dp = 64.dp,
+    /** Qwerty key height. */
     public val qwertyKeyHeight: Dp = 54.dp,
+    /** Horizontal spacing. */
     public val horizontalSpacing: Dp = 6.dp,
+    /** Vertical spacing. */
     public val verticalSpacing: Dp = 6.dp,
+    /** Container padding. */
     public val containerPadding: PaddingValues = PaddingValues(8.dp),
+    /** Key elevation. */
     public val keyElevation: Dp = 1.dp,
+    /** Container elevation. */
     public val containerElevation: Dp = 8.dp
 )
 
@@ -60,7 +85,9 @@ public data class PosKeyboardDimensions(
  */
 @Immutable
 public data class PosKeyboardShapes(
+    /** Shape of the container shape. */
     public val containerShape: Shape = RoundedCornerShape(topStart = 12.dp, topEnd = 12.dp),
+    /** Shape of the key shape. */
     public val keyShape: Shape = RoundedCornerShape(8.dp)
 )
 
@@ -69,10 +96,15 @@ public data class PosKeyboardShapes(
  */
 @Immutable
 public data class PosKeyboardTypography(
+    /** Text style of the character key. */
     public val characterKey: TextStyle,
+    /** Text style of the numeric key. */
     public val numericKey: TextStyle,
+    /** Text style of the function key. */
     public val functionKey: TextStyle,
+    /** Text style of the submit key. */
     public val submitKey: TextStyle,
+    /** Text style of the secondary label. */
     public val secondaryLabel: TextStyle
 )
 
@@ -81,12 +113,18 @@ public data class PosKeyboardTypography(
  */
 @Immutable
 public data class PosKeyboardTheme(
+    /** The colors of the theme. */
     public val colors: PosKeyboardColors,
+    /** The dimensions of the theme. */
     public val dimensions: PosKeyboardDimensions,
+    /** The shapes of the theme. */
     public val shapes: PosKeyboardShapes,
+    /** The typography of the theme. */
     public val typography: PosKeyboardTypography,
+    /** The icons of the theme. */
     public val icons: PosKeyboardIcons = PosKeyboardDefaults.icons()
 ) {
+    /** Accessors for the active theme. */
     public companion object {
         /**
          * Returns the active [PosKeyboardTheme] provided by [LocalPosKeyboardTheme].
@@ -109,6 +147,7 @@ public val LocalPosKeyboardTheme: ProvidableCompositionLocal<PosKeyboardTheme> =
  */
 public object PosKeyboardDefaults {
 
+    /** Light color palette. */
     public fun lightColors(): PosKeyboardColors = PosKeyboardColors(
         containerBackground = Color(0xFFE9EDF2),
         containerBorder = Color(0xFFD0D7E0),
@@ -130,6 +169,7 @@ public object PosKeyboardDefaults {
         disabledKeyContent = Color(0xFF9CA3AF)
     )
 
+    /** Dark color palette. */
     public fun darkColors(): PosKeyboardColors = PosKeyboardColors(
         containerBackground = Color(0xFF111827),
         containerBorder = Color(0xFF374151),
@@ -151,6 +191,7 @@ public object PosKeyboardDefaults {
         disabledKeyContent = Color(0xFF6B7280)
     )
 
+    /** High-contrast color palette for accessibility. */
     public fun highContrastColors(): PosKeyboardColors = PosKeyboardColors(
         containerBackground = Color(0xFF000000),
         containerBorder = Color(0xFFFFFFFF),
@@ -172,10 +213,13 @@ public object PosKeyboardDefaults {
         disabledKeyContent = Color(0xFF737373)
     )
 
+    /** Default sizing and spacing tokens (>= 64dp numeric keys). */
     public fun dimensions(): PosKeyboardDimensions = PosKeyboardDimensions()
 
+    /** Default shapes. */
     public fun shapes(): PosKeyboardShapes = PosKeyboardShapes()
 
+    /** Default typography. */
     public fun typography(): PosKeyboardTypography = PosKeyboardTypography(
         characterKey = TextStyle(fontSize = 20.sp, fontWeight = FontWeight.Medium),
         numericKey = TextStyle(fontSize = 24.sp, fontWeight = FontWeight.SemiBold),
@@ -184,8 +228,10 @@ public object PosKeyboardDefaults {
         secondaryLabel = TextStyle(fontSize = 11.sp, fontWeight = FontWeight.Normal)
     )
 
+    /** Default vector icons. */
     public fun icons(): PosKeyboardIcons = PosKeyboardIcons()
 
+    /** Builds a [PosKeyboardTheme]; unspecified parts use the light defaults. */
     public fun theme(
         colors: PosKeyboardColors = lightColors(),
         dimensions: PosKeyboardDimensions = dimensions(),
@@ -200,12 +246,16 @@ public object PosKeyboardDefaults {
         icons = icons
     )
 
+    /** Light theme preset. */
     public fun lightTheme(): PosKeyboardTheme = theme(colors = lightColors())
 
+    /** Dark theme preset. */
     public fun darkTheme(): PosKeyboardTheme = theme(colors = darkColors())
 
+    /** High-contrast theme preset. */
     public fun highContrastTheme(): PosKeyboardTheme = theme(colors = highContrastColors())
 
+    /** Default text style for [io.github.shayahok.poskeyboard.compose.input.PosKeyboardField]. */
     public fun fieldTextStyle(): TextStyle = TextStyle(
         fontSize = 18.sp,
         fontWeight = FontWeight.Medium,

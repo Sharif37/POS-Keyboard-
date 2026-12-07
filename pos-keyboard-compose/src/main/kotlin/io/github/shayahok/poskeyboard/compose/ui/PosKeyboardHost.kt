@@ -55,22 +55,32 @@ import kotlin.math.roundToInt
 public sealed interface KeyboardPresentationMode {
     /** Docked to the bottom edge; pushes content up unless [overlayContent] is `true`. */
     public data class BottomAnchored(
+        /** When `true` the keyboard overlays content instead of pushing it up. */
         public val overlayContent: Boolean = false,
+        /** Whether showing/hiding is animated. */
         public val animateVisibility: Boolean = true
     ) : KeyboardPresentationMode
 
     /** Draggable panel clamped inside the host bounds. */
     public data class Floating(
+        /** Initial position of the panel inside the host. */
         public val initialOffset: IntOffset = IntOffset.Zero,
+        /** Preferred panel width (clamped to the host width). */
         public val width: Dp = 420.dp,
+        /** Whether the panel can be dragged by its handle. */
         public val draggable: Boolean = true,
+        /** Whether the drag handle is shown. */
         public val showDragHandle: Boolean = true
     ) : KeyboardPresentationMode
 
     /** Placed directly below [PosKeyboardHost]'s content, in the normal layout flow. */
     public data object Inline : KeyboardPresentationMode
 
-    /** Covers the whole host while visible, optionally with an input preview header. */
+    /**
+     * Covers the whole host while visible, optionally with an input preview header.
+     *
+     * @property showPreviewHeader Whether the active field text is previewed above the keys.
+     */
     public data class FullScreen(public val showPreviewHeader: Boolean = true) : KeyboardPresentationMode
 }
 

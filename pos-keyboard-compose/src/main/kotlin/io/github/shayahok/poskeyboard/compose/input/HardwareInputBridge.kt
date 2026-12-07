@@ -28,6 +28,7 @@ import io.github.shayahok.poskeyboard.core.input.HardwareScanResult
  * @property minScanLength min characters for a burst to count as a scan.
  */
 public data class HardwareInputConfig(
+    /** Whether hardware key handling is active. */
     public val enabled: Boolean = true,
     public val terminatorKeys: Set<Key> = setOf(Key.Enter, Key.NumPadEnter),
     public val interKeyTimeoutMs: Long = 100L,

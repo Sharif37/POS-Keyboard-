@@ -41,10 +41,13 @@ public class PosKeyboardView @JvmOverloads constructor(
     private var themeState by mutableStateOf<PosKeyboardTheme?>(null)
     private var eventListener by mutableStateOf<((PosKeyEvent) -> Unit)?>(null)
 
-    private var attachedEditText: EditText? = null
-    private var attachedTarget: EditTextTarget? = null
-    private var previousFocusListener: View.OnFocusChangeListener? = null
-    private var previousShowSoftInputOnFocus: Boolean = true
+    private class Attachment(
+        val target: EditTextTarget,
+        val previousFocusListener: View.OnFocusChangeListener?,
+        val previousShowSoftInputOnFocus: Boolean
+    )
+
+    private val attachments = LinkedHashMap<EditText, Attachment>()
 
     /** Keyboard type shown for the attached field. */
     public var keyboardType: KeyboardType
@@ -74,7 +77,8 @@ public class PosKeyboardView @JvmOverloads constructor(
     /**
      * Drives [editText] with this keyboard: disables the system keyboard for it
      * (`showSoftInputOnFocus = false`), shows the in-app keyboard on focus and keeps the caret and
-     * selection in sync.
+     * selection in sync. Several fields can be attached to one view; the focused one is edited.
+     * Attaching an already attached field replaces its previous settings.
      */
     public fun attachTo(
         editText: EditText,
@@ -83,15 +87,13 @@ public class PosKeyboardView @JvmOverloads constructor(
         decimalConfig: DecimalConfig? = null,
         autoShowOnFocus: Boolean = true
     ) {
-        detach()
-        previousShowSoftInputOnFocus = editText.showSoftInputOnFocus
-        editText.showSoftInputOnFocus = false
+        detach(editText)
         val target = EditTextTarget(editText, keyboardType, constraints, decimalConfig, customLayout, autoShowOnFocus)
-        attachedEditText = editText
-        attachedTarget = target
-        previousFocusListener = editText.onFocusChangeListener
+        val previous = editText.onFocusChangeListener
+        attachments[editText] = Attachment(target, previous, editText.showSoftInputOnFocus)
+        editText.showSoftInputOnFocus = false
         editText.onFocusChangeListener = View.OnFocusChangeListener { v, hasFocus ->
-            previousFocusListener?.onFocusChange(v, hasFocus)
+            previous?.onFocusChange(v, hasFocus)
             if (hasFocus) {
                 controller.attachTarget(target)
                 hideSystemKeyboard(v)
@@ -105,15 +107,17 @@ public class PosKeyboardView @JvmOverloads constructor(
         }
     }
 
-    /** Releases the field attached with [attachTo] and restores its original behavior. */
+    /** Releases [editText] and restores its original behavior. */
+    public fun detach(editText: EditText) {
+        val attachment = attachments.remove(editText) ?: return
+        controller.detachTarget(attachment.target)
+        editText.onFocusChangeListener = attachment.previousFocusListener
+        editText.showSoftInputOnFocus = attachment.previousShowSoftInputOnFocus
+    }
+
+    /** Releases every field attached with [attachTo]. */
     public fun detach() {
-        val editText = attachedEditText ?: return
-        attachedTarget?.let(controller::detachTarget)
-        editText.onFocusChangeListener = previousFocusListener
-        editText.showSoftInputOnFocus = previousShowSoftInputOnFocus
-        attachedEditText = null
-        attachedTarget = null
-        previousFocusListener = null
+        attachments.keys.toList().forEach(::detach)
     }
 
     /** Shows the keyboard programmatically. */
@@ -122,11 +126,13 @@ public class PosKeyboardView @JvmOverloads constructor(
     /** Hides the keyboard programmatically. */
     public fun hide(): Unit = controller.hide()
 
+    /** Detaches all attached fields when the view leaves the window. */
     override fun onDetachedFromWindow() {
         super.onDetachedFromWindow()
         detach()
     }
 
+    /** Renders the keyboard while the controller reports it visible. */
     @Composable
     override fun Content() {
         val resolved = themeState ?: PosKeyboardDefaults.theme()

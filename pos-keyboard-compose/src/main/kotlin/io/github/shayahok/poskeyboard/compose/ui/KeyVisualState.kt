@@ -8,7 +8,10 @@ import androidx.compose.runtime.Immutable
  */
 @Immutable
 public data class KeyVisualState(
+    /** Whether the key is currently pressed. */
     public val isPressed: Boolean,
+    /** Whether the key is toggled on (for example Shift or Caps Lock). */
     public val isToggled: Boolean,
+    /** Whether the key accepts input. */
     public val isEnabled: Boolean
 )

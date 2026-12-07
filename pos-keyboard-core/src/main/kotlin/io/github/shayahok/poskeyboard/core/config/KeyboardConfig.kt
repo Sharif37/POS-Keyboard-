@@ -38,7 +38,9 @@ public fun interface InputValidator {
  * before mutating text state.
  */
 public data class InputConstraints(
+    /** Maximum allowed text length in UTF-16 units, or `null` for no limit. */
     public val maxLength: Int? = null,
+    /** Optional extra validator applied to every candidate text. */
     public val validator: InputValidator? = null
 ) {
     init {
@@ -52,12 +54,19 @@ public data class InputConstraints(
  * Configuration for [io.github.shayahok.poskeyboard.core.model.KeyboardType.NUMERIC].
  */
 public data class NumericConfig(
+    /** Digit row ordering (telephone or calculator). */
     public val keyOrder: NumericKeyOrder = NumericKeyOrder.TELEPHONE,
+    /** Whether the Clear key is shown. */
     public val showClearKey: Boolean = true,
+    /** Whether a `00` key is shown. */
     public val showDoubleZeroKey: Boolean = false,
+    /** Whether a Hide-keyboard key is shown. */
     public val showHideKey: Boolean = false,
+    /** Label of the submit (Done / Enter / Pay) key. */
     public val submitLabel: String = "DONE",
+    /** Label of the Clear key. */
     public val clearLabel: String = "CLR",
+    /** Ids of keys that are hidden (replaced by an invisible spacer). */
     public val hiddenKeyIds: Set<String> = emptySet()
 )
 
@@ -65,17 +74,29 @@ public data class NumericConfig(
  * Configuration for [io.github.shayahok.poskeyboard.core.model.KeyboardType.DECIMAL].
  */
 public data class DecimalConfig(
+    /** Decimal separator character, `.` or `,`. */
     public val decimalSeparator: Char = '.',
+    /** Maximum number of digits after the separator (`0` disallows a separator). */
     public val maxDecimalPlaces: Int = 2,
+    /** Maximum number of digits before the separator, or `null` for no limit. */
     public val maxIntegerDigits: Int? = null,
+    /** Whether a leading minus sign is accepted. */
     public val allowNegative: Boolean = false,
+    /** Whether a leading separator is automatically prefixed with `0`. */
     public val autoPrefixLeadingZero: Boolean = true,
+    /** Digit row ordering (telephone or calculator). */
     public val keyOrder: NumericKeyOrder = NumericKeyOrder.TELEPHONE,
+    /** Whether the Clear key is shown. */
     public val showClearKey: Boolean = true,
+    /** Whether a `00` key is shown. */
     public val showDoubleZeroKey: Boolean = false,
+    /** Whether a Hide-keyboard key is shown. */
     public val showHideKey: Boolean = false,
+    /** Label of the submit (Done / Enter / Pay) key. */
     public val submitLabel: String = "DONE",
+    /** Label of the Clear key. */
     public val clearLabel: String = "CLR",
+    /** Ids of keys that are hidden (replaced by an invisible spacer). */
     public val hiddenKeyIds: Set<String> = emptySet()
 ) {
     init {
@@ -94,6 +115,7 @@ public data class DecimalConfig(
  * Provides a [KeyboardLayout] for a QWERTY keyboard given a [QwertyConfig].
  */
 public fun interface QwertyLayoutProvider {
+    /** Builds the layout for [config]. */
     public fun createLayout(config: QwertyConfig): KeyboardLayout
 }
 
@@ -101,11 +123,17 @@ public fun interface QwertyLayoutProvider {
  * Configuration for [io.github.shayahok.poskeyboard.core.model.KeyboardType.QWERTY].
  */
 public data class QwertyConfig(
+    /** Whether a `1`-`0` number row is shown above the letters. */
     public val showNumberRow: Boolean = false,
+    /** Whether a Hide-keyboard key is shown. */
     public val showHideKey: Boolean = true,
+    /** Label of the submit (Done / Enter / Pay) key. */
     public val submitLabel: String = "ENTER",
+    /** Whether Shift / Caps Lock resets when focus moves to another field. */
     public val resetShiftOnFieldChange: Boolean = true,
+    /** Ids of keys that are hidden (replaced by an invisible spacer). */
     public val hiddenKeyIds: Set<String> = emptySet(),
+    /** Optional custom [QwertyLayoutProvider]; the English default is used when `null`. */
     public val layoutProvider: QwertyLayoutProvider? = null
 )
 
@@ -113,13 +141,21 @@ public data class QwertyConfig(
  * Top-level behavior and layout configuration for POSKeyBoard.
  */
 public data class KeyboardConfig(
+    /** Whether keys fire on press or on release. */
     public val triggerMode: KeyTriggerMode = KeyTriggerMode.ON_PRESS,
+    /** Whether keys perform haptic feedback. */
     public val hapticFeedbackEnabled: Boolean = true,
+    /** Whether keys play click sounds. */
     public val audioFeedbackEnabled: Boolean = false,
+    /** Delay before holding Backspace starts repeating, in milliseconds. */
     public val backspaceRepeatInitialDelayMs: Long = 400L,
+    /** Interval between repeated Backspace events, in milliseconds. */
     public val backspaceRepeatIntervalMs: Long = 55L,
+    /** Configuration of the numeric keyboard. */
     public val numeric: NumericConfig = NumericConfig(),
+    /** Configuration of the decimal keyboard. */
     public val decimal: DecimalConfig = DecimalConfig(),
+    /** Configuration of the QWERTY keyboard. */
     public val qwerty: QwertyConfig = QwertyConfig()
 ) {
     init {

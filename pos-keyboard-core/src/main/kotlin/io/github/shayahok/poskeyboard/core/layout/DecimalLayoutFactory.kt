@@ -15,12 +15,19 @@ import io.github.shayahok.poskeyboard.core.model.KeyboardRow
  */
 public object DecimalLayoutFactory {
 
+    /** Id of the single page of this layout. */
     public const val PAGE_ID: String = "decimal_main"
+    /** Key id of the decimal separator key. */
     public const val KEY_SEPARATOR: String = "key_decimal"
+    /** Key id of the Backspace key. */
     public const val KEY_BACKSPACE: String = NumericLayoutFactory.KEY_BACKSPACE
+    /** Key id of the Clear key. */
     public const val KEY_CLEAR: String = NumericLayoutFactory.KEY_CLEAR
+    /** Key id of the Hide-keyboard key. */
     public const val KEY_HIDE: String = NumericLayoutFactory.KEY_HIDE
+    /** Key id of the submit key. */
     public const val KEY_SUBMIT: String = NumericLayoutFactory.KEY_SUBMIT
+    /** Key id of the `00` key. */
     public const val KEY_DOUBLE_ZERO: String = NumericLayoutFactory.KEY_DOUBLE_ZERO
 
     /** Creates a decimal [KeyboardLayout] honoring [config]. */

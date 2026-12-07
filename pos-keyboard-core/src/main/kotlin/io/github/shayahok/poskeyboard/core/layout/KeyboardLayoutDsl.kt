@@ -8,6 +8,7 @@ import io.github.shayahok.poskeyboard.core.model.KeyboardLayout
 import io.github.shayahok.poskeyboard.core.model.KeyboardPage
 import io.github.shayahok.poskeyboard.core.model.KeyboardRow
 
+/** DSL marker preventing accidental access to outer builders inside `keyboardLayout { }`. */
 @DslMarker
 public annotation class KeyboardLayoutDsl
 

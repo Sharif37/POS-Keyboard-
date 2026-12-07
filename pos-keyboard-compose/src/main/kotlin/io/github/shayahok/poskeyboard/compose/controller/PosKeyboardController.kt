@@ -52,9 +52,11 @@ public class PosKeyboardController(
     /** Every [PosKeyEvent] produced by [dispatchAction] (used by hosts for `onKeyEvent`). */
     public val events: SharedFlow<PosKeyEvent> get() = _events
 
+    /** Current keyboard configuration. */
     public var config: KeyboardConfig by mutableStateOf(initialConfig)
         private set
 
+    /** Layout used for [KeyboardType.CUSTOM]. */
     public var customLayout: KeyboardLayout? by mutableStateOf(initialCustomLayout)
         private set
 
@@ -62,14 +64,19 @@ public class PosKeyboardController(
     public var activeTarget: PosKeyboardTarget? by mutableStateOf(null)
         private set
 
+    /** Whether the keyboard is visible. */
     public val isVisible: Boolean get() = _state.value.isVisible
+    /** Currently active keyboard type. */
     public val currentType: KeyboardType get() = _state.value.keyboardType
+    /** Current Shift / Caps Lock state. */
     public val shiftState: ShiftState get() = _state.value.shiftState
+    /** Id of the active layout page, or `null` for the default page. */
     public val activePageId: String? get() = _state.value.activePageId
 
     /** `true` while the focused target opted into the Android system keyboard. */
     public val systemKeyboardRequested: Boolean get() = activeTarget?.useSystemKeyboard == true
 
+    /** Shows the keyboard, optionally switching to [type] (and [customLayout] for custom keyboards). */
     public fun show(
         type: KeyboardType = currentType,
         customLayout: KeyboardLayout? = this.customLayout
@@ -82,14 +89,17 @@ public class PosKeyboardController(
         )
     }
 
+    /** Hides the keyboard. */
     public fun hide() {
         _state.value = _state.value.copy(isVisible = false)
     }
 
+    /** Hides the keyboard if [type] is showing, otherwise shows [type]. */
     public fun toggle(type: KeyboardType = currentType) {
         if (isVisible && currentType == type) hide() else show(type)
     }
 
+    /** Switches the active keyboard [type] (resetting page and, if configured, Shift). */
     public fun switchType(type: KeyboardType, customLayout: KeyboardLayout? = null) {
         if (customLayout != null || type != KeyboardType.CUSTOM) this.customLayout = customLayout ?: this.customLayout
         val changed = type != currentType
@@ -104,6 +114,7 @@ public class PosKeyboardController(
         _state.value = _state.value.copy(shiftState = shift, activePageId = pageId)
     }
 
+    /** Replaces the keyboard [config]. */
     public fun updateConfig(config: KeyboardConfig) {
         this.config = config
     }

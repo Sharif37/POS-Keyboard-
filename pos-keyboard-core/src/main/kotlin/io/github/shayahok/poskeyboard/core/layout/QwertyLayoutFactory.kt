@@ -13,18 +13,30 @@ import io.github.shayahok.poskeyboard.core.model.KeyboardRow
 /** Builds QWERTY [KeyboardLayout]s with `ALPHA`, `SYMBOLS_PRIMARY` and `SYMBOLS_SECONDARY` pages. */
 public object QwertyLayoutFactory {
 
+    /** Page id of the letters page. */
     public const val PAGE_ALPHA: String = "alpha"
+    /** Page id of the primary symbols page (`?123`). */
     public const val PAGE_SYMBOLS_PRIMARY: String = "symbols_primary"
+    /** Page id of the secondary symbols page (`#+=`). */
     public const val PAGE_SYMBOLS_SECONDARY: String = "symbols_secondary"
 
+    /** Key id of the Shift key. */
     public const val KEY_SHIFT: String = "key_shift"
+    /** Key id of the Space bar. */
     public const val KEY_SPACE: String = "key_space"
+    /** Key id of the Backspace key. */
     public const val KEY_BACKSPACE: String = NumericLayoutFactory.KEY_BACKSPACE
+    /** Key id of the submit key. */
     public const val KEY_SUBMIT: String = NumericLayoutFactory.KEY_SUBMIT
+    /** Key id of the Hide-keyboard key. */
     public const val KEY_HIDE: String = NumericLayoutFactory.KEY_HIDE
+    /** Key id of the key switching to the primary symbols page. */
     public const val KEY_TO_SYMBOLS: String = "key_to_symbols"
+    /** Key id of the key switching to the secondary symbols page. */
     public const val KEY_TO_SECONDARY: String = "key_to_secondary"
+    /** Key id of the key switching back to letters. */
     public const val KEY_TO_ALPHA: String = "key_to_alpha"
+    /** Key id of the key switching to the primary symbols page. */
     public const val KEY_TO_PRIMARY: String = "key_to_primary"
 
     /** Creates the layout using [QwertyConfig.layoutProvider] or [DefaultEnglishQwertyLayoutProvider]. */
@@ -35,6 +47,7 @@ public object QwertyLayoutFactory {
 /** Built-in English QWERTY [QwertyLayoutProvider]. */
 public object DefaultEnglishQwertyLayoutProvider : QwertyLayoutProvider {
 
+    /** Builds the English QWERTY layout with letters, `?123` and `#+=` pages for [config]. */
     override fun createLayout(config: QwertyConfig): KeyboardLayout {
         val hidden = config.hiddenKeyIds
         fun vis(k: KeyDefinition) =

@@ -15,11 +15,17 @@ import io.github.shayahok.poskeyboard.core.model.KeyboardRow
  */
 public object NumericLayoutFactory {
 
+    /** Id of the single page of this layout. */
     public const val PAGE_ID: String = "numeric_main"
+    /** Key id of the Backspace key. */
     public const val KEY_BACKSPACE: String = "key_backspace"
+    /** Key id of the Clear key. */
     public const val KEY_CLEAR: String = "key_clear"
+    /** Key id of the Hide-keyboard key. */
     public const val KEY_HIDE: String = "key_hide"
+    /** Key id of the submit key. */
     public const val KEY_SUBMIT: String = "key_submit"
+    /** Key id of the `00` key. */
     public const val KEY_DOUBLE_ZERO: String = "key_00"
 
     /**

@@ -6,6 +6,7 @@ import io.github.shayahok.poskeyboard.core.config.InputValidator
 
 /**
  * Accepts candidate text whose UTF-16 length is at most [maxLength].
+ * @property maxLength Maximum allowed length.
  */
 public class MaxLengthValidator(public val maxLength: Int) : InputValidator {
     init {
@@ -18,6 +19,7 @@ public class MaxLengthValidator(public val maxLength: Int) : InputValidator {
 /**
  * Accepts candidate text only when **all** [validators] accept it.
  * An empty composite accepts everything.
+ * @property validators Validators that must all accept a candidate.
  */
 public class CompositeValidator(public val validators: List<InputValidator>) : InputValidator {
     public constructor(vararg validators: InputValidator) : this(validators.toList())
@@ -33,6 +35,7 @@ public class CompositeValidator(public val validators: List<InputValidator>) : I
  * string, a lone `-`, and a lone/trailing separator are valid intermediate states while typing
  * (a trailing separator is rejected when `maxDecimalPlaces == 0`).
  * Integer digits are limited to [DecimalConfig.maxIntegerDigits] when set.
+ * @property config Decimal rules to enforce.
  */
 public class DecimalValidator(public val config: DecimalConfig) : InputValidator {
 

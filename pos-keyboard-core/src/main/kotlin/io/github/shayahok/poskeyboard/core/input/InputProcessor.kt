@@ -10,7 +10,12 @@ import io.github.shayahok.poskeyboard.core.state.TextSnapshot
  * Outcome of applying a [KeyAction] to a [TextSnapshot].
  */
 public sealed interface TextEditResult {
-    /** The edit succeeded; the new [text] has the caret collapsed at [cursorPosition]. */
+    /**
+     * The edit succeeded; the new [text] has the caret collapsed at [cursorPosition].
+     *
+     * @property text The resulting text.
+     * @property cursorPosition Caret position after the edit.
+     */
     public data class Updated(public val text: String, public val cursorPosition: Int) : TextEditResult
 
     /** The edit would violate constraints or validation and was not applied. */
@@ -83,6 +88,7 @@ public class InputProcessor(
             )
         }
         if (start == 0) return TextEditResult.NoOp
+        /** The text. */
         val text = snapshot.text
         val removeFrom =
             if (start >= 2 && text[start - 1].isLowSurrogate() && text[start - 2].isHighSurrogate()) {

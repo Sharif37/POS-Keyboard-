@@ -16,10 +16,15 @@ import androidx.compose.ui.unit.dp
  */
 @Immutable
 public data class PosKeyboardIcons(
+    /** Icon used for the backspace key. */
     public val backspace: ImageVector = DefaultBackspaceIcon,
+    /** Icon used for the shift key. */
     public val shift: ImageVector = DefaultShiftIcon,
+    /** Icon used for the caps lock key. */
     public val capsLock: ImageVector = DefaultCapsLockIcon,
+    /** Icon used for the enter key. */
     public val enter: ImageVector = DefaultEnterIcon,
+    /** Icon used for the hide keyboard key. */
     public val hideKeyboard: ImageVector = DefaultHideKeyboardIcon
 )
 

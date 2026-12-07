@@ -1,4 +1,5 @@
 plugins {
+    alias(libs.plugins.dokka)
     alias(libs.plugins.android.library)
     alias(libs.plugins.kotlin.compose)
 }
@@ -50,4 +51,20 @@ dependencies {
 
     debugImplementation(libs.androidx.compose.ui.tooling)
     debugImplementation(libs.androidx.compose.ui.test.manifest)
+}
+
+dokka {
+    dokkaSourceSets {
+        // AGP 9's built-in Kotlin is not auto-detected by Dokka, so the source set is declared explicitly.
+        register("main") {
+            sourceRoots.from(file("src/main/kotlin"))
+            analysisPlatform.set(org.jetbrains.dokka.gradle.engine.parameters.KotlinPlatform.AndroidJVM)
+            reportUndocumented.set(true)
+            suppressGeneratedFiles.set(true)
+            perPackageOption {
+                matchingRegex.set(".*\\.internal.*")
+                suppress.set(true)
+            }
+        }
+    }
 }
