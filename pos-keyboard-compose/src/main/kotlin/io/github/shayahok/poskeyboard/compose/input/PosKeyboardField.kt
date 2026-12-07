@@ -41,6 +41,7 @@ import io.github.shayahok.poskeyboard.compose.theme.PosKeyboardDefaults
 import io.github.shayahok.poskeyboard.core.config.DecimalConfig
 import io.github.shayahok.poskeyboard.core.config.InputConstraints
 import io.github.shayahok.poskeyboard.core.input.DecimalValidator
+import io.github.shayahok.poskeyboard.core.model.KeyAction
 import io.github.shayahok.poskeyboard.core.model.KeyboardLayout
 import io.github.shayahok.poskeyboard.core.model.KeyboardType
 
@@ -70,6 +71,7 @@ public fun PosKeyboardField(
     maskChar: Char = '•',
     onSubmit: (() -> Unit)? = null,
     onHardwareScan: ((String) -> Unit)? = null,
+    hardwareInputConfig: HardwareInputConfig = HardwareInputConfig(),
     decorationBox: (@Composable (innerTextField: @Composable () -> Unit) -> Unit)? = null
 ) {
     val resolvedController = controller ?: rememberPosKeyboardController()
@@ -122,7 +124,8 @@ public fun PosKeyboardField(
                     autoHideOnSubmit = autoHideOnSubmit,
                     onSubmit = onSubmit,
                     onHardwareScan = onHardwareScan,
-                    useSystemKeyboard = useSystemKeyboard
+                    useSystemKeyboard = useSystemKeyboard,
+                    hardwareInputConfig = hardwareInputConfig
                 )
                 .then(if (isMasked) Modifier.semantics { password() } else Modifier),
             enabled = enabled,
@@ -163,6 +166,7 @@ public fun PosKeyboardField(
     maskChar: Char = '•',
     onSubmit: (() -> Unit)? = null,
     onHardwareScan: ((String) -> Unit)? = null,
+    hardwareInputConfig: HardwareInputConfig = HardwareInputConfig(),
     decorationBox: (@Composable (innerTextField: @Composable () -> Unit) -> Unit)? = null
 ) {
     val state = rememberTextFieldState(initialText = value, initialSelection = TextRange(value.length))
@@ -206,6 +210,7 @@ public fun PosKeyboardField(
         maskChar = maskChar,
         onSubmit = onSubmit,
         onHardwareScan = onHardwareScan,
+        hardwareInputConfig = hardwareInputConfig,
         decorationBox = decorationBox
     )
 }
@@ -225,7 +230,8 @@ public fun Modifier.posKeyboardTarget(
     autoHideOnSubmit: Boolean = true,
     onSubmit: (() -> Unit)? = null,
     onHardwareScan: ((String) -> Unit)? = null,
-    useSystemKeyboard: Boolean = false
+    useSystemKeyboard: Boolean = false,
+    hardwareInputConfig: HardwareInputConfig = HardwareInputConfig()
 ): Modifier = composed {
     val resolved = controller ?: LocalPosKeyboardController.current
         ?: error("posKeyboardTarget requires a PosKeyboardController (pass one or wrap in a keyboard host).")
@@ -257,6 +263,11 @@ public fun Modifier.posKeyboardTarget(
         onDispose { if (focused) resolved.detachTarget(target) }
     }
     Modifier
+        .hardwareInputBridge(
+            config = hardwareInputConfig,
+            onHardwareScan = { code -> currentScan?.invoke(code) ?: resolved.dispatchAction(KeyAction.Submit, "hardware") },
+            onSubmit = { resolved.dispatchAction(KeyAction.Submit, "hardware") }
+        )
         .onFocusChanged { focused = it.isFocused }
         .pointerInput(resolved, target) {
             // Re-show the in-app keyboard when an already-focused field is tapped again.

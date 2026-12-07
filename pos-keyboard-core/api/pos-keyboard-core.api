@@ -276,6 +276,38 @@ public final class io/github/shayahok/poskeyboard/core/input/DecimalValidator : 
 	public fun isValid (Ljava/lang/String;)Z
 }
 
+public final class io/github/shayahok/poskeyboard/core/input/HardwareScanDetector {
+	public fun <init> ()V
+	public fun <init> (JI)V
+	public synthetic fun <init> (JIILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun getInterKeyTimeoutMs ()J
+	public final fun getMinLength ()I
+	public final fun onCharacter (Ljava/lang/String;J)V
+	public final fun onTerminator (J)Lio/github/shayahok/poskeyboard/core/input/HardwareScanResult;
+	public final fun reset ()V
+}
+
+public abstract interface class io/github/shayahok/poskeyboard/core/input/HardwareScanResult {
+}
+
+public final class io/github/shayahok/poskeyboard/core/input/HardwareScanResult$NotAScan : io/github/shayahok/poskeyboard/core/input/HardwareScanResult {
+	public static final field INSTANCE Lio/github/shayahok/poskeyboard/core/input/HardwareScanResult$NotAScan;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/shayahok/poskeyboard/core/input/HardwareScanResult$Scan : io/github/shayahok/poskeyboard/core/input/HardwareScanResult {
+	public fun <init> (Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Lio/github/shayahok/poskeyboard/core/input/HardwareScanResult$Scan;
+	public static synthetic fun copy$default (Lio/github/shayahok/poskeyboard/core/input/HardwareScanResult$Scan;Ljava/lang/String;ILjava/lang/Object;)Lio/github/shayahok/poskeyboard/core/input/HardwareScanResult$Scan;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCode ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
 public final class io/github/shayahok/poskeyboard/core/input/InputProcessor {
 	public fun <init> ()V
 	public fun <init> (Lio/github/shayahok/poskeyboard/core/config/InputConstraints;)V
@@ -318,6 +350,19 @@ public final class io/github/shayahok/poskeyboard/core/input/TextEditResult$Upda
 	public final fun getText ()Ljava/lang/String;
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/shayahok/poskeyboard/core/layout/DecimalLayoutFactory {
+	public static final field INSTANCE Lio/github/shayahok/poskeyboard/core/layout/DecimalLayoutFactory;
+	public static final field KEY_BACKSPACE Ljava/lang/String;
+	public static final field KEY_CLEAR Ljava/lang/String;
+	public static final field KEY_DOUBLE_ZERO Ljava/lang/String;
+	public static final field KEY_HIDE Ljava/lang/String;
+	public static final field KEY_SEPARATOR Ljava/lang/String;
+	public static final field KEY_SUBMIT Ljava/lang/String;
+	public static final field PAGE_ID Ljava/lang/String;
+	public final fun create (Lio/github/shayahok/poskeyboard/core/config/DecimalConfig;)Lio/github/shayahok/poskeyboard/core/model/KeyboardLayout;
+	public static synthetic fun create$default (Lio/github/shayahok/poskeyboard/core/layout/DecimalLayoutFactory;Lio/github/shayahok/poskeyboard/core/config/DecimalConfig;ILjava/lang/Object;)Lio/github/shayahok/poskeyboard/core/model/KeyboardLayout;
 }
 
 public final class io/github/shayahok/poskeyboard/core/layout/NumericLayoutFactory {
