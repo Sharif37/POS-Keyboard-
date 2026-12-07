@@ -570,6 +570,15 @@ public final class io/github/shayahok/poskeyboard/core/state/ShiftState : java/l
 	public static fun values ()[Lio/github/shayahok/poskeyboard/core/state/ShiftState;
 }
 
+public final class io/github/shayahok/poskeyboard/core/state/ShiftTransitions {
+	public static final field DOUBLE_TAP_WINDOW_MS J
+	public static final field INSTANCE Lio/github/shayahok/poskeyboard/core/state/ShiftTransitions;
+	public final fun afterCharacter (Lio/github/shayahok/poskeyboard/core/state/ShiftState;)Lio/github/shayahok/poskeyboard/core/state/ShiftState;
+	public final fun onLockCaps (Lio/github/shayahok/poskeyboard/core/state/ShiftState;)Lio/github/shayahok/poskeyboard/core/state/ShiftState;
+	public final fun onShiftTap (Lio/github/shayahok/poskeyboard/core/state/ShiftState;Ljava/lang/Long;)Lio/github/shayahok/poskeyboard/core/state/ShiftState;
+	public static synthetic fun onShiftTap$default (Lio/github/shayahok/poskeyboard/core/state/ShiftTransitions;Lio/github/shayahok/poskeyboard/core/state/ShiftState;Ljava/lang/Long;ILjava/lang/Object;)Lio/github/shayahok/poskeyboard/core/state/ShiftState;
+}
+
 public final class io/github/shayahok/poskeyboard/core/state/TextSnapshot {
 	public fun <init> (Ljava/lang/String;II)V
 	public synthetic fun <init> (Ljava/lang/String;IIILkotlin/jvm/internal/DefaultConstructorMarker;)V
