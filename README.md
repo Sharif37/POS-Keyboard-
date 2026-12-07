@@ -12,6 +12,32 @@ POSKeyBoard runs inside your own UI. It needs no `InputMethodService`, never ope
 
 Requirements: `minSdk 23` (compiled against API 36, tested on Android 6 through Android 17), Compose BOM, Kotlin 2.2+. The libraries do **not** depend on Material 3.
 
+## Screenshots
+
+Captured from the `sample` app on a Pixel 7 (Android 17). Regenerate them with
+`./gradlew :sample:installDebug :sample:installDebugAndroidTest` and
+`adb shell am instrument -w -e class io.github.sharif37.poskeyboard.sample.ScreenshotsTest -e screenshots true io.github.sharif37.poskeyboard.sample.test/androidx.test.runner.AndroidJUnitRunner`.
+
+| Masked numeric PIN | Decimal price entry |
+| :---: | :---: |
+| ![Numeric keyboard with masked PIN](docs/screenshots/01-numeric-masked-pin.png) | ![Decimal keyboard](docs/screenshots/02-decimal-price.png) |
+
+| QWERTY with Shift | Symbols page (`?123`) |
+| :---: | :---: |
+| ![QWERTY keyboard](docs/screenshots/03-qwerty-search.png) | ![QWERTY symbols page](docs/screenshots/04-qwerty-symbols.png) |
+
+| Custom quick-tender layout | Floating (draggable) |
+| :---: | :---: |
+| ![Custom cash tender keyboard](docs/screenshots/05-custom-quick-tender.png) | ![Floating keyboard](docs/screenshots/06-floating-keyboard.png) |
+
+| Full-screen with input preview | Dark theme |
+| :---: | :---: |
+| ![Full-screen keyboard](docs/screenshots/07-fullscreen-preview.png) | ![Dark theme](docs/screenshots/08-dark-theme.png) |
+
+| High-contrast theme | Sample app home |
+| :---: | :---: |
+| ![High-contrast theme](docs/screenshots/09-high-contrast-theme.png) | ![Sample app](docs/screenshots/00-sample-home.png) |
+
 ## Install
 
 ```kotlin
