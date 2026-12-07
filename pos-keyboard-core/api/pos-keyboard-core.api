@@ -365,6 +365,11 @@ public final class io/github/shayahok/poskeyboard/core/layout/DecimalLayoutFacto
 	public static synthetic fun create$default (Lio/github/shayahok/poskeyboard/core/layout/DecimalLayoutFactory;Lio/github/shayahok/poskeyboard/core/config/DecimalConfig;ILjava/lang/Object;)Lio/github/shayahok/poskeyboard/core/model/KeyboardLayout;
 }
 
+public final class io/github/shayahok/poskeyboard/core/layout/DefaultEnglishQwertyLayoutProvider : io/github/shayahok/poskeyboard/core/config/QwertyLayoutProvider {
+	public static final field INSTANCE Lio/github/shayahok/poskeyboard/core/layout/DefaultEnglishQwertyLayoutProvider;
+	public fun createLayout (Lio/github/shayahok/poskeyboard/core/config/QwertyConfig;)Lio/github/shayahok/poskeyboard/core/model/KeyboardLayout;
+}
+
 public final class io/github/shayahok/poskeyboard/core/layout/NumericLayoutFactory {
 	public static final field INSTANCE Lio/github/shayahok/poskeyboard/core/layout/NumericLayoutFactory;
 	public static final field KEY_BACKSPACE Ljava/lang/String;
@@ -375,6 +380,24 @@ public final class io/github/shayahok/poskeyboard/core/layout/NumericLayoutFacto
 	public static final field PAGE_ID Ljava/lang/String;
 	public final fun create (Lio/github/shayahok/poskeyboard/core/config/NumericConfig;)Lio/github/shayahok/poskeyboard/core/model/KeyboardLayout;
 	public static synthetic fun create$default (Lio/github/shayahok/poskeyboard/core/layout/NumericLayoutFactory;Lio/github/shayahok/poskeyboard/core/config/NumericConfig;ILjava/lang/Object;)Lio/github/shayahok/poskeyboard/core/model/KeyboardLayout;
+}
+
+public final class io/github/shayahok/poskeyboard/core/layout/QwertyLayoutFactory {
+	public static final field INSTANCE Lio/github/shayahok/poskeyboard/core/layout/QwertyLayoutFactory;
+	public static final field KEY_BACKSPACE Ljava/lang/String;
+	public static final field KEY_HIDE Ljava/lang/String;
+	public static final field KEY_SHIFT Ljava/lang/String;
+	public static final field KEY_SPACE Ljava/lang/String;
+	public static final field KEY_SUBMIT Ljava/lang/String;
+	public static final field KEY_TO_ALPHA Ljava/lang/String;
+	public static final field KEY_TO_PRIMARY Ljava/lang/String;
+	public static final field KEY_TO_SECONDARY Ljava/lang/String;
+	public static final field KEY_TO_SYMBOLS Ljava/lang/String;
+	public static final field PAGE_ALPHA Ljava/lang/String;
+	public static final field PAGE_SYMBOLS_PRIMARY Ljava/lang/String;
+	public static final field PAGE_SYMBOLS_SECONDARY Ljava/lang/String;
+	public final fun create (Lio/github/shayahok/poskeyboard/core/config/QwertyConfig;)Lio/github/shayahok/poskeyboard/core/model/KeyboardLayout;
+	public static synthetic fun create$default (Lio/github/shayahok/poskeyboard/core/layout/QwertyLayoutFactory;Lio/github/shayahok/poskeyboard/core/config/QwertyConfig;ILjava/lang/Object;)Lio/github/shayahok/poskeyboard/core/model/KeyboardLayout;
 }
 
 public abstract interface class io/github/shayahok/poskeyboard/core/model/KeyAction {
