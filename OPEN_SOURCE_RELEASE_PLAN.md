@@ -23,19 +23,19 @@ POSKeyBoard/
 │   ├── api/
 │   │   └── pos-keyboard-core.api          # Binary Compatibility Validator baseline
 │   ├── src/
-│   │   ├── main/kotlin/io/github/shayahok/poskeyboard/core/...
-│   │   └── test/kotlin/io/github/shayahok/poskeyboard/core/...
+│   │   ├── main/kotlin/io/github/sharif37/poskeyboard/core/...
+│   │   └── test/kotlin/io/github/sharif37/poskeyboard/core/...
 │   └── build.gradle.kts
 ├── pos-keyboard-compose/
 │   ├── api/
 │   │   └── pos-keyboard-compose.api       # Binary Compatibility Validator baseline
 │   ├── src/
-│   │   ├── main/kotlin/io/github/shayahok/poskeyboard/compose/...
+│   │   ├── main/kotlin/io/github/sharif37/poskeyboard/compose/...
 │   │   ├── test/kotlin/...
 │   │   └── androidTest/kotlin/...
 │   └── build.gradle.kts
 ├── sample/
-│   ├── src/main/kotlin/io/github/shayahok/poskeyboard/sample/...
+│   ├── src/main/kotlin/io/github/sharif37/poskeyboard/sample/...
 │   └── build.gradle.kts
 ├── docs/                                  # Architecture, guides, screenshots
 ├── build.gradle.kts
@@ -93,10 +93,10 @@ POSKeyBoard follows **Semantic Versioning 2.0.0** (`MAJOR.MINOR.PATCH`):
 Publishing targets **Sonatype Central Portal** (`central.sonatype.com`) using **`com.vanniktech.maven.publish`** (`0.37.0+`).
 
 ### Coordinates & Artifacts
-- `groupId`: `io.github.shayahok` (Kotlin package root: `io.github.shayahok.poskeyboard.*`)
+- `groupId`: `io.github.sharif37` (Kotlin package root: `io.github.sharif37.poskeyboard.*`)
 - Artifacts published:
-  1. `io.github.shayahok:pos-keyboard-core:0.1.0` (JVM JAR + `-sources.jar` + `-javadoc.jar` via Dokka)
-  2. `io.github.shayahok:pos-keyboard-compose:0.1.0` (Android AAR + `-sources.jar` + `-javadoc.jar` via Dokka, declaring POM dependency on `pos-keyboard-core`)
+  1. `io.github.sharif37:pos-keyboard-core:0.1.0` (JVM JAR + `-sources.jar` + `-javadoc.jar` via Dokka)
+  2. `io.github.sharif37:pos-keyboard-compose:0.1.0` (Android AAR + `-sources.jar` + `-javadoc.jar` via Dokka, declaring POM dependency on `pos-keyboard-core`)
 
 ### Required Gradle Publishing Configuration
 - `publishToMavenCentral(automaticRelease = true)`

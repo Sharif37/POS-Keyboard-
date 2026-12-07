@@ -1,7 +1,7 @@
-public final class io/github/shayahok/poskeyboard/core/config/DecimalConfig {
+public final class io/github/sharif37/poskeyboard/core/config/DecimalConfig {
 	public fun <init> ()V
-	public fun <init> (CILjava/lang/Integer;ZZLio/github/shayahok/poskeyboard/core/config/NumericKeyOrder;ZZZLjava/lang/String;Ljava/lang/String;Ljava/util/Set;)V
-	public synthetic fun <init> (CILjava/lang/Integer;ZZLio/github/shayahok/poskeyboard/core/config/NumericKeyOrder;ZZZLjava/lang/String;Ljava/lang/String;Ljava/util/Set;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun <init> (CILjava/lang/Integer;ZZLio/github/sharif37/poskeyboard/core/config/NumericKeyOrder;ZZZLjava/lang/String;Ljava/lang/String;Ljava/util/Set;)V
+	public synthetic fun <init> (CILjava/lang/Integer;ZZLio/github/sharif37/poskeyboard/core/config/NumericKeyOrder;ZZZLjava/lang/String;Ljava/lang/String;Ljava/util/Set;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun component1 ()C
 	public final fun component10 ()Ljava/lang/String;
 	public final fun component11 ()Ljava/lang/String;
@@ -10,19 +10,19 @@ public final class io/github/shayahok/poskeyboard/core/config/DecimalConfig {
 	public final fun component3 ()Ljava/lang/Integer;
 	public final fun component4 ()Z
 	public final fun component5 ()Z
-	public final fun component6 ()Lio/github/shayahok/poskeyboard/core/config/NumericKeyOrder;
+	public final fun component6 ()Lio/github/sharif37/poskeyboard/core/config/NumericKeyOrder;
 	public final fun component7 ()Z
 	public final fun component8 ()Z
 	public final fun component9 ()Z
-	public final fun copy (CILjava/lang/Integer;ZZLio/github/shayahok/poskeyboard/core/config/NumericKeyOrder;ZZZLjava/lang/String;Ljava/lang/String;Ljava/util/Set;)Lio/github/shayahok/poskeyboard/core/config/DecimalConfig;
-	public static synthetic fun copy$default (Lio/github/shayahok/poskeyboard/core/config/DecimalConfig;CILjava/lang/Integer;ZZLio/github/shayahok/poskeyboard/core/config/NumericKeyOrder;ZZZLjava/lang/String;Ljava/lang/String;Ljava/util/Set;ILjava/lang/Object;)Lio/github/shayahok/poskeyboard/core/config/DecimalConfig;
+	public final fun copy (CILjava/lang/Integer;ZZLio/github/sharif37/poskeyboard/core/config/NumericKeyOrder;ZZZLjava/lang/String;Ljava/lang/String;Ljava/util/Set;)Lio/github/sharif37/poskeyboard/core/config/DecimalConfig;
+	public static synthetic fun copy$default (Lio/github/sharif37/poskeyboard/core/config/DecimalConfig;CILjava/lang/Integer;ZZLio/github/sharif37/poskeyboard/core/config/NumericKeyOrder;ZZZLjava/lang/String;Ljava/lang/String;Ljava/util/Set;ILjava/lang/Object;)Lio/github/sharif37/poskeyboard/core/config/DecimalConfig;
 	public fun equals (Ljava/lang/Object;)Z
 	public final fun getAllowNegative ()Z
 	public final fun getAutoPrefixLeadingZero ()Z
 	public final fun getClearLabel ()Ljava/lang/String;
 	public final fun getDecimalSeparator ()C
 	public final fun getHiddenKeyIds ()Ljava/util/Set;
-	public final fun getKeyOrder ()Lio/github/shayahok/poskeyboard/core/config/NumericKeyOrder;
+	public final fun getKeyOrder ()Lio/github/sharif37/poskeyboard/core/config/NumericKeyOrder;
 	public final fun getMaxDecimalPlaces ()I
 	public final fun getMaxIntegerDigits ()Ljava/lang/Integer;
 	public final fun getShowClearKey ()Z
@@ -33,77 +33,77 @@ public final class io/github/shayahok/poskeyboard/core/config/DecimalConfig {
 	public fun toString ()Ljava/lang/String;
 }
 
-public final class io/github/shayahok/poskeyboard/core/config/InputConstraints {
+public final class io/github/sharif37/poskeyboard/core/config/InputConstraints {
 	public fun <init> ()V
-	public fun <init> (Ljava/lang/Integer;Lio/github/shayahok/poskeyboard/core/config/InputValidator;)V
-	public synthetic fun <init> (Ljava/lang/Integer;Lio/github/shayahok/poskeyboard/core/config/InputValidator;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun <init> (Ljava/lang/Integer;Lio/github/sharif37/poskeyboard/core/config/InputValidator;)V
+	public synthetic fun <init> (Ljava/lang/Integer;Lio/github/sharif37/poskeyboard/core/config/InputValidator;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun component1 ()Ljava/lang/Integer;
-	public final fun component2 ()Lio/github/shayahok/poskeyboard/core/config/InputValidator;
-	public final fun copy (Ljava/lang/Integer;Lio/github/shayahok/poskeyboard/core/config/InputValidator;)Lio/github/shayahok/poskeyboard/core/config/InputConstraints;
-	public static synthetic fun copy$default (Lio/github/shayahok/poskeyboard/core/config/InputConstraints;Ljava/lang/Integer;Lio/github/shayahok/poskeyboard/core/config/InputValidator;ILjava/lang/Object;)Lio/github/shayahok/poskeyboard/core/config/InputConstraints;
+	public final fun component2 ()Lio/github/sharif37/poskeyboard/core/config/InputValidator;
+	public final fun copy (Ljava/lang/Integer;Lio/github/sharif37/poskeyboard/core/config/InputValidator;)Lio/github/sharif37/poskeyboard/core/config/InputConstraints;
+	public static synthetic fun copy$default (Lio/github/sharif37/poskeyboard/core/config/InputConstraints;Ljava/lang/Integer;Lio/github/sharif37/poskeyboard/core/config/InputValidator;ILjava/lang/Object;)Lio/github/sharif37/poskeyboard/core/config/InputConstraints;
 	public fun equals (Ljava/lang/Object;)Z
 	public final fun getMaxLength ()Ljava/lang/Integer;
-	public final fun getValidator ()Lio/github/shayahok/poskeyboard/core/config/InputValidator;
+	public final fun getValidator ()Lio/github/sharif37/poskeyboard/core/config/InputValidator;
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
 }
 
-public abstract interface class io/github/shayahok/poskeyboard/core/config/InputValidator {
+public abstract interface class io/github/sharif37/poskeyboard/core/config/InputValidator {
 	public abstract fun isValid (Ljava/lang/String;)Z
 }
 
-public final class io/github/shayahok/poskeyboard/core/config/KeyTriggerMode : java/lang/Enum {
-	public static final field ON_PRESS Lio/github/shayahok/poskeyboard/core/config/KeyTriggerMode;
-	public static final field ON_RELEASE Lio/github/shayahok/poskeyboard/core/config/KeyTriggerMode;
+public final class io/github/sharif37/poskeyboard/core/config/KeyTriggerMode : java/lang/Enum {
+	public static final field ON_PRESS Lio/github/sharif37/poskeyboard/core/config/KeyTriggerMode;
+	public static final field ON_RELEASE Lio/github/sharif37/poskeyboard/core/config/KeyTriggerMode;
 	public static fun getEntries ()Lkotlin/enums/EnumEntries;
-	public static fun valueOf (Ljava/lang/String;)Lio/github/shayahok/poskeyboard/core/config/KeyTriggerMode;
-	public static fun values ()[Lio/github/shayahok/poskeyboard/core/config/KeyTriggerMode;
+	public static fun valueOf (Ljava/lang/String;)Lio/github/sharif37/poskeyboard/core/config/KeyTriggerMode;
+	public static fun values ()[Lio/github/sharif37/poskeyboard/core/config/KeyTriggerMode;
 }
 
-public final class io/github/shayahok/poskeyboard/core/config/KeyboardConfig {
+public final class io/github/sharif37/poskeyboard/core/config/KeyboardConfig {
 	public fun <init> ()V
-	public fun <init> (Lio/github/shayahok/poskeyboard/core/config/KeyTriggerMode;ZZJJLio/github/shayahok/poskeyboard/core/config/NumericConfig;Lio/github/shayahok/poskeyboard/core/config/DecimalConfig;Lio/github/shayahok/poskeyboard/core/config/QwertyConfig;)V
-	public synthetic fun <init> (Lio/github/shayahok/poskeyboard/core/config/KeyTriggerMode;ZZJJLio/github/shayahok/poskeyboard/core/config/NumericConfig;Lio/github/shayahok/poskeyboard/core/config/DecimalConfig;Lio/github/shayahok/poskeyboard/core/config/QwertyConfig;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
-	public final fun component1 ()Lio/github/shayahok/poskeyboard/core/config/KeyTriggerMode;
+	public fun <init> (Lio/github/sharif37/poskeyboard/core/config/KeyTriggerMode;ZZJJLio/github/sharif37/poskeyboard/core/config/NumericConfig;Lio/github/sharif37/poskeyboard/core/config/DecimalConfig;Lio/github/sharif37/poskeyboard/core/config/QwertyConfig;)V
+	public synthetic fun <init> (Lio/github/sharif37/poskeyboard/core/config/KeyTriggerMode;ZZJJLio/github/sharif37/poskeyboard/core/config/NumericConfig;Lio/github/sharif37/poskeyboard/core/config/DecimalConfig;Lio/github/sharif37/poskeyboard/core/config/QwertyConfig;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Lio/github/sharif37/poskeyboard/core/config/KeyTriggerMode;
 	public final fun component2 ()Z
 	public final fun component3 ()Z
 	public final fun component4 ()J
 	public final fun component5 ()J
-	public final fun component6 ()Lio/github/shayahok/poskeyboard/core/config/NumericConfig;
-	public final fun component7 ()Lio/github/shayahok/poskeyboard/core/config/DecimalConfig;
-	public final fun component8 ()Lio/github/shayahok/poskeyboard/core/config/QwertyConfig;
-	public final fun copy (Lio/github/shayahok/poskeyboard/core/config/KeyTriggerMode;ZZJJLio/github/shayahok/poskeyboard/core/config/NumericConfig;Lio/github/shayahok/poskeyboard/core/config/DecimalConfig;Lio/github/shayahok/poskeyboard/core/config/QwertyConfig;)Lio/github/shayahok/poskeyboard/core/config/KeyboardConfig;
-	public static synthetic fun copy$default (Lio/github/shayahok/poskeyboard/core/config/KeyboardConfig;Lio/github/shayahok/poskeyboard/core/config/KeyTriggerMode;ZZJJLio/github/shayahok/poskeyboard/core/config/NumericConfig;Lio/github/shayahok/poskeyboard/core/config/DecimalConfig;Lio/github/shayahok/poskeyboard/core/config/QwertyConfig;ILjava/lang/Object;)Lio/github/shayahok/poskeyboard/core/config/KeyboardConfig;
+	public final fun component6 ()Lio/github/sharif37/poskeyboard/core/config/NumericConfig;
+	public final fun component7 ()Lio/github/sharif37/poskeyboard/core/config/DecimalConfig;
+	public final fun component8 ()Lio/github/sharif37/poskeyboard/core/config/QwertyConfig;
+	public final fun copy (Lio/github/sharif37/poskeyboard/core/config/KeyTriggerMode;ZZJJLio/github/sharif37/poskeyboard/core/config/NumericConfig;Lio/github/sharif37/poskeyboard/core/config/DecimalConfig;Lio/github/sharif37/poskeyboard/core/config/QwertyConfig;)Lio/github/sharif37/poskeyboard/core/config/KeyboardConfig;
+	public static synthetic fun copy$default (Lio/github/sharif37/poskeyboard/core/config/KeyboardConfig;Lio/github/sharif37/poskeyboard/core/config/KeyTriggerMode;ZZJJLio/github/sharif37/poskeyboard/core/config/NumericConfig;Lio/github/sharif37/poskeyboard/core/config/DecimalConfig;Lio/github/sharif37/poskeyboard/core/config/QwertyConfig;ILjava/lang/Object;)Lio/github/sharif37/poskeyboard/core/config/KeyboardConfig;
 	public fun equals (Ljava/lang/Object;)Z
 	public final fun getAudioFeedbackEnabled ()Z
 	public final fun getBackspaceRepeatInitialDelayMs ()J
 	public final fun getBackspaceRepeatIntervalMs ()J
-	public final fun getDecimal ()Lio/github/shayahok/poskeyboard/core/config/DecimalConfig;
+	public final fun getDecimal ()Lio/github/sharif37/poskeyboard/core/config/DecimalConfig;
 	public final fun getHapticFeedbackEnabled ()Z
-	public final fun getNumeric ()Lio/github/shayahok/poskeyboard/core/config/NumericConfig;
-	public final fun getQwerty ()Lio/github/shayahok/poskeyboard/core/config/QwertyConfig;
-	public final fun getTriggerMode ()Lio/github/shayahok/poskeyboard/core/config/KeyTriggerMode;
+	public final fun getNumeric ()Lio/github/sharif37/poskeyboard/core/config/NumericConfig;
+	public final fun getQwerty ()Lio/github/sharif37/poskeyboard/core/config/QwertyConfig;
+	public final fun getTriggerMode ()Lio/github/sharif37/poskeyboard/core/config/KeyTriggerMode;
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
 }
 
-public final class io/github/shayahok/poskeyboard/core/config/NumericConfig {
+public final class io/github/sharif37/poskeyboard/core/config/NumericConfig {
 	public fun <init> ()V
-	public fun <init> (Lio/github/shayahok/poskeyboard/core/config/NumericKeyOrder;ZZZLjava/lang/String;Ljava/lang/String;Ljava/util/Set;)V
-	public synthetic fun <init> (Lio/github/shayahok/poskeyboard/core/config/NumericKeyOrder;ZZZLjava/lang/String;Ljava/lang/String;Ljava/util/Set;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
-	public final fun component1 ()Lio/github/shayahok/poskeyboard/core/config/NumericKeyOrder;
+	public fun <init> (Lio/github/sharif37/poskeyboard/core/config/NumericKeyOrder;ZZZLjava/lang/String;Ljava/lang/String;Ljava/util/Set;)V
+	public synthetic fun <init> (Lio/github/sharif37/poskeyboard/core/config/NumericKeyOrder;ZZZLjava/lang/String;Ljava/lang/String;Ljava/util/Set;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Lio/github/sharif37/poskeyboard/core/config/NumericKeyOrder;
 	public final fun component2 ()Z
 	public final fun component3 ()Z
 	public final fun component4 ()Z
 	public final fun component5 ()Ljava/lang/String;
 	public final fun component6 ()Ljava/lang/String;
 	public final fun component7 ()Ljava/util/Set;
-	public final fun copy (Lio/github/shayahok/poskeyboard/core/config/NumericKeyOrder;ZZZLjava/lang/String;Ljava/lang/String;Ljava/util/Set;)Lio/github/shayahok/poskeyboard/core/config/NumericConfig;
-	public static synthetic fun copy$default (Lio/github/shayahok/poskeyboard/core/config/NumericConfig;Lio/github/shayahok/poskeyboard/core/config/NumericKeyOrder;ZZZLjava/lang/String;Ljava/lang/String;Ljava/util/Set;ILjava/lang/Object;)Lio/github/shayahok/poskeyboard/core/config/NumericConfig;
+	public final fun copy (Lio/github/sharif37/poskeyboard/core/config/NumericKeyOrder;ZZZLjava/lang/String;Ljava/lang/String;Ljava/util/Set;)Lio/github/sharif37/poskeyboard/core/config/NumericConfig;
+	public static synthetic fun copy$default (Lio/github/sharif37/poskeyboard/core/config/NumericConfig;Lio/github/sharif37/poskeyboard/core/config/NumericKeyOrder;ZZZLjava/lang/String;Ljava/lang/String;Ljava/util/Set;ILjava/lang/Object;)Lio/github/sharif37/poskeyboard/core/config/NumericConfig;
 	public fun equals (Ljava/lang/Object;)Z
 	public final fun getClearLabel ()Ljava/lang/String;
 	public final fun getHiddenKeyIds ()Ljava/util/Set;
-	public final fun getKeyOrder ()Lio/github/shayahok/poskeyboard/core/config/NumericKeyOrder;
+	public final fun getKeyOrder ()Lio/github/sharif37/poskeyboard/core/config/NumericKeyOrder;
 	public final fun getShowClearKey ()Z
 	public final fun getShowDoubleZeroKey ()Z
 	public final fun getShowHideKey ()Z
@@ -112,29 +112,29 @@ public final class io/github/shayahok/poskeyboard/core/config/NumericConfig {
 	public fun toString ()Ljava/lang/String;
 }
 
-public final class io/github/shayahok/poskeyboard/core/config/NumericKeyOrder : java/lang/Enum {
-	public static final field CALCULATOR Lio/github/shayahok/poskeyboard/core/config/NumericKeyOrder;
-	public static final field TELEPHONE Lio/github/shayahok/poskeyboard/core/config/NumericKeyOrder;
+public final class io/github/sharif37/poskeyboard/core/config/NumericKeyOrder : java/lang/Enum {
+	public static final field CALCULATOR Lio/github/sharif37/poskeyboard/core/config/NumericKeyOrder;
+	public static final field TELEPHONE Lio/github/sharif37/poskeyboard/core/config/NumericKeyOrder;
 	public static fun getEntries ()Lkotlin/enums/EnumEntries;
-	public static fun valueOf (Ljava/lang/String;)Lio/github/shayahok/poskeyboard/core/config/NumericKeyOrder;
-	public static fun values ()[Lio/github/shayahok/poskeyboard/core/config/NumericKeyOrder;
+	public static fun valueOf (Ljava/lang/String;)Lio/github/sharif37/poskeyboard/core/config/NumericKeyOrder;
+	public static fun values ()[Lio/github/sharif37/poskeyboard/core/config/NumericKeyOrder;
 }
 
-public final class io/github/shayahok/poskeyboard/core/config/QwertyConfig {
+public final class io/github/sharif37/poskeyboard/core/config/QwertyConfig {
 	public fun <init> ()V
-	public fun <init> (ZZLjava/lang/String;ZLjava/util/Set;Lio/github/shayahok/poskeyboard/core/config/QwertyLayoutProvider;)V
-	public synthetic fun <init> (ZZLjava/lang/String;ZLjava/util/Set;Lio/github/shayahok/poskeyboard/core/config/QwertyLayoutProvider;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun <init> (ZZLjava/lang/String;ZLjava/util/Set;Lio/github/sharif37/poskeyboard/core/config/QwertyLayoutProvider;)V
+	public synthetic fun <init> (ZZLjava/lang/String;ZLjava/util/Set;Lio/github/sharif37/poskeyboard/core/config/QwertyLayoutProvider;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun component1 ()Z
 	public final fun component2 ()Z
 	public final fun component3 ()Ljava/lang/String;
 	public final fun component4 ()Z
 	public final fun component5 ()Ljava/util/Set;
-	public final fun component6 ()Lio/github/shayahok/poskeyboard/core/config/QwertyLayoutProvider;
-	public final fun copy (ZZLjava/lang/String;ZLjava/util/Set;Lio/github/shayahok/poskeyboard/core/config/QwertyLayoutProvider;)Lio/github/shayahok/poskeyboard/core/config/QwertyConfig;
-	public static synthetic fun copy$default (Lio/github/shayahok/poskeyboard/core/config/QwertyConfig;ZZLjava/lang/String;ZLjava/util/Set;Lio/github/shayahok/poskeyboard/core/config/QwertyLayoutProvider;ILjava/lang/Object;)Lio/github/shayahok/poskeyboard/core/config/QwertyConfig;
+	public final fun component6 ()Lio/github/sharif37/poskeyboard/core/config/QwertyLayoutProvider;
+	public final fun copy (ZZLjava/lang/String;ZLjava/util/Set;Lio/github/sharif37/poskeyboard/core/config/QwertyLayoutProvider;)Lio/github/sharif37/poskeyboard/core/config/QwertyConfig;
+	public static synthetic fun copy$default (Lio/github/sharif37/poskeyboard/core/config/QwertyConfig;ZZLjava/lang/String;ZLjava/util/Set;Lio/github/sharif37/poskeyboard/core/config/QwertyLayoutProvider;ILjava/lang/Object;)Lio/github/sharif37/poskeyboard/core/config/QwertyConfig;
 	public fun equals (Ljava/lang/Object;)Z
 	public final fun getHiddenKeyIds ()Ljava/util/Set;
-	public final fun getLayoutProvider ()Lio/github/shayahok/poskeyboard/core/config/QwertyLayoutProvider;
+	public final fun getLayoutProvider ()Lio/github/sharif37/poskeyboard/core/config/QwertyLayoutProvider;
 	public final fun getResetShiftOnFieldChange ()Z
 	public final fun getShowHideKey ()Z
 	public final fun getShowNumberRow ()Z
@@ -143,31 +143,31 @@ public final class io/github/shayahok/poskeyboard/core/config/QwertyConfig {
 	public fun toString ()Ljava/lang/String;
 }
 
-public abstract interface class io/github/shayahok/poskeyboard/core/config/QwertyLayoutProvider {
-	public abstract fun createLayout (Lio/github/shayahok/poskeyboard/core/config/QwertyConfig;)Lio/github/shayahok/poskeyboard/core/model/KeyboardLayout;
+public abstract interface class io/github/sharif37/poskeyboard/core/config/QwertyLayoutProvider {
+	public abstract fun createLayout (Lio/github/sharif37/poskeyboard/core/config/QwertyConfig;)Lio/github/sharif37/poskeyboard/core/model/KeyboardLayout;
 }
 
-public abstract interface class io/github/shayahok/poskeyboard/core/event/PosKeyEvent {
+public abstract interface class io/github/sharif37/poskeyboard/core/event/PosKeyEvent {
 	public abstract fun getKeyId ()Ljava/lang/String;
 }
 
-public final class io/github/shayahok/poskeyboard/core/event/PosKeyEvent$Backspace : io/github/shayahok/poskeyboard/core/event/PosKeyEvent {
+public final class io/github/sharif37/poskeyboard/core/event/PosKeyEvent$Backspace : io/github/sharif37/poskeyboard/core/event/PosKeyEvent {
 	public fun <init> (Ljava/lang/String;)V
 	public final fun component1 ()Ljava/lang/String;
-	public final fun copy (Ljava/lang/String;)Lio/github/shayahok/poskeyboard/core/event/PosKeyEvent$Backspace;
-	public static synthetic fun copy$default (Lio/github/shayahok/poskeyboard/core/event/PosKeyEvent$Backspace;Ljava/lang/String;ILjava/lang/Object;)Lio/github/shayahok/poskeyboard/core/event/PosKeyEvent$Backspace;
+	public final fun copy (Ljava/lang/String;)Lio/github/sharif37/poskeyboard/core/event/PosKeyEvent$Backspace;
+	public static synthetic fun copy$default (Lio/github/sharif37/poskeyboard/core/event/PosKeyEvent$Backspace;Ljava/lang/String;ILjava/lang/Object;)Lio/github/sharif37/poskeyboard/core/event/PosKeyEvent$Backspace;
 	public fun equals (Ljava/lang/Object;)Z
 	public fun getKeyId ()Ljava/lang/String;
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
 }
 
-public final class io/github/shayahok/poskeyboard/core/event/PosKeyEvent$CharacterInput : io/github/shayahok/poskeyboard/core/event/PosKeyEvent {
+public final class io/github/sharif37/poskeyboard/core/event/PosKeyEvent$CharacterInput : io/github/sharif37/poskeyboard/core/event/PosKeyEvent {
 	public fun <init> (Ljava/lang/String;Ljava/lang/String;)V
 	public final fun component1 ()Ljava/lang/String;
 	public final fun component2 ()Ljava/lang/String;
-	public final fun copy (Ljava/lang/String;Ljava/lang/String;)Lio/github/shayahok/poskeyboard/core/event/PosKeyEvent$CharacterInput;
-	public static synthetic fun copy$default (Lio/github/shayahok/poskeyboard/core/event/PosKeyEvent$CharacterInput;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lio/github/shayahok/poskeyboard/core/event/PosKeyEvent$CharacterInput;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;)Lio/github/sharif37/poskeyboard/core/event/PosKeyEvent$CharacterInput;
+	public static synthetic fun copy$default (Lio/github/sharif37/poskeyboard/core/event/PosKeyEvent$CharacterInput;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lio/github/sharif37/poskeyboard/core/event/PosKeyEvent$CharacterInput;
 	public fun equals (Ljava/lang/Object;)Z
 	public fun getKeyId ()Ljava/lang/String;
 	public final fun getText ()Ljava/lang/String;
@@ -175,25 +175,25 @@ public final class io/github/shayahok/poskeyboard/core/event/PosKeyEvent$Charact
 	public fun toString ()Ljava/lang/String;
 }
 
-public final class io/github/shayahok/poskeyboard/core/event/PosKeyEvent$Clear : io/github/shayahok/poskeyboard/core/event/PosKeyEvent {
+public final class io/github/sharif37/poskeyboard/core/event/PosKeyEvent$Clear : io/github/sharif37/poskeyboard/core/event/PosKeyEvent {
 	public fun <init> (Ljava/lang/String;)V
 	public final fun component1 ()Ljava/lang/String;
-	public final fun copy (Ljava/lang/String;)Lio/github/shayahok/poskeyboard/core/event/PosKeyEvent$Clear;
-	public static synthetic fun copy$default (Lio/github/shayahok/poskeyboard/core/event/PosKeyEvent$Clear;Ljava/lang/String;ILjava/lang/Object;)Lio/github/shayahok/poskeyboard/core/event/PosKeyEvent$Clear;
+	public final fun copy (Ljava/lang/String;)Lio/github/sharif37/poskeyboard/core/event/PosKeyEvent$Clear;
+	public static synthetic fun copy$default (Lio/github/sharif37/poskeyboard/core/event/PosKeyEvent$Clear;Ljava/lang/String;ILjava/lang/Object;)Lio/github/sharif37/poskeyboard/core/event/PosKeyEvent$Clear;
 	public fun equals (Ljava/lang/Object;)Z
 	public fun getKeyId ()Ljava/lang/String;
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
 }
 
-public final class io/github/shayahok/poskeyboard/core/event/PosKeyEvent$CustomAction : io/github/shayahok/poskeyboard/core/event/PosKeyEvent {
+public final class io/github/sharif37/poskeyboard/core/event/PosKeyEvent$CustomAction : io/github/sharif37/poskeyboard/core/event/PosKeyEvent {
 	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun component1 ()Ljava/lang/String;
 	public final fun component2 ()Ljava/lang/String;
 	public final fun component3 ()Ljava/lang/String;
-	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lio/github/shayahok/poskeyboard/core/event/PosKeyEvent$CustomAction;
-	public static synthetic fun copy$default (Lio/github/shayahok/poskeyboard/core/event/PosKeyEvent$CustomAction;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lio/github/shayahok/poskeyboard/core/event/PosKeyEvent$CustomAction;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lio/github/sharif37/poskeyboard/core/event/PosKeyEvent$CustomAction;
+	public static synthetic fun copy$default (Lio/github/sharif37/poskeyboard/core/event/PosKeyEvent$CustomAction;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lio/github/sharif37/poskeyboard/core/event/PosKeyEvent$CustomAction;
 	public fun equals (Ljava/lang/Object;)Z
 	public final fun getActionId ()Ljava/lang/String;
 	public fun getKeyId ()Ljava/lang/String;
@@ -202,36 +202,36 @@ public final class io/github/shayahok/poskeyboard/core/event/PosKeyEvent$CustomA
 	public fun toString ()Ljava/lang/String;
 }
 
-public final class io/github/shayahok/poskeyboard/core/event/PosKeyEvent$HideRequested : io/github/shayahok/poskeyboard/core/event/PosKeyEvent {
+public final class io/github/sharif37/poskeyboard/core/event/PosKeyEvent$HideRequested : io/github/sharif37/poskeyboard/core/event/PosKeyEvent {
 	public fun <init> (Ljava/lang/String;)V
 	public final fun component1 ()Ljava/lang/String;
-	public final fun copy (Ljava/lang/String;)Lio/github/shayahok/poskeyboard/core/event/PosKeyEvent$HideRequested;
-	public static synthetic fun copy$default (Lio/github/shayahok/poskeyboard/core/event/PosKeyEvent$HideRequested;Ljava/lang/String;ILjava/lang/Object;)Lio/github/shayahok/poskeyboard/core/event/PosKeyEvent$HideRequested;
+	public final fun copy (Ljava/lang/String;)Lio/github/sharif37/poskeyboard/core/event/PosKeyEvent$HideRequested;
+	public static synthetic fun copy$default (Lio/github/sharif37/poskeyboard/core/event/PosKeyEvent$HideRequested;Ljava/lang/String;ILjava/lang/Object;)Lio/github/sharif37/poskeyboard/core/event/PosKeyEvent$HideRequested;
 	public fun equals (Ljava/lang/Object;)Z
 	public fun getKeyId ()Ljava/lang/String;
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
 }
 
-public final class io/github/shayahok/poskeyboard/core/event/PosKeyEvent$KeyboardTypeSwitchRequested : io/github/shayahok/poskeyboard/core/event/PosKeyEvent {
-	public fun <init> (Ljava/lang/String;Lio/github/shayahok/poskeyboard/core/model/KeyboardType;)V
+public final class io/github/sharif37/poskeyboard/core/event/PosKeyEvent$KeyboardTypeSwitchRequested : io/github/sharif37/poskeyboard/core/event/PosKeyEvent {
+	public fun <init> (Ljava/lang/String;Lio/github/sharif37/poskeyboard/core/model/KeyboardType;)V
 	public final fun component1 ()Ljava/lang/String;
-	public final fun component2 ()Lio/github/shayahok/poskeyboard/core/model/KeyboardType;
-	public final fun copy (Ljava/lang/String;Lio/github/shayahok/poskeyboard/core/model/KeyboardType;)Lio/github/shayahok/poskeyboard/core/event/PosKeyEvent$KeyboardTypeSwitchRequested;
-	public static synthetic fun copy$default (Lio/github/shayahok/poskeyboard/core/event/PosKeyEvent$KeyboardTypeSwitchRequested;Ljava/lang/String;Lio/github/shayahok/poskeyboard/core/model/KeyboardType;ILjava/lang/Object;)Lio/github/shayahok/poskeyboard/core/event/PosKeyEvent$KeyboardTypeSwitchRequested;
+	public final fun component2 ()Lio/github/sharif37/poskeyboard/core/model/KeyboardType;
+	public final fun copy (Ljava/lang/String;Lio/github/sharif37/poskeyboard/core/model/KeyboardType;)Lio/github/sharif37/poskeyboard/core/event/PosKeyEvent$KeyboardTypeSwitchRequested;
+	public static synthetic fun copy$default (Lio/github/sharif37/poskeyboard/core/event/PosKeyEvent$KeyboardTypeSwitchRequested;Ljava/lang/String;Lio/github/sharif37/poskeyboard/core/model/KeyboardType;ILjava/lang/Object;)Lio/github/sharif37/poskeyboard/core/event/PosKeyEvent$KeyboardTypeSwitchRequested;
 	public fun equals (Ljava/lang/Object;)Z
 	public fun getKeyId ()Ljava/lang/String;
-	public final fun getTargetType ()Lio/github/shayahok/poskeyboard/core/model/KeyboardType;
+	public final fun getTargetType ()Lio/github/sharif37/poskeyboard/core/model/KeyboardType;
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
 }
 
-public final class io/github/shayahok/poskeyboard/core/event/PosKeyEvent$PageChanged : io/github/shayahok/poskeyboard/core/event/PosKeyEvent {
+public final class io/github/sharif37/poskeyboard/core/event/PosKeyEvent$PageChanged : io/github/sharif37/poskeyboard/core/event/PosKeyEvent {
 	public fun <init> (Ljava/lang/String;Ljava/lang/String;)V
 	public final fun component1 ()Ljava/lang/String;
 	public final fun component2 ()Ljava/lang/String;
-	public final fun copy (Ljava/lang/String;Ljava/lang/String;)Lio/github/shayahok/poskeyboard/core/event/PosKeyEvent$PageChanged;
-	public static synthetic fun copy$default (Lio/github/shayahok/poskeyboard/core/event/PosKeyEvent$PageChanged;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lio/github/shayahok/poskeyboard/core/event/PosKeyEvent$PageChanged;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;)Lio/github/sharif37/poskeyboard/core/event/PosKeyEvent$PageChanged;
+	public static synthetic fun copy$default (Lio/github/sharif37/poskeyboard/core/event/PosKeyEvent$PageChanged;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lio/github/sharif37/poskeyboard/core/event/PosKeyEvent$PageChanged;
 	public fun equals (Ljava/lang/Object;)Z
 	public fun getKeyId ()Ljava/lang/String;
 	public final fun getPageId ()Ljava/lang/String;
@@ -239,112 +239,112 @@ public final class io/github/shayahok/poskeyboard/core/event/PosKeyEvent$PageCha
 	public fun toString ()Ljava/lang/String;
 }
 
-public final class io/github/shayahok/poskeyboard/core/event/PosKeyEvent$ShiftChanged : io/github/shayahok/poskeyboard/core/event/PosKeyEvent {
-	public fun <init> (Ljava/lang/String;Lio/github/shayahok/poskeyboard/core/state/ShiftState;)V
+public final class io/github/sharif37/poskeyboard/core/event/PosKeyEvent$ShiftChanged : io/github/sharif37/poskeyboard/core/event/PosKeyEvent {
+	public fun <init> (Ljava/lang/String;Lio/github/sharif37/poskeyboard/core/state/ShiftState;)V
 	public final fun component1 ()Ljava/lang/String;
-	public final fun component2 ()Lio/github/shayahok/poskeyboard/core/state/ShiftState;
-	public final fun copy (Ljava/lang/String;Lio/github/shayahok/poskeyboard/core/state/ShiftState;)Lio/github/shayahok/poskeyboard/core/event/PosKeyEvent$ShiftChanged;
-	public static synthetic fun copy$default (Lio/github/shayahok/poskeyboard/core/event/PosKeyEvent$ShiftChanged;Ljava/lang/String;Lio/github/shayahok/poskeyboard/core/state/ShiftState;ILjava/lang/Object;)Lio/github/shayahok/poskeyboard/core/event/PosKeyEvent$ShiftChanged;
+	public final fun component2 ()Lio/github/sharif37/poskeyboard/core/state/ShiftState;
+	public final fun copy (Ljava/lang/String;Lio/github/sharif37/poskeyboard/core/state/ShiftState;)Lio/github/sharif37/poskeyboard/core/event/PosKeyEvent$ShiftChanged;
+	public static synthetic fun copy$default (Lio/github/sharif37/poskeyboard/core/event/PosKeyEvent$ShiftChanged;Ljava/lang/String;Lio/github/sharif37/poskeyboard/core/state/ShiftState;ILjava/lang/Object;)Lio/github/sharif37/poskeyboard/core/event/PosKeyEvent$ShiftChanged;
 	public fun equals (Ljava/lang/Object;)Z
 	public fun getKeyId ()Ljava/lang/String;
-	public final fun getShiftState ()Lio/github/shayahok/poskeyboard/core/state/ShiftState;
+	public final fun getShiftState ()Lio/github/sharif37/poskeyboard/core/state/ShiftState;
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
 }
 
-public final class io/github/shayahok/poskeyboard/core/event/PosKeyEvent$Submit : io/github/shayahok/poskeyboard/core/event/PosKeyEvent {
+public final class io/github/sharif37/poskeyboard/core/event/PosKeyEvent$Submit : io/github/sharif37/poskeyboard/core/event/PosKeyEvent {
 	public fun <init> (Ljava/lang/String;)V
 	public final fun component1 ()Ljava/lang/String;
-	public final fun copy (Ljava/lang/String;)Lio/github/shayahok/poskeyboard/core/event/PosKeyEvent$Submit;
-	public static synthetic fun copy$default (Lio/github/shayahok/poskeyboard/core/event/PosKeyEvent$Submit;Ljava/lang/String;ILjava/lang/Object;)Lio/github/shayahok/poskeyboard/core/event/PosKeyEvent$Submit;
+	public final fun copy (Ljava/lang/String;)Lio/github/sharif37/poskeyboard/core/event/PosKeyEvent$Submit;
+	public static synthetic fun copy$default (Lio/github/sharif37/poskeyboard/core/event/PosKeyEvent$Submit;Ljava/lang/String;ILjava/lang/Object;)Lio/github/sharif37/poskeyboard/core/event/PosKeyEvent$Submit;
 	public fun equals (Ljava/lang/Object;)Z
 	public fun getKeyId ()Ljava/lang/String;
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
 }
 
-public final class io/github/shayahok/poskeyboard/core/input/CompositeValidator : io/github/shayahok/poskeyboard/core/config/InputValidator {
+public final class io/github/sharif37/poskeyboard/core/input/CompositeValidator : io/github/sharif37/poskeyboard/core/config/InputValidator {
 	public fun <init> (Ljava/util/List;)V
-	public fun <init> ([Lio/github/shayahok/poskeyboard/core/config/InputValidator;)V
+	public fun <init> ([Lio/github/sharif37/poskeyboard/core/config/InputValidator;)V
 	public final fun getValidators ()Ljava/util/List;
 	public fun isValid (Ljava/lang/String;)Z
 }
 
-public final class io/github/shayahok/poskeyboard/core/input/DecimalValidator : io/github/shayahok/poskeyboard/core/config/InputValidator {
-	public fun <init> (Lio/github/shayahok/poskeyboard/core/config/DecimalConfig;)V
-	public final fun getConfig ()Lio/github/shayahok/poskeyboard/core/config/DecimalConfig;
+public final class io/github/sharif37/poskeyboard/core/input/DecimalValidator : io/github/sharif37/poskeyboard/core/config/InputValidator {
+	public fun <init> (Lio/github/sharif37/poskeyboard/core/config/DecimalConfig;)V
+	public final fun getConfig ()Lio/github/sharif37/poskeyboard/core/config/DecimalConfig;
 	public fun isValid (Ljava/lang/String;)Z
 }
 
-public final class io/github/shayahok/poskeyboard/core/input/HardwareScanDetector {
+public final class io/github/sharif37/poskeyboard/core/input/HardwareScanDetector {
 	public fun <init> ()V
 	public fun <init> (JI)V
 	public synthetic fun <init> (JIILkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun getInterKeyTimeoutMs ()J
 	public final fun getMinLength ()I
 	public final fun onCharacter (Ljava/lang/String;J)V
-	public final fun onTerminator (J)Lio/github/shayahok/poskeyboard/core/input/HardwareScanResult;
+	public final fun onTerminator (J)Lio/github/sharif37/poskeyboard/core/input/HardwareScanResult;
 	public final fun reset ()V
 }
 
-public abstract interface class io/github/shayahok/poskeyboard/core/input/HardwareScanResult {
+public abstract interface class io/github/sharif37/poskeyboard/core/input/HardwareScanResult {
 }
 
-public final class io/github/shayahok/poskeyboard/core/input/HardwareScanResult$NotAScan : io/github/shayahok/poskeyboard/core/input/HardwareScanResult {
-	public static final field INSTANCE Lio/github/shayahok/poskeyboard/core/input/HardwareScanResult$NotAScan;
+public final class io/github/sharif37/poskeyboard/core/input/HardwareScanResult$NotAScan : io/github/sharif37/poskeyboard/core/input/HardwareScanResult {
+	public static final field INSTANCE Lio/github/sharif37/poskeyboard/core/input/HardwareScanResult$NotAScan;
 	public fun equals (Ljava/lang/Object;)Z
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
 }
 
-public final class io/github/shayahok/poskeyboard/core/input/HardwareScanResult$Scan : io/github/shayahok/poskeyboard/core/input/HardwareScanResult {
+public final class io/github/sharif37/poskeyboard/core/input/HardwareScanResult$Scan : io/github/sharif37/poskeyboard/core/input/HardwareScanResult {
 	public fun <init> (Ljava/lang/String;)V
 	public final fun component1 ()Ljava/lang/String;
-	public final fun copy (Ljava/lang/String;)Lio/github/shayahok/poskeyboard/core/input/HardwareScanResult$Scan;
-	public static synthetic fun copy$default (Lio/github/shayahok/poskeyboard/core/input/HardwareScanResult$Scan;Ljava/lang/String;ILjava/lang/Object;)Lio/github/shayahok/poskeyboard/core/input/HardwareScanResult$Scan;
+	public final fun copy (Ljava/lang/String;)Lio/github/sharif37/poskeyboard/core/input/HardwareScanResult$Scan;
+	public static synthetic fun copy$default (Lio/github/sharif37/poskeyboard/core/input/HardwareScanResult$Scan;Ljava/lang/String;ILjava/lang/Object;)Lio/github/sharif37/poskeyboard/core/input/HardwareScanResult$Scan;
 	public fun equals (Ljava/lang/Object;)Z
 	public final fun getCode ()Ljava/lang/String;
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
 }
 
-public final class io/github/shayahok/poskeyboard/core/input/InputProcessor {
+public final class io/github/sharif37/poskeyboard/core/input/InputProcessor {
 	public fun <init> ()V
-	public fun <init> (Lio/github/shayahok/poskeyboard/core/config/InputConstraints;)V
-	public synthetic fun <init> (Lio/github/shayahok/poskeyboard/core/config/InputConstraints;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
-	public final fun apply (Lio/github/shayahok/poskeyboard/core/state/TextSnapshot;Lio/github/shayahok/poskeyboard/core/model/KeyAction;Lio/github/shayahok/poskeyboard/core/config/DecimalConfig;)Lio/github/shayahok/poskeyboard/core/input/TextEditResult;
-	public static synthetic fun apply$default (Lio/github/shayahok/poskeyboard/core/input/InputProcessor;Lio/github/shayahok/poskeyboard/core/state/TextSnapshot;Lio/github/shayahok/poskeyboard/core/model/KeyAction;Lio/github/shayahok/poskeyboard/core/config/DecimalConfig;ILjava/lang/Object;)Lio/github/shayahok/poskeyboard/core/input/TextEditResult;
+	public fun <init> (Lio/github/sharif37/poskeyboard/core/config/InputConstraints;)V
+	public synthetic fun <init> (Lio/github/sharif37/poskeyboard/core/config/InputConstraints;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun apply (Lio/github/sharif37/poskeyboard/core/state/TextSnapshot;Lio/github/sharif37/poskeyboard/core/model/KeyAction;Lio/github/sharif37/poskeyboard/core/config/DecimalConfig;)Lio/github/sharif37/poskeyboard/core/input/TextEditResult;
+	public static synthetic fun apply$default (Lio/github/sharif37/poskeyboard/core/input/InputProcessor;Lio/github/sharif37/poskeyboard/core/state/TextSnapshot;Lio/github/sharif37/poskeyboard/core/model/KeyAction;Lio/github/sharif37/poskeyboard/core/config/DecimalConfig;ILjava/lang/Object;)Lio/github/sharif37/poskeyboard/core/input/TextEditResult;
 }
 
-public final class io/github/shayahok/poskeyboard/core/input/MaxLengthValidator : io/github/shayahok/poskeyboard/core/config/InputValidator {
+public final class io/github/sharif37/poskeyboard/core/input/MaxLengthValidator : io/github/sharif37/poskeyboard/core/config/InputValidator {
 	public fun <init> (I)V
 	public final fun getMaxLength ()I
 	public fun isValid (Ljava/lang/String;)Z
 }
 
-public abstract interface class io/github/shayahok/poskeyboard/core/input/TextEditResult {
+public abstract interface class io/github/sharif37/poskeyboard/core/input/TextEditResult {
 }
 
-public final class io/github/shayahok/poskeyboard/core/input/TextEditResult$NoOp : io/github/shayahok/poskeyboard/core/input/TextEditResult {
-	public static final field INSTANCE Lio/github/shayahok/poskeyboard/core/input/TextEditResult$NoOp;
+public final class io/github/sharif37/poskeyboard/core/input/TextEditResult$NoOp : io/github/sharif37/poskeyboard/core/input/TextEditResult {
+	public static final field INSTANCE Lio/github/sharif37/poskeyboard/core/input/TextEditResult$NoOp;
 	public fun equals (Ljava/lang/Object;)Z
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
 }
 
-public final class io/github/shayahok/poskeyboard/core/input/TextEditResult$Rejected : io/github/shayahok/poskeyboard/core/input/TextEditResult {
-	public static final field INSTANCE Lio/github/shayahok/poskeyboard/core/input/TextEditResult$Rejected;
+public final class io/github/sharif37/poskeyboard/core/input/TextEditResult$Rejected : io/github/sharif37/poskeyboard/core/input/TextEditResult {
+	public static final field INSTANCE Lio/github/sharif37/poskeyboard/core/input/TextEditResult$Rejected;
 	public fun equals (Ljava/lang/Object;)Z
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
 }
 
-public final class io/github/shayahok/poskeyboard/core/input/TextEditResult$Updated : io/github/shayahok/poskeyboard/core/input/TextEditResult {
+public final class io/github/sharif37/poskeyboard/core/input/TextEditResult$Updated : io/github/sharif37/poskeyboard/core/input/TextEditResult {
 	public fun <init> (Ljava/lang/String;I)V
 	public final fun component1 ()Ljava/lang/String;
 	public final fun component2 ()I
-	public final fun copy (Ljava/lang/String;I)Lio/github/shayahok/poskeyboard/core/input/TextEditResult$Updated;
-	public static synthetic fun copy$default (Lio/github/shayahok/poskeyboard/core/input/TextEditResult$Updated;Ljava/lang/String;IILjava/lang/Object;)Lio/github/shayahok/poskeyboard/core/input/TextEditResult$Updated;
+	public final fun copy (Ljava/lang/String;I)Lio/github/sharif37/poskeyboard/core/input/TextEditResult$Updated;
+	public static synthetic fun copy$default (Lio/github/sharif37/poskeyboard/core/input/TextEditResult$Updated;Ljava/lang/String;IILjava/lang/Object;)Lio/github/sharif37/poskeyboard/core/input/TextEditResult$Updated;
 	public fun equals (Ljava/lang/Object;)Z
 	public final fun getCursorPosition ()I
 	public final fun getText ()Ljava/lang/String;
@@ -352,8 +352,8 @@ public final class io/github/shayahok/poskeyboard/core/input/TextEditResult$Upda
 	public fun toString ()Ljava/lang/String;
 }
 
-public final class io/github/shayahok/poskeyboard/core/layout/DecimalLayoutFactory {
-	public static final field INSTANCE Lio/github/shayahok/poskeyboard/core/layout/DecimalLayoutFactory;
+public final class io/github/sharif37/poskeyboard/core/layout/DecimalLayoutFactory {
+	public static final field INSTANCE Lio/github/sharif37/poskeyboard/core/layout/DecimalLayoutFactory;
 	public static final field KEY_BACKSPACE Ljava/lang/String;
 	public static final field KEY_CLEAR Ljava/lang/String;
 	public static final field KEY_DOUBLE_ZERO Ljava/lang/String;
@@ -361,46 +361,46 @@ public final class io/github/shayahok/poskeyboard/core/layout/DecimalLayoutFacto
 	public static final field KEY_SEPARATOR Ljava/lang/String;
 	public static final field KEY_SUBMIT Ljava/lang/String;
 	public static final field PAGE_ID Ljava/lang/String;
-	public final fun create (Lio/github/shayahok/poskeyboard/core/config/DecimalConfig;)Lio/github/shayahok/poskeyboard/core/model/KeyboardLayout;
-	public static synthetic fun create$default (Lio/github/shayahok/poskeyboard/core/layout/DecimalLayoutFactory;Lio/github/shayahok/poskeyboard/core/config/DecimalConfig;ILjava/lang/Object;)Lio/github/shayahok/poskeyboard/core/model/KeyboardLayout;
+	public final fun create (Lio/github/sharif37/poskeyboard/core/config/DecimalConfig;)Lio/github/sharif37/poskeyboard/core/model/KeyboardLayout;
+	public static synthetic fun create$default (Lio/github/sharif37/poskeyboard/core/layout/DecimalLayoutFactory;Lio/github/sharif37/poskeyboard/core/config/DecimalConfig;ILjava/lang/Object;)Lio/github/sharif37/poskeyboard/core/model/KeyboardLayout;
 }
 
-public final class io/github/shayahok/poskeyboard/core/layout/DefaultEnglishQwertyLayoutProvider : io/github/shayahok/poskeyboard/core/config/QwertyLayoutProvider {
-	public static final field INSTANCE Lio/github/shayahok/poskeyboard/core/layout/DefaultEnglishQwertyLayoutProvider;
-	public fun createLayout (Lio/github/shayahok/poskeyboard/core/config/QwertyConfig;)Lio/github/shayahok/poskeyboard/core/model/KeyboardLayout;
+public final class io/github/sharif37/poskeyboard/core/layout/DefaultEnglishQwertyLayoutProvider : io/github/sharif37/poskeyboard/core/config/QwertyLayoutProvider {
+	public static final field INSTANCE Lio/github/sharif37/poskeyboard/core/layout/DefaultEnglishQwertyLayoutProvider;
+	public fun createLayout (Lio/github/sharif37/poskeyboard/core/config/QwertyConfig;)Lio/github/sharif37/poskeyboard/core/model/KeyboardLayout;
 }
 
-public final class io/github/shayahok/poskeyboard/core/layout/KeyboardLayoutBuilder {
+public final class io/github/sharif37/poskeyboard/core/layout/KeyboardLayoutBuilder {
 	public final fun page (Ljava/lang/String;ZLkotlin/jvm/functions/Function1;)V
-	public static synthetic fun page$default (Lio/github/shayahok/poskeyboard/core/layout/KeyboardLayoutBuilder;Ljava/lang/String;ZLkotlin/jvm/functions/Function1;ILjava/lang/Object;)V
+	public static synthetic fun page$default (Lio/github/sharif37/poskeyboard/core/layout/KeyboardLayoutBuilder;Ljava/lang/String;ZLkotlin/jvm/functions/Function1;ILjava/lang/Object;)V
 }
 
-public abstract interface annotation class io/github/shayahok/poskeyboard/core/layout/KeyboardLayoutDsl : java/lang/annotation/Annotation {
+public abstract interface annotation class io/github/sharif37/poskeyboard/core/layout/KeyboardLayoutDsl : java/lang/annotation/Annotation {
 }
 
-public final class io/github/shayahok/poskeyboard/core/layout/KeyboardLayoutDslKt {
-	public static final fun keyboardLayout (Ljava/lang/String;Lkotlin/jvm/functions/Function1;)Lio/github/shayahok/poskeyboard/core/model/KeyboardLayout;
-	public static synthetic fun keyboardLayout$default (Ljava/lang/String;Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)Lio/github/shayahok/poskeyboard/core/model/KeyboardLayout;
+public final class io/github/sharif37/poskeyboard/core/layout/KeyboardLayoutDslKt {
+	public static final fun keyboardLayout (Ljava/lang/String;Lkotlin/jvm/functions/Function1;)Lio/github/sharif37/poskeyboard/core/model/KeyboardLayout;
+	public static synthetic fun keyboardLayout$default (Ljava/lang/String;Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)Lio/github/sharif37/poskeyboard/core/model/KeyboardLayout;
 }
 
-public final class io/github/shayahok/poskeyboard/core/layout/NumericLayoutFactory {
-	public static final field INSTANCE Lio/github/shayahok/poskeyboard/core/layout/NumericLayoutFactory;
+public final class io/github/sharif37/poskeyboard/core/layout/NumericLayoutFactory {
+	public static final field INSTANCE Lio/github/sharif37/poskeyboard/core/layout/NumericLayoutFactory;
 	public static final field KEY_BACKSPACE Ljava/lang/String;
 	public static final field KEY_CLEAR Ljava/lang/String;
 	public static final field KEY_DOUBLE_ZERO Ljava/lang/String;
 	public static final field KEY_HIDE Ljava/lang/String;
 	public static final field KEY_SUBMIT Ljava/lang/String;
 	public static final field PAGE_ID Ljava/lang/String;
-	public final fun create (Lio/github/shayahok/poskeyboard/core/config/NumericConfig;)Lio/github/shayahok/poskeyboard/core/model/KeyboardLayout;
-	public static synthetic fun create$default (Lio/github/shayahok/poskeyboard/core/layout/NumericLayoutFactory;Lio/github/shayahok/poskeyboard/core/config/NumericConfig;ILjava/lang/Object;)Lio/github/shayahok/poskeyboard/core/model/KeyboardLayout;
+	public final fun create (Lio/github/sharif37/poskeyboard/core/config/NumericConfig;)Lio/github/sharif37/poskeyboard/core/model/KeyboardLayout;
+	public static synthetic fun create$default (Lio/github/sharif37/poskeyboard/core/layout/NumericLayoutFactory;Lio/github/sharif37/poskeyboard/core/config/NumericConfig;ILjava/lang/Object;)Lio/github/sharif37/poskeyboard/core/model/KeyboardLayout;
 }
 
-public final class io/github/shayahok/poskeyboard/core/layout/PageBuilder {
+public final class io/github/sharif37/poskeyboard/core/layout/PageBuilder {
 	public final fun row (Lkotlin/jvm/functions/Function1;)V
 }
 
-public final class io/github/shayahok/poskeyboard/core/layout/QwertyLayoutFactory {
-	public static final field INSTANCE Lio/github/shayahok/poskeyboard/core/layout/QwertyLayoutFactory;
+public final class io/github/sharif37/poskeyboard/core/layout/QwertyLayoutFactory {
+	public static final field INSTANCE Lio/github/sharif37/poskeyboard/core/layout/QwertyLayoutFactory;
 	public static final field KEY_BACKSPACE Ljava/lang/String;
 	public static final field KEY_HIDE Ljava/lang/String;
 	public static final field KEY_SHIFT Ljava/lang/String;
@@ -413,56 +413,56 @@ public final class io/github/shayahok/poskeyboard/core/layout/QwertyLayoutFactor
 	public static final field PAGE_ALPHA Ljava/lang/String;
 	public static final field PAGE_SYMBOLS_PRIMARY Ljava/lang/String;
 	public static final field PAGE_SYMBOLS_SECONDARY Ljava/lang/String;
-	public final fun create (Lio/github/shayahok/poskeyboard/core/config/QwertyConfig;)Lio/github/shayahok/poskeyboard/core/model/KeyboardLayout;
-	public static synthetic fun create$default (Lio/github/shayahok/poskeyboard/core/layout/QwertyLayoutFactory;Lio/github/shayahok/poskeyboard/core/config/QwertyConfig;ILjava/lang/Object;)Lio/github/shayahok/poskeyboard/core/model/KeyboardLayout;
+	public final fun create (Lio/github/sharif37/poskeyboard/core/config/QwertyConfig;)Lio/github/sharif37/poskeyboard/core/model/KeyboardLayout;
+	public static synthetic fun create$default (Lio/github/sharif37/poskeyboard/core/layout/QwertyLayoutFactory;Lio/github/sharif37/poskeyboard/core/config/QwertyConfig;ILjava/lang/Object;)Lio/github/sharif37/poskeyboard/core/model/KeyboardLayout;
 }
 
-public final class io/github/shayahok/poskeyboard/core/layout/RowBuilder {
+public final class io/github/sharif37/poskeyboard/core/layout/RowBuilder {
 	public final fun backspaceKey (Ljava/lang/String;F)V
-	public static synthetic fun backspaceKey$default (Lio/github/shayahok/poskeyboard/core/layout/RowBuilder;Ljava/lang/String;FILjava/lang/Object;)V
+	public static synthetic fun backspaceKey$default (Lio/github/sharif37/poskeyboard/core/layout/RowBuilder;Ljava/lang/String;FILjava/lang/Object;)V
 	public final fun clearKey (Ljava/lang/String;Ljava/lang/String;F)V
-	public static synthetic fun clearKey$default (Lio/github/shayahok/poskeyboard/core/layout/RowBuilder;Ljava/lang/String;Ljava/lang/String;FILjava/lang/Object;)V
-	public final fun customKey (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lio/github/shayahok/poskeyboard/core/model/KeyRole;FZZLjava/lang/String;Ljava/lang/String;)V
-	public static synthetic fun customKey$default (Lio/github/shayahok/poskeyboard/core/layout/RowBuilder;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lio/github/shayahok/poskeyboard/core/model/KeyRole;FZZLjava/lang/String;Ljava/lang/String;ILjava/lang/Object;)V
+	public static synthetic fun clearKey$default (Lio/github/sharif37/poskeyboard/core/layout/RowBuilder;Ljava/lang/String;Ljava/lang/String;FILjava/lang/Object;)V
+	public final fun customKey (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lio/github/sharif37/poskeyboard/core/model/KeyRole;FZZLjava/lang/String;Ljava/lang/String;)V
+	public static synthetic fun customKey$default (Lio/github/sharif37/poskeyboard/core/layout/RowBuilder;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lio/github/sharif37/poskeyboard/core/model/KeyRole;FZZLjava/lang/String;Ljava/lang/String;ILjava/lang/Object;)V
 	public final fun hideKey (Ljava/lang/String;F)V
-	public static synthetic fun hideKey$default (Lio/github/shayahok/poskeyboard/core/layout/RowBuilder;Ljava/lang/String;FILjava/lang/Object;)V
-	public final fun key (Lio/github/shayahok/poskeyboard/core/model/KeyDefinition;)V
+	public static synthetic fun hideKey$default (Lio/github/sharif37/poskeyboard/core/layout/RowBuilder;Ljava/lang/String;FILjava/lang/Object;)V
+	public final fun key (Lio/github/sharif37/poskeyboard/core/model/KeyDefinition;)V
 	public final fun key (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;FZZLjava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
-	public static synthetic fun key$default (Lio/github/shayahok/poskeyboard/core/layout/RowBuilder;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;FZZLjava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)V
+	public static synthetic fun key$default (Lio/github/sharif37/poskeyboard/core/layout/RowBuilder;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;FZZLjava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)V
 	public final fun pageKey (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;F)V
-	public static synthetic fun pageKey$default (Lio/github/shayahok/poskeyboard/core/layout/RowBuilder;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;FILjava/lang/Object;)V
+	public static synthetic fun pageKey$default (Lio/github/sharif37/poskeyboard/core/layout/RowBuilder;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;FILjava/lang/Object;)V
 	public final fun spaceKey (Ljava/lang/String;Ljava/lang/String;F)V
-	public static synthetic fun spaceKey$default (Lio/github/shayahok/poskeyboard/core/layout/RowBuilder;Ljava/lang/String;Ljava/lang/String;FILjava/lang/Object;)V
+	public static synthetic fun spaceKey$default (Lio/github/sharif37/poskeyboard/core/layout/RowBuilder;Ljava/lang/String;Ljava/lang/String;FILjava/lang/Object;)V
 	public final fun spacer (FLjava/lang/String;)V
-	public static synthetic fun spacer$default (Lio/github/shayahok/poskeyboard/core/layout/RowBuilder;FLjava/lang/String;ILjava/lang/Object;)V
+	public static synthetic fun spacer$default (Lio/github/sharif37/poskeyboard/core/layout/RowBuilder;FLjava/lang/String;ILjava/lang/Object;)V
 	public final fun submitKey (Ljava/lang/String;Ljava/lang/String;F)V
-	public static synthetic fun submitKey$default (Lio/github/shayahok/poskeyboard/core/layout/RowBuilder;Ljava/lang/String;Ljava/lang/String;FILjava/lang/Object;)V
+	public static synthetic fun submitKey$default (Lio/github/sharif37/poskeyboard/core/layout/RowBuilder;Ljava/lang/String;Ljava/lang/String;FILjava/lang/Object;)V
 }
 
-public abstract interface class io/github/shayahok/poskeyboard/core/model/KeyAction {
+public abstract interface class io/github/sharif37/poskeyboard/core/model/KeyAction {
 }
 
-public final class io/github/shayahok/poskeyboard/core/model/KeyAction$Backspace : io/github/shayahok/poskeyboard/core/model/KeyAction {
-	public static final field INSTANCE Lio/github/shayahok/poskeyboard/core/model/KeyAction$Backspace;
+public final class io/github/sharif37/poskeyboard/core/model/KeyAction$Backspace : io/github/sharif37/poskeyboard/core/model/KeyAction {
+	public static final field INSTANCE Lio/github/sharif37/poskeyboard/core/model/KeyAction$Backspace;
 	public fun equals (Ljava/lang/Object;)Z
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
 }
 
-public final class io/github/shayahok/poskeyboard/core/model/KeyAction$Clear : io/github/shayahok/poskeyboard/core/model/KeyAction {
-	public static final field INSTANCE Lio/github/shayahok/poskeyboard/core/model/KeyAction$Clear;
+public final class io/github/sharif37/poskeyboard/core/model/KeyAction$Clear : io/github/sharif37/poskeyboard/core/model/KeyAction {
+	public static final field INSTANCE Lio/github/sharif37/poskeyboard/core/model/KeyAction$Clear;
 	public fun equals (Ljava/lang/Object;)Z
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
 }
 
-public final class io/github/shayahok/poskeyboard/core/model/KeyAction$Custom : io/github/shayahok/poskeyboard/core/model/KeyAction {
+public final class io/github/sharif37/poskeyboard/core/model/KeyAction$Custom : io/github/sharif37/poskeyboard/core/model/KeyAction {
 	public fun <init> (Ljava/lang/String;Ljava/lang/String;)V
 	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun component1 ()Ljava/lang/String;
 	public final fun component2 ()Ljava/lang/String;
-	public final fun copy (Ljava/lang/String;Ljava/lang/String;)Lio/github/shayahok/poskeyboard/core/model/KeyAction$Custom;
-	public static synthetic fun copy$default (Lio/github/shayahok/poskeyboard/core/model/KeyAction$Custom;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lio/github/shayahok/poskeyboard/core/model/KeyAction$Custom;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;)Lio/github/sharif37/poskeyboard/core/model/KeyAction$Custom;
+	public static synthetic fun copy$default (Lio/github/sharif37/poskeyboard/core/model/KeyAction$Custom;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lio/github/sharif37/poskeyboard/core/model/KeyAction$Custom;
 	public fun equals (Ljava/lang/Object;)Z
 	public final fun getActionId ()Ljava/lang/String;
 	public final fun getPayload ()Ljava/lang/String;
@@ -470,156 +470,156 @@ public final class io/github/shayahok/poskeyboard/core/model/KeyAction$Custom : 
 	public fun toString ()Ljava/lang/String;
 }
 
-public final class io/github/shayahok/poskeyboard/core/model/KeyAction$HideKeyboard : io/github/shayahok/poskeyboard/core/model/KeyAction {
-	public static final field INSTANCE Lio/github/shayahok/poskeyboard/core/model/KeyAction$HideKeyboard;
+public final class io/github/sharif37/poskeyboard/core/model/KeyAction$HideKeyboard : io/github/sharif37/poskeyboard/core/model/KeyAction {
+	public static final field INSTANCE Lio/github/sharif37/poskeyboard/core/model/KeyAction$HideKeyboard;
 	public fun equals (Ljava/lang/Object;)Z
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
 }
 
-public final class io/github/shayahok/poskeyboard/core/model/KeyAction$InsertText : io/github/shayahok/poskeyboard/core/model/KeyAction {
+public final class io/github/sharif37/poskeyboard/core/model/KeyAction$InsertText : io/github/sharif37/poskeyboard/core/model/KeyAction {
 	public fun <init> (Ljava/lang/String;)V
 	public final fun component1 ()Ljava/lang/String;
-	public final fun copy (Ljava/lang/String;)Lio/github/shayahok/poskeyboard/core/model/KeyAction$InsertText;
-	public static synthetic fun copy$default (Lio/github/shayahok/poskeyboard/core/model/KeyAction$InsertText;Ljava/lang/String;ILjava/lang/Object;)Lio/github/shayahok/poskeyboard/core/model/KeyAction$InsertText;
+	public final fun copy (Ljava/lang/String;)Lio/github/sharif37/poskeyboard/core/model/KeyAction$InsertText;
+	public static synthetic fun copy$default (Lio/github/sharif37/poskeyboard/core/model/KeyAction$InsertText;Ljava/lang/String;ILjava/lang/Object;)Lio/github/sharif37/poskeyboard/core/model/KeyAction$InsertText;
 	public fun equals (Ljava/lang/Object;)Z
 	public final fun getText ()Ljava/lang/String;
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
 }
 
-public final class io/github/shayahok/poskeyboard/core/model/KeyAction$LockCaps : io/github/shayahok/poskeyboard/core/model/KeyAction {
-	public static final field INSTANCE Lio/github/shayahok/poskeyboard/core/model/KeyAction$LockCaps;
+public final class io/github/sharif37/poskeyboard/core/model/KeyAction$LockCaps : io/github/sharif37/poskeyboard/core/model/KeyAction {
+	public static final field INSTANCE Lio/github/sharif37/poskeyboard/core/model/KeyAction$LockCaps;
 	public fun equals (Ljava/lang/Object;)Z
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
 }
 
-public final class io/github/shayahok/poskeyboard/core/model/KeyAction$None : io/github/shayahok/poskeyboard/core/model/KeyAction {
-	public static final field INSTANCE Lio/github/shayahok/poskeyboard/core/model/KeyAction$None;
+public final class io/github/sharif37/poskeyboard/core/model/KeyAction$None : io/github/sharif37/poskeyboard/core/model/KeyAction {
+	public static final field INSTANCE Lio/github/sharif37/poskeyboard/core/model/KeyAction$None;
 	public fun equals (Ljava/lang/Object;)Z
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
 }
 
-public final class io/github/shayahok/poskeyboard/core/model/KeyAction$Space : io/github/shayahok/poskeyboard/core/model/KeyAction {
-	public static final field INSTANCE Lio/github/shayahok/poskeyboard/core/model/KeyAction$Space;
+public final class io/github/sharif37/poskeyboard/core/model/KeyAction$Space : io/github/sharif37/poskeyboard/core/model/KeyAction {
+	public static final field INSTANCE Lio/github/sharif37/poskeyboard/core/model/KeyAction$Space;
 	public fun equals (Ljava/lang/Object;)Z
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
 }
 
-public final class io/github/shayahok/poskeyboard/core/model/KeyAction$Submit : io/github/shayahok/poskeyboard/core/model/KeyAction {
-	public static final field INSTANCE Lio/github/shayahok/poskeyboard/core/model/KeyAction$Submit;
+public final class io/github/sharif37/poskeyboard/core/model/KeyAction$Submit : io/github/sharif37/poskeyboard/core/model/KeyAction {
+	public static final field INSTANCE Lio/github/sharif37/poskeyboard/core/model/KeyAction$Submit;
 	public fun equals (Ljava/lang/Object;)Z
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
 }
 
-public final class io/github/shayahok/poskeyboard/core/model/KeyAction$SwitchKeyboardType : io/github/shayahok/poskeyboard/core/model/KeyAction {
-	public fun <init> (Lio/github/shayahok/poskeyboard/core/model/KeyboardType;)V
-	public final fun component1 ()Lio/github/shayahok/poskeyboard/core/model/KeyboardType;
-	public final fun copy (Lio/github/shayahok/poskeyboard/core/model/KeyboardType;)Lio/github/shayahok/poskeyboard/core/model/KeyAction$SwitchKeyboardType;
-	public static synthetic fun copy$default (Lio/github/shayahok/poskeyboard/core/model/KeyAction$SwitchKeyboardType;Lio/github/shayahok/poskeyboard/core/model/KeyboardType;ILjava/lang/Object;)Lio/github/shayahok/poskeyboard/core/model/KeyAction$SwitchKeyboardType;
+public final class io/github/sharif37/poskeyboard/core/model/KeyAction$SwitchKeyboardType : io/github/sharif37/poskeyboard/core/model/KeyAction {
+	public fun <init> (Lio/github/sharif37/poskeyboard/core/model/KeyboardType;)V
+	public final fun component1 ()Lio/github/sharif37/poskeyboard/core/model/KeyboardType;
+	public final fun copy (Lio/github/sharif37/poskeyboard/core/model/KeyboardType;)Lio/github/sharif37/poskeyboard/core/model/KeyAction$SwitchKeyboardType;
+	public static synthetic fun copy$default (Lio/github/sharif37/poskeyboard/core/model/KeyAction$SwitchKeyboardType;Lio/github/sharif37/poskeyboard/core/model/KeyboardType;ILjava/lang/Object;)Lio/github/sharif37/poskeyboard/core/model/KeyAction$SwitchKeyboardType;
 	public fun equals (Ljava/lang/Object;)Z
-	public final fun getTargetType ()Lio/github/shayahok/poskeyboard/core/model/KeyboardType;
+	public final fun getTargetType ()Lio/github/sharif37/poskeyboard/core/model/KeyboardType;
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
 }
 
-public final class io/github/shayahok/poskeyboard/core/model/KeyAction$SwitchPage : io/github/shayahok/poskeyboard/core/model/KeyAction {
+public final class io/github/sharif37/poskeyboard/core/model/KeyAction$SwitchPage : io/github/sharif37/poskeyboard/core/model/KeyAction {
 	public fun <init> (Ljava/lang/String;)V
 	public final fun component1 ()Ljava/lang/String;
-	public final fun copy (Ljava/lang/String;)Lio/github/shayahok/poskeyboard/core/model/KeyAction$SwitchPage;
-	public static synthetic fun copy$default (Lio/github/shayahok/poskeyboard/core/model/KeyAction$SwitchPage;Ljava/lang/String;ILjava/lang/Object;)Lio/github/shayahok/poskeyboard/core/model/KeyAction$SwitchPage;
+	public final fun copy (Ljava/lang/String;)Lio/github/sharif37/poskeyboard/core/model/KeyAction$SwitchPage;
+	public static synthetic fun copy$default (Lio/github/sharif37/poskeyboard/core/model/KeyAction$SwitchPage;Ljava/lang/String;ILjava/lang/Object;)Lio/github/sharif37/poskeyboard/core/model/KeyAction$SwitchPage;
 	public fun equals (Ljava/lang/Object;)Z
 	public final fun getPageId ()Ljava/lang/String;
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
 }
 
-public final class io/github/shayahok/poskeyboard/core/model/KeyAction$ToggleShift : io/github/shayahok/poskeyboard/core/model/KeyAction {
-	public static final field INSTANCE Lio/github/shayahok/poskeyboard/core/model/KeyAction$ToggleShift;
+public final class io/github/sharif37/poskeyboard/core/model/KeyAction$ToggleShift : io/github/sharif37/poskeyboard/core/model/KeyAction {
+	public static final field INSTANCE Lio/github/sharif37/poskeyboard/core/model/KeyAction$ToggleShift;
 	public fun equals (Ljava/lang/Object;)Z
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
 }
 
-public final class io/github/shayahok/poskeyboard/core/model/KeyDefinition {
-	public fun <init> (Ljava/lang/String;Ljava/lang/String;Lio/github/shayahok/poskeyboard/core/model/KeyAction;Lio/github/shayahok/poskeyboard/core/model/KeyRole;Ljava/lang/String;Lio/github/shayahok/poskeyboard/core/model/KeyAction;Ljava/lang/String;FZZZLjava/lang/String;)V
-	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Lio/github/shayahok/poskeyboard/core/model/KeyAction;Lio/github/shayahok/poskeyboard/core/model/KeyRole;Ljava/lang/String;Lio/github/shayahok/poskeyboard/core/model/KeyAction;Ljava/lang/String;FZZZLjava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+public final class io/github/sharif37/poskeyboard/core/model/KeyDefinition {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Lio/github/sharif37/poskeyboard/core/model/KeyAction;Lio/github/sharif37/poskeyboard/core/model/KeyRole;Ljava/lang/String;Lio/github/sharif37/poskeyboard/core/model/KeyAction;Ljava/lang/String;FZZZLjava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Lio/github/sharif37/poskeyboard/core/model/KeyAction;Lio/github/sharif37/poskeyboard/core/model/KeyRole;Ljava/lang/String;Lio/github/sharif37/poskeyboard/core/model/KeyAction;Ljava/lang/String;FZZZLjava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun component1 ()Ljava/lang/String;
 	public final fun component10 ()Z
 	public final fun component11 ()Z
 	public final fun component12 ()Ljava/lang/String;
 	public final fun component2 ()Ljava/lang/String;
-	public final fun component3 ()Lio/github/shayahok/poskeyboard/core/model/KeyAction;
-	public final fun component4 ()Lio/github/shayahok/poskeyboard/core/model/KeyRole;
+	public final fun component3 ()Lio/github/sharif37/poskeyboard/core/model/KeyAction;
+	public final fun component4 ()Lio/github/sharif37/poskeyboard/core/model/KeyRole;
 	public final fun component5 ()Ljava/lang/String;
-	public final fun component6 ()Lio/github/shayahok/poskeyboard/core/model/KeyAction;
+	public final fun component6 ()Lio/github/sharif37/poskeyboard/core/model/KeyAction;
 	public final fun component7 ()Ljava/lang/String;
 	public final fun component8 ()F
 	public final fun component9 ()Z
-	public final fun copy (Ljava/lang/String;Ljava/lang/String;Lio/github/shayahok/poskeyboard/core/model/KeyAction;Lio/github/shayahok/poskeyboard/core/model/KeyRole;Ljava/lang/String;Lio/github/shayahok/poskeyboard/core/model/KeyAction;Ljava/lang/String;FZZZLjava/lang/String;)Lio/github/shayahok/poskeyboard/core/model/KeyDefinition;
-	public static synthetic fun copy$default (Lio/github/shayahok/poskeyboard/core/model/KeyDefinition;Ljava/lang/String;Ljava/lang/String;Lio/github/shayahok/poskeyboard/core/model/KeyAction;Lio/github/shayahok/poskeyboard/core/model/KeyRole;Ljava/lang/String;Lio/github/shayahok/poskeyboard/core/model/KeyAction;Ljava/lang/String;FZZZLjava/lang/String;ILjava/lang/Object;)Lio/github/shayahok/poskeyboard/core/model/KeyDefinition;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Lio/github/sharif37/poskeyboard/core/model/KeyAction;Lio/github/sharif37/poskeyboard/core/model/KeyRole;Ljava/lang/String;Lio/github/sharif37/poskeyboard/core/model/KeyAction;Ljava/lang/String;FZZZLjava/lang/String;)Lio/github/sharif37/poskeyboard/core/model/KeyDefinition;
+	public static synthetic fun copy$default (Lio/github/sharif37/poskeyboard/core/model/KeyDefinition;Ljava/lang/String;Ljava/lang/String;Lio/github/sharif37/poskeyboard/core/model/KeyAction;Lio/github/sharif37/poskeyboard/core/model/KeyRole;Ljava/lang/String;Lio/github/sharif37/poskeyboard/core/model/KeyAction;Ljava/lang/String;FZZZLjava/lang/String;ILjava/lang/Object;)Lio/github/sharif37/poskeyboard/core/model/KeyDefinition;
 	public fun equals (Ljava/lang/Object;)Z
-	public final fun getAction ()Lio/github/shayahok/poskeyboard/core/model/KeyAction;
+	public final fun getAction ()Lio/github/sharif37/poskeyboard/core/model/KeyAction;
 	public final fun getContentDescription ()Ljava/lang/String;
 	public final fun getId ()Ljava/lang/String;
 	public final fun getPrimaryLabel ()Ljava/lang/String;
 	public final fun getRepeatable ()Z
-	public final fun getRole ()Lio/github/shayahok/poskeyboard/core/model/KeyRole;
+	public final fun getRole ()Lio/github/sharif37/poskeyboard/core/model/KeyRole;
 	public final fun getSecondaryLabel ()Ljava/lang/String;
-	public final fun getShiftedAction ()Lio/github/shayahok/poskeyboard/core/model/KeyAction;
+	public final fun getShiftedAction ()Lio/github/sharif37/poskeyboard/core/model/KeyAction;
 	public final fun getShiftedLabel ()Ljava/lang/String;
 	public final fun getWeight ()F
 	public fun hashCode ()I
 	public final fun isEnabled ()Z
 	public final fun isVisible ()Z
-	public final fun resolveAction (Z)Lio/github/shayahok/poskeyboard/core/model/KeyAction;
+	public final fun resolveAction (Z)Lio/github/sharif37/poskeyboard/core/model/KeyAction;
 	public final fun resolveLabel (Z)Ljava/lang/String;
 	public fun toString ()Ljava/lang/String;
 }
 
-public final class io/github/shayahok/poskeyboard/core/model/KeyRole : java/lang/Enum {
-	public static final field BACKSPACE Lio/github/shayahok/poskeyboard/core/model/KeyRole;
-	public static final field CHARACTER Lio/github/shayahok/poskeyboard/core/model/KeyRole;
-	public static final field CLEAR Lio/github/shayahok/poskeyboard/core/model/KeyRole;
-	public static final field CUSTOM Lio/github/shayahok/poskeyboard/core/model/KeyRole;
-	public static final field HIDE_KEYBOARD Lio/github/shayahok/poskeyboard/core/model/KeyRole;
-	public static final field MODE_SWITCH Lio/github/shayahok/poskeyboard/core/model/KeyRole;
-	public static final field SHIFT Lio/github/shayahok/poskeyboard/core/model/KeyRole;
-	public static final field SPACE Lio/github/shayahok/poskeyboard/core/model/KeyRole;
-	public static final field SPACER Lio/github/shayahok/poskeyboard/core/model/KeyRole;
-	public static final field SUBMIT Lio/github/shayahok/poskeyboard/core/model/KeyRole;
+public final class io/github/sharif37/poskeyboard/core/model/KeyRole : java/lang/Enum {
+	public static final field BACKSPACE Lio/github/sharif37/poskeyboard/core/model/KeyRole;
+	public static final field CHARACTER Lio/github/sharif37/poskeyboard/core/model/KeyRole;
+	public static final field CLEAR Lio/github/sharif37/poskeyboard/core/model/KeyRole;
+	public static final field CUSTOM Lio/github/sharif37/poskeyboard/core/model/KeyRole;
+	public static final field HIDE_KEYBOARD Lio/github/sharif37/poskeyboard/core/model/KeyRole;
+	public static final field MODE_SWITCH Lio/github/sharif37/poskeyboard/core/model/KeyRole;
+	public static final field SHIFT Lio/github/sharif37/poskeyboard/core/model/KeyRole;
+	public static final field SPACE Lio/github/sharif37/poskeyboard/core/model/KeyRole;
+	public static final field SPACER Lio/github/sharif37/poskeyboard/core/model/KeyRole;
+	public static final field SUBMIT Lio/github/sharif37/poskeyboard/core/model/KeyRole;
 	public static fun getEntries ()Lkotlin/enums/EnumEntries;
-	public static fun valueOf (Ljava/lang/String;)Lio/github/shayahok/poskeyboard/core/model/KeyRole;
-	public static fun values ()[Lio/github/shayahok/poskeyboard/core/model/KeyRole;
+	public static fun valueOf (Ljava/lang/String;)Lio/github/sharif37/poskeyboard/core/model/KeyRole;
+	public static fun values ()[Lio/github/sharif37/poskeyboard/core/model/KeyRole;
 }
 
-public final class io/github/shayahok/poskeyboard/core/model/KeyboardLayout {
+public final class io/github/sharif37/poskeyboard/core/model/KeyboardLayout {
 	public fun <init> (Ljava/lang/String;Ljava/util/List;Ljava/lang/String;)V
 	public synthetic fun <init> (Ljava/lang/String;Ljava/util/List;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun component1 ()Ljava/lang/String;
 	public final fun component2 ()Ljava/util/List;
 	public final fun component3 ()Ljava/lang/String;
-	public final fun copy (Ljava/lang/String;Ljava/util/List;Ljava/lang/String;)Lio/github/shayahok/poskeyboard/core/model/KeyboardLayout;
-	public static synthetic fun copy$default (Lio/github/shayahok/poskeyboard/core/model/KeyboardLayout;Ljava/lang/String;Ljava/util/List;Ljava/lang/String;ILjava/lang/Object;)Lio/github/shayahok/poskeyboard/core/model/KeyboardLayout;
+	public final fun copy (Ljava/lang/String;Ljava/util/List;Ljava/lang/String;)Lio/github/sharif37/poskeyboard/core/model/KeyboardLayout;
+	public static synthetic fun copy$default (Lio/github/sharif37/poskeyboard/core/model/KeyboardLayout;Ljava/lang/String;Ljava/util/List;Ljava/lang/String;ILjava/lang/Object;)Lio/github/sharif37/poskeyboard/core/model/KeyboardLayout;
 	public fun equals (Ljava/lang/Object;)Z
 	public final fun getId ()Ljava/lang/String;
 	public final fun getInitialPageId ()Ljava/lang/String;
 	public final fun getPages ()Ljava/util/List;
 	public fun hashCode ()I
-	public final fun pageOrDefault (Ljava/lang/String;)Lio/github/shayahok/poskeyboard/core/model/KeyboardPage;
+	public final fun pageOrDefault (Ljava/lang/String;)Lio/github/sharif37/poskeyboard/core/model/KeyboardPage;
 	public fun toString ()Ljava/lang/String;
 }
 
-public final class io/github/shayahok/poskeyboard/core/model/KeyboardPage {
+public final class io/github/sharif37/poskeyboard/core/model/KeyboardPage {
 	public fun <init> (Ljava/lang/String;Ljava/util/List;)V
 	public final fun component1 ()Ljava/lang/String;
 	public final fun component2 ()Ljava/util/List;
-	public final fun copy (Ljava/lang/String;Ljava/util/List;)Lio/github/shayahok/poskeyboard/core/model/KeyboardPage;
-	public static synthetic fun copy$default (Lio/github/shayahok/poskeyboard/core/model/KeyboardPage;Ljava/lang/String;Ljava/util/List;ILjava/lang/Object;)Lio/github/shayahok/poskeyboard/core/model/KeyboardPage;
+	public final fun copy (Ljava/lang/String;Ljava/util/List;)Lio/github/sharif37/poskeyboard/core/model/KeyboardPage;
+	public static synthetic fun copy$default (Lio/github/sharif37/poskeyboard/core/model/KeyboardPage;Ljava/lang/String;Ljava/util/List;ILjava/lang/Object;)Lio/github/sharif37/poskeyboard/core/model/KeyboardPage;
 	public fun equals (Ljava/lang/Object;)Z
 	public final fun getId ()Ljava/lang/String;
 	public final fun getRows ()Ljava/util/List;
@@ -627,73 +627,73 @@ public final class io/github/shayahok/poskeyboard/core/model/KeyboardPage {
 	public fun toString ()Ljava/lang/String;
 }
 
-public final class io/github/shayahok/poskeyboard/core/model/KeyboardRow {
+public final class io/github/sharif37/poskeyboard/core/model/KeyboardRow {
 	public fun <init> (Ljava/util/List;)V
 	public final fun component1 ()Ljava/util/List;
-	public final fun copy (Ljava/util/List;)Lio/github/shayahok/poskeyboard/core/model/KeyboardRow;
-	public static synthetic fun copy$default (Lio/github/shayahok/poskeyboard/core/model/KeyboardRow;Ljava/util/List;ILjava/lang/Object;)Lio/github/shayahok/poskeyboard/core/model/KeyboardRow;
+	public final fun copy (Ljava/util/List;)Lio/github/sharif37/poskeyboard/core/model/KeyboardRow;
+	public static synthetic fun copy$default (Lio/github/sharif37/poskeyboard/core/model/KeyboardRow;Ljava/util/List;ILjava/lang/Object;)Lio/github/sharif37/poskeyboard/core/model/KeyboardRow;
 	public fun equals (Ljava/lang/Object;)Z
 	public final fun getKeys ()Ljava/util/List;
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
 }
 
-public final class io/github/shayahok/poskeyboard/core/model/KeyboardType : java/lang/Enum {
-	public static final field CUSTOM Lio/github/shayahok/poskeyboard/core/model/KeyboardType;
-	public static final field DECIMAL Lio/github/shayahok/poskeyboard/core/model/KeyboardType;
-	public static final field NUMERIC Lio/github/shayahok/poskeyboard/core/model/KeyboardType;
-	public static final field QWERTY Lio/github/shayahok/poskeyboard/core/model/KeyboardType;
+public final class io/github/sharif37/poskeyboard/core/model/KeyboardType : java/lang/Enum {
+	public static final field CUSTOM Lio/github/sharif37/poskeyboard/core/model/KeyboardType;
+	public static final field DECIMAL Lio/github/sharif37/poskeyboard/core/model/KeyboardType;
+	public static final field NUMERIC Lio/github/sharif37/poskeyboard/core/model/KeyboardType;
+	public static final field QWERTY Lio/github/sharif37/poskeyboard/core/model/KeyboardType;
 	public static fun getEntries ()Lkotlin/enums/EnumEntries;
-	public static fun valueOf (Ljava/lang/String;)Lio/github/shayahok/poskeyboard/core/model/KeyboardType;
-	public static fun values ()[Lio/github/shayahok/poskeyboard/core/model/KeyboardType;
+	public static fun valueOf (Ljava/lang/String;)Lio/github/sharif37/poskeyboard/core/model/KeyboardType;
+	public static fun values ()[Lio/github/sharif37/poskeyboard/core/model/KeyboardType;
 }
 
-public final class io/github/shayahok/poskeyboard/core/state/KeyboardState {
+public final class io/github/sharif37/poskeyboard/core/state/KeyboardState {
 	public fun <init> ()V
-	public fun <init> (ZLio/github/shayahok/poskeyboard/core/model/KeyboardType;Lio/github/shayahok/poskeyboard/core/state/ShiftState;Ljava/lang/String;)V
-	public synthetic fun <init> (ZLio/github/shayahok/poskeyboard/core/model/KeyboardType;Lio/github/shayahok/poskeyboard/core/state/ShiftState;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun <init> (ZLio/github/sharif37/poskeyboard/core/model/KeyboardType;Lio/github/sharif37/poskeyboard/core/state/ShiftState;Ljava/lang/String;)V
+	public synthetic fun <init> (ZLio/github/sharif37/poskeyboard/core/model/KeyboardType;Lio/github/sharif37/poskeyboard/core/state/ShiftState;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun component1 ()Z
-	public final fun component2 ()Lio/github/shayahok/poskeyboard/core/model/KeyboardType;
-	public final fun component3 ()Lio/github/shayahok/poskeyboard/core/state/ShiftState;
+	public final fun component2 ()Lio/github/sharif37/poskeyboard/core/model/KeyboardType;
+	public final fun component3 ()Lio/github/sharif37/poskeyboard/core/state/ShiftState;
 	public final fun component4 ()Ljava/lang/String;
-	public final fun copy (ZLio/github/shayahok/poskeyboard/core/model/KeyboardType;Lio/github/shayahok/poskeyboard/core/state/ShiftState;Ljava/lang/String;)Lio/github/shayahok/poskeyboard/core/state/KeyboardState;
-	public static synthetic fun copy$default (Lio/github/shayahok/poskeyboard/core/state/KeyboardState;ZLio/github/shayahok/poskeyboard/core/model/KeyboardType;Lio/github/shayahok/poskeyboard/core/state/ShiftState;Ljava/lang/String;ILjava/lang/Object;)Lio/github/shayahok/poskeyboard/core/state/KeyboardState;
+	public final fun copy (ZLio/github/sharif37/poskeyboard/core/model/KeyboardType;Lio/github/sharif37/poskeyboard/core/state/ShiftState;Ljava/lang/String;)Lio/github/sharif37/poskeyboard/core/state/KeyboardState;
+	public static synthetic fun copy$default (Lio/github/sharif37/poskeyboard/core/state/KeyboardState;ZLio/github/sharif37/poskeyboard/core/model/KeyboardType;Lio/github/sharif37/poskeyboard/core/state/ShiftState;Ljava/lang/String;ILjava/lang/Object;)Lio/github/sharif37/poskeyboard/core/state/KeyboardState;
 	public fun equals (Ljava/lang/Object;)Z
 	public final fun getActivePageId ()Ljava/lang/String;
-	public final fun getKeyboardType ()Lio/github/shayahok/poskeyboard/core/model/KeyboardType;
-	public final fun getShiftState ()Lio/github/shayahok/poskeyboard/core/state/ShiftState;
+	public final fun getKeyboardType ()Lio/github/sharif37/poskeyboard/core/model/KeyboardType;
+	public final fun getShiftState ()Lio/github/sharif37/poskeyboard/core/state/ShiftState;
 	public fun hashCode ()I
 	public final fun isShifted ()Z
 	public final fun isVisible ()Z
 	public fun toString ()Ljava/lang/String;
 }
 
-public final class io/github/shayahok/poskeyboard/core/state/ShiftState : java/lang/Enum {
-	public static final field CAPS_LOCK Lio/github/shayahok/poskeyboard/core/state/ShiftState;
-	public static final field OFF Lio/github/shayahok/poskeyboard/core/state/ShiftState;
-	public static final field SHIFT_ONCE Lio/github/shayahok/poskeyboard/core/state/ShiftState;
+public final class io/github/sharif37/poskeyboard/core/state/ShiftState : java/lang/Enum {
+	public static final field CAPS_LOCK Lio/github/sharif37/poskeyboard/core/state/ShiftState;
+	public static final field OFF Lio/github/sharif37/poskeyboard/core/state/ShiftState;
+	public static final field SHIFT_ONCE Lio/github/sharif37/poskeyboard/core/state/ShiftState;
 	public static fun getEntries ()Lkotlin/enums/EnumEntries;
-	public static fun valueOf (Ljava/lang/String;)Lio/github/shayahok/poskeyboard/core/state/ShiftState;
-	public static fun values ()[Lio/github/shayahok/poskeyboard/core/state/ShiftState;
+	public static fun valueOf (Ljava/lang/String;)Lio/github/sharif37/poskeyboard/core/state/ShiftState;
+	public static fun values ()[Lio/github/sharif37/poskeyboard/core/state/ShiftState;
 }
 
-public final class io/github/shayahok/poskeyboard/core/state/ShiftTransitions {
+public final class io/github/sharif37/poskeyboard/core/state/ShiftTransitions {
 	public static final field DOUBLE_TAP_WINDOW_MS J
-	public static final field INSTANCE Lio/github/shayahok/poskeyboard/core/state/ShiftTransitions;
-	public final fun afterCharacter (Lio/github/shayahok/poskeyboard/core/state/ShiftState;)Lio/github/shayahok/poskeyboard/core/state/ShiftState;
-	public final fun onLockCaps (Lio/github/shayahok/poskeyboard/core/state/ShiftState;)Lio/github/shayahok/poskeyboard/core/state/ShiftState;
-	public final fun onShiftTap (Lio/github/shayahok/poskeyboard/core/state/ShiftState;Ljava/lang/Long;)Lio/github/shayahok/poskeyboard/core/state/ShiftState;
-	public static synthetic fun onShiftTap$default (Lio/github/shayahok/poskeyboard/core/state/ShiftTransitions;Lio/github/shayahok/poskeyboard/core/state/ShiftState;Ljava/lang/Long;ILjava/lang/Object;)Lio/github/shayahok/poskeyboard/core/state/ShiftState;
+	public static final field INSTANCE Lio/github/sharif37/poskeyboard/core/state/ShiftTransitions;
+	public final fun afterCharacter (Lio/github/sharif37/poskeyboard/core/state/ShiftState;)Lio/github/sharif37/poskeyboard/core/state/ShiftState;
+	public final fun onLockCaps (Lio/github/sharif37/poskeyboard/core/state/ShiftState;)Lio/github/sharif37/poskeyboard/core/state/ShiftState;
+	public final fun onShiftTap (Lio/github/sharif37/poskeyboard/core/state/ShiftState;Ljava/lang/Long;)Lio/github/sharif37/poskeyboard/core/state/ShiftState;
+	public static synthetic fun onShiftTap$default (Lio/github/sharif37/poskeyboard/core/state/ShiftTransitions;Lio/github/sharif37/poskeyboard/core/state/ShiftState;Ljava/lang/Long;ILjava/lang/Object;)Lio/github/sharif37/poskeyboard/core/state/ShiftState;
 }
 
-public final class io/github/shayahok/poskeyboard/core/state/TextSnapshot {
+public final class io/github/sharif37/poskeyboard/core/state/TextSnapshot {
 	public fun <init> (Ljava/lang/String;II)V
 	public synthetic fun <init> (Ljava/lang/String;IIILkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun component1 ()Ljava/lang/String;
 	public final fun component2 ()I
 	public final fun component3 ()I
-	public final fun copy (Ljava/lang/String;II)Lio/github/shayahok/poskeyboard/core/state/TextSnapshot;
-	public static synthetic fun copy$default (Lio/github/shayahok/poskeyboard/core/state/TextSnapshot;Ljava/lang/String;IIILjava/lang/Object;)Lio/github/shayahok/poskeyboard/core/state/TextSnapshot;
+	public final fun copy (Ljava/lang/String;II)Lio/github/sharif37/poskeyboard/core/state/TextSnapshot;
+	public static synthetic fun copy$default (Lio/github/sharif37/poskeyboard/core/state/TextSnapshot;Ljava/lang/String;IIILjava/lang/Object;)Lio/github/sharif37/poskeyboard/core/state/TextSnapshot;
 	public fun equals (Ljava/lang/Object;)Z
 	public final fun getHasSelection ()Z
 	public final fun getMaxSelection ()I

@@ -63,7 +63,7 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
       - run: ./gradlew publishToMavenLocal
       - name: Ensure no Material 3 leaks into the Compose POM
-        run: "! grep -rq material3 ~/.m2/repository/io/github/shayahok/pos-keyboard-compose/"
+        run: "! grep -rq material3 ~/.m2/repository/io/github/sharif37/pos-keyboard-compose/"
 
   instrumented:
     name: Instrumented UI + IME tests (API ${{ matrix.api-level }}${{ matrix.profile && format(', {0}', matrix.profile) || '' }})

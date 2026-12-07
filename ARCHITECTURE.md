@@ -29,9 +29,9 @@ flowchart TD
 
 | Module | Artifact Type | Package Root | Responsibilities |
 | :--- | :--- | :--- | :--- |
-| **`pos-keyboard-core`** | Pure Kotlin JVM JAR (`kotlin("jvm")`) | `io.github.shayahok.poskeyboard.core` | `KeyboardType`, `KeyDefinition`, `KeyAction`, `KeyboardLayout`, `KeyboardState`, `ShiftState`, `PosKeyEvent`, `KeyboardConfig`, `InputProcessor`, `InputValidator`, `DecimalValidator`, `DefaultLayouts`, Layout DSL. |
-| **`pos-keyboard-compose`** | Android Library AAR (`com.android.library`) | `io.github.shayahok.poskeyboard.compose` | `PosKeyboard`, `NumericKeyboard`, `DecimalKeyboard`, `QwertyKeyboard`, `CustomKeyboard`, `PosKeyboardHost`, `PosKeyboardView`, `PosKeyboardController`, `PosKeyboardField`, `Modifier.posKeyboardTarget`, `SuppressSoftKeyboard`, `PosKeyboardTheme`, pointer-level `PosKeyButton`, accessibility semantics, hardware/scanner key bridge. |
-| **`sample`** | Android Application APK (`com.android.application`) | `io.github.shayahok.poskeyboard.sample` | Reference POS screens covering all 7 required POS workflows, positioning modes, custom layouts, themes, and hardware barcode scanner testing. |
+| **`pos-keyboard-core`** | Pure Kotlin JVM JAR (`kotlin("jvm")`) | `io.github.sharif37.poskeyboard.core` | `KeyboardType`, `KeyDefinition`, `KeyAction`, `KeyboardLayout`, `KeyboardState`, `ShiftState`, `PosKeyEvent`, `KeyboardConfig`, `InputProcessor`, `InputValidator`, `DecimalValidator`, `DefaultLayouts`, Layout DSL. |
+| **`pos-keyboard-compose`** | Android Library AAR (`com.android.library`) | `io.github.sharif37.poskeyboard.compose` | `PosKeyboard`, `NumericKeyboard`, `DecimalKeyboard`, `QwertyKeyboard`, `CustomKeyboard`, `PosKeyboardHost`, `PosKeyboardView`, `PosKeyboardController`, `PosKeyboardField`, `Modifier.posKeyboardTarget`, `SuppressSoftKeyboard`, `PosKeyboardTheme`, pointer-level `PosKeyButton`, accessibility semantics, hardware/scanner key bridge. |
+| **`sample`** | Android Application APK (`com.android.application`) | `io.github.sharif37.poskeyboard.sample` | Reference POS screens covering all 7 required POS workflows, positioning modes, custom layouts, themes, and hardware barcode scanner testing. |
 
 ### Evaluation of Additional Modules
 We explicitly evaluated and **rejected** adding extra modules for v0.1.0:
@@ -46,7 +46,7 @@ We explicitly evaluated and **rejected** adding extra modules for v0.1.0:
 ### 3.1 `pos-keyboard-core` Packages
 
 ```text
-io.github.shayahok.poskeyboard.core
+io.github.sharif37.poskeyboard.core
 ├── config
 │   ├── KeyboardConfig.kt          (NumericConfig, DecimalConfig, QwertyConfig, InputConstraints)
 │   └── KeyTriggerMode.kt          (ON_PRESS, ON_RELEASE)
@@ -75,7 +75,7 @@ io.github.shayahok.poskeyboard.core
 ### 3.2 `pos-keyboard-compose` Packages
 
 ```text
-io.github.shayahok.poskeyboard.compose
+io.github.sharif37.poskeyboard.compose
 ├── controller
 │   ├── PosKeyboardController.kt   (State holder + show/hide/switch/dispatch + target binding)
 │   └── PosKeyboardTarget.kt       (Abstraction over TextFieldState vs String callback fields)

@@ -17,7 +17,7 @@ Requirements: `minSdk 23` (compiled against API 36, tested on Android 6 through 
 ```kotlin
 // build.gradle.kts
 dependencies {
-    implementation("io.github.shayahok:pos-keyboard-compose:0.1.0")
+    implementation("io.github.sharif37:pos-keyboard-compose:0.1.0")
 }
 ```
 
@@ -141,7 +141,7 @@ Presets: `lightTheme()`, `darkTheme()`, `highContrastTheme()`. Default numeric k
 
 ```xml
 <EditText android:id="@+id/quantity" android:inputType="number" ... />
-<io.github.shayahok.poskeyboard.compose.ui.PosKeyboardView
+<io.github.sharif37.poskeyboard.compose.ui.PosKeyboardView
     android:id="@+id/pos_keyboard"
     android:layout_width="match_parent"
     android:layout_height="wrap_content" />

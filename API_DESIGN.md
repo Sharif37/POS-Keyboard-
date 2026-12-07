@@ -24,7 +24,7 @@ This document specifies the public Kotlin and Jetpack Compose APIs for **`pos-ke
 ### 2.1 Keyboard Types & Actions
 
 ```kotlin
-package io.github.shayahok.poskeyboard.core.model
+package io.github.sharif37.poskeyboard.core.model
 
 public enum class KeyboardType {
     NUMERIC,
@@ -68,7 +68,7 @@ public sealed interface KeyAction {
 ### 2.2 Key & Layout Models
 
 ```kotlin
-package io.github.shayahok.poskeyboard.core.model
+package io.github.sharif37.poskeyboard.core.model
 
 public data class KeyDefinition(
     public val id: String,
@@ -104,7 +104,7 @@ public data class KeyboardLayout(
 ### 2.3 Custom Layout Kotlin DSL
 
 ```kotlin
-package io.github.shayahok.poskeyboard.core.layout
+package io.github.sharif37.poskeyboard.core.layout
 
 public fun keyboardLayout(
     id: String = "custom",
@@ -145,7 +145,7 @@ val cashTenderLayout = keyboardLayout(id = "cash_tender") {
 ### 2.4 Configuration & Validation Models
 
 ```kotlin
-package io.github.shayahok.poskeyboard.core.config
+package io.github.sharif37.poskeyboard.core.config
 
 public enum class KeyTriggerMode {
     ON_PRESS,
@@ -207,7 +207,7 @@ public data class KeyboardConfig(
 ### 2.5 Events, State & Input Processing
 
 ```kotlin
-package io.github.shayahok.poskeyboard.core.event
+package io.github.sharif37.poskeyboard.core.event
 
 public sealed interface PosKeyEvent {
     public val keyId: String
@@ -242,7 +242,7 @@ public sealed interface PosKeyEvent {
 ```
 
 ```kotlin
-package io.github.shayahok.poskeyboard.core.input
+package io.github.sharif37.poskeyboard.core.input
 
 public data class TextSnapshot(
     public val text: String,
@@ -281,7 +281,7 @@ public class InputProcessor(
 ### 3.1 Keyboard Controller & State
 
 ```kotlin
-package io.github.shayahok.poskeyboard.compose.controller
+package io.github.sharif37.poskeyboard.compose.controller
 
 @Stable
 public class PosKeyboardController(
@@ -324,7 +324,7 @@ public fun rememberPosKeyboardController(
 ### 3.2 Presentation Modes & Host Container
 
 ```kotlin
-package io.github.shayahok.poskeyboard.compose.ui
+package io.github.sharif37.poskeyboard.compose.ui
 
 public sealed interface KeyboardPresentationMode {
     public data class BottomAnchored(
@@ -362,7 +362,7 @@ public fun PosKeyboardHost(
 ### 3.3 Standalone & Specialized Keyboard Composables
 
 ```kotlin
-package io.github.shayahok.poskeyboard.compose.ui
+package io.github.sharif37.poskeyboard.compose.ui
 
 @Composable
 public fun PosKeyboard(
@@ -423,7 +423,7 @@ public fun CustomKeyboard(
 ### 3.4 Input Field Integration & IME Suppression
 
 ```kotlin
-package io.github.shayahok.poskeyboard.compose.ime
+package io.github.sharif37.poskeyboard.compose.ime
 
 @Composable
 public fun SuppressSoftKeyboard(
@@ -433,7 +433,7 @@ public fun SuppressSoftKeyboard(
 ```
 
 ```kotlin
-package io.github.shayahok.poskeyboard.compose.input
+package io.github.sharif37.poskeyboard.compose.input
 
 // 1. Primary modern overload (TextFieldState)
 @Composable
@@ -490,7 +490,7 @@ public fun Modifier.posKeyboardTarget(
 ### 3.5 Theming API
 
 ```kotlin
-package io.github.shayahok.poskeyboard.compose.theme
+package io.github.sharif37.poskeyboard.compose.theme
 
 @Immutable
 public data class PosKeyboardColors(
@@ -552,7 +552,7 @@ public data class PosKeyboardTheme(
 ### 3.6 XML / View-System Interop (`PosKeyboardView`)
 
 ```kotlin
-package io.github.shayahok.poskeyboard.compose.ui
+package io.github.sharif37.poskeyboard.compose.ui
 
 public class PosKeyboardView @JvmOverloads constructor(
     context: Context,

@@ -10,7 +10,7 @@ plugins {
 }
 
 android {
-    namespace = "io.github.shayahok.poskeyboard.compose"
+    namespace = "io.github.sharif37.poskeyboard.compose"
     compileSdk = 36
 
     defaultConfig {

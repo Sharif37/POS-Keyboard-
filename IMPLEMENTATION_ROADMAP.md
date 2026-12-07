@@ -33,7 +33,7 @@ flowchart LR
 6. Implement `KeyboardGridRenderer` and `NumericKeyboard` composable + initial unit/UI tests.
 
 ### Dependencies
-- All baseline decisions confirmed (`minSdk = 23`, `groupId = io.github.shayahok`, US English QWERTY default, `PosKeyboardView` in v0.1.0).
+- All baseline decisions confirmed (`minSdk = 23`, `groupId = io.github.sharif37`, US English QWERTY default, `PosKeyboardView` in v0.1.0).
 
 ### Expected Deliverables
 - Compilable 3-module Gradle project (`./gradlew check` passing).
@@ -205,7 +205,7 @@ flowchart LR
 - Green CI/CD workflows and published GitHub `v0.1.0` release.
 
 ### Acceptance Criteria
-- A brand-new Android project can declare `implementation("io.github.shayahok:pos-keyboard-compose:0.1.0")` from `mavenCentral()` and build/run cleanly.
+- A brand-new Android project can declare `implementation("io.github.sharif37:pos-keyboard-compose:0.1.0")` from `mavenCentral()` and build/run cleanly.
 - All CI checks pass on `main` and `v0.1.0` tag.
 
 ### Potential Technical Risks

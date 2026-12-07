@@ -4,11 +4,11 @@ plugins {
 }
 
 android {
-    namespace = "io.github.shayahok.poskeyboard.sample"
+    namespace = "io.github.sharif37.poskeyboard.sample"
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "io.github.shayahok.poskeyboard.sample"
+        applicationId = "io.github.sharif37.poskeyboard.sample"
         minSdk = 23
         targetSdk = 36
         versionCode = 1

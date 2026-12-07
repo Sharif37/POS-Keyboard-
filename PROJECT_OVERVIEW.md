@@ -113,7 +113,7 @@ Provide a **drop-in, modular, Compose-first Android in-app keyboard library** th
 All baseline architectural decisions are locked in for `v0.1.0`:
 
 1. **Minimum Android API Level (`minSdk = 23`):** Android 6.0 (API 23) with modern Compose BOM `2026.11.01`.
-2. **Maven Coordinates & Package Namespace:** `groupId = io.github.shayahok` (`io.github.shayahok:pos-keyboard-core`, `io.github.shayahok:pos-keyboard-compose`), Kotlin package root `io.github.shayahok.poskeyboard.*`.
+2. **Maven Coordinates & Package Namespace:** `groupId = io.github.sharif37` (`io.github.sharif37:pos-keyboard-core`, `io.github.sharif37:pos-keyboard-compose`), Kotlin package root `io.github.sharif37.poskeyboard.*`.
 3. **v0.1.0 QWERTY Language Scope:** US English QWERTY (+ digits/symbols) as the built-in default, extensible via `QwertyLayoutProvider` / `KeyboardLayout`.
 4. **POS Convenience Keys & Feedback Defaults:** Opt-in `'00'` key (`showDoubleZeroKey = false`), haptic feedback enabled (`true`), and click audio disabled (`false`) by default.
 5. **XML / View-System Interoperability:** Lightweight `PosKeyboardView` (`AbstractComposeView`) + `attachTo(EditText)` helper included in `pos-keyboard-compose` for `v0.1.0`.
