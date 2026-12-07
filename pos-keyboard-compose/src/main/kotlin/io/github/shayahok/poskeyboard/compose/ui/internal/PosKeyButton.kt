@@ -66,6 +66,7 @@ internal fun PosKeyButton(
     modifier: Modifier = Modifier,
     keyContent: (@Composable (KeyDefinition, KeyVisualState, defaultContent: @Composable () -> Unit) -> Unit)? = null,
     onLongClick: (() -> Unit)? = null,
+    maskCharacterAnnouncements: Boolean = false,
     onTrigger: () -> Unit
 ) {
     var isPressed by remember(key.id) { mutableStateOf(false) }
@@ -228,7 +229,9 @@ internal fun PosKeyButton(
         if (!key.isEnabled) {
             disabled()
         } else {
-            onClick(label = semanticLabel) {
+            onClick(
+                label = if (maskCharacterAnnouncements && key.role == KeyRole.CHARACTER) "Enter character" else semanticLabel
+            ) {
                 currentOnTrigger()
                 true
             }

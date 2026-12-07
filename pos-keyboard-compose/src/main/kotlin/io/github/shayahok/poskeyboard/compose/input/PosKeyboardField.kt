@@ -125,7 +125,8 @@ public fun PosKeyboardField(
                     onSubmit = onSubmit,
                     onHardwareScan = onHardwareScan,
                     useSystemKeyboard = useSystemKeyboard,
-                    hardwareInputConfig = hardwareInputConfig
+                    hardwareInputConfig = hardwareInputConfig,
+                    isMasked = isMasked
                 )
                 .then(if (isMasked) Modifier.semantics { password() } else Modifier),
             enabled = enabled,
@@ -231,7 +232,8 @@ public fun Modifier.posKeyboardTarget(
     onSubmit: (() -> Unit)? = null,
     onHardwareScan: ((String) -> Unit)? = null,
     useSystemKeyboard: Boolean = false,
-    hardwareInputConfig: HardwareInputConfig = HardwareInputConfig()
+    hardwareInputConfig: HardwareInputConfig = HardwareInputConfig(),
+    isMasked: Boolean = false
 ): Modifier = composed {
     val resolved = controller ?: LocalPosKeyboardController.current
         ?: error("posKeyboardTarget requires a PosKeyboardController (pass one or wrap in a keyboard host).")
@@ -239,7 +241,7 @@ public fun Modifier.posKeyboardTarget(
     val currentScan by rememberUpdatedState(onHardwareScan)
     val target = remember(
         state, keyboardType, constraints, decimalConfig, customLayout,
-        autoShowOnFocus, autoHideOnSubmit, useSystemKeyboard
+        autoShowOnFocus, autoHideOnSubmit, useSystemKeyboard, isMasked
     ) {
         TextFieldStateTarget(
             state = state,
@@ -250,6 +252,7 @@ public fun Modifier.posKeyboardTarget(
             autoShowOnFocus = autoShowOnFocus,
             autoHideOnSubmit = autoHideOnSubmit,
             useSystemKeyboard = useSystemKeyboard,
+            isMasked = isMasked,
             submitCallback = { currentSubmit?.invoke() }
         )
     }

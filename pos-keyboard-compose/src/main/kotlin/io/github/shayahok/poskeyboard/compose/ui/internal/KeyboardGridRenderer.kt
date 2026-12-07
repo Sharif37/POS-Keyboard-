@@ -43,6 +43,7 @@ internal fun KeyboardGridRenderer(
     maxKeyboardWidth: Dp,
     modifier: Modifier = Modifier,
     keyContent: (@Composable (KeyDefinition, KeyVisualState, defaultContent: @Composable () -> Unit) -> Unit)? = null,
+    maskCharacterAnnouncements: Boolean = false,
     onKeyAction: (key: KeyDefinition, resolvedAction: KeyAction, isLongClick: Boolean) -> Unit
 ) {
     val defaultRowHeight = if (isNumericStyle) {
@@ -109,6 +110,7 @@ internal fun KeyboardGridRenderer(
                                     .weight(key.weight)
                                     .height(resolvedRowHeight),
                                 keyContent = keyContent,
+                                maskCharacterAnnouncements = maskCharacterAnnouncements,
                                 onLongClick = if (key.role == KeyRole.SHIFT) {
                                     { onKeyAction(key, KeyAction.LockCaps, true) }
                                 } else {

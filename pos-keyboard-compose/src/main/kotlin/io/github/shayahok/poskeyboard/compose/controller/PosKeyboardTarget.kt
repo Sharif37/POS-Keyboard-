@@ -34,6 +34,9 @@ public interface PosKeyboardTarget {
     /** When `true` the Android system keyboard is used instead of the in-app keyboard. */
     public val useSystemKeyboard: Boolean get() = false
 
+    /** `true` for secret entry (PIN / password): key announcements avoid echoing entered characters. */
+    public val isMasked: Boolean get() = false
+
     /** Current text and selection. */
     public fun snapshot(): TextSnapshot
 
@@ -56,6 +59,7 @@ public class TextFieldStateTarget(
     override val autoShowOnFocus: Boolean = true,
     override val autoHideOnSubmit: Boolean = true,
     override val useSystemKeyboard: Boolean = false,
+    override val isMasked: Boolean = false,
     private val submitCallback: (() -> Unit)? = null
 ) : PosKeyboardTarget {
 
