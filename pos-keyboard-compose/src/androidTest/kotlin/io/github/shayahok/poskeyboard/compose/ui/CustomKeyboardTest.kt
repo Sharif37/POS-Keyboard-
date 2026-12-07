@@ -13,6 +13,7 @@ import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.unit.dp
+import androidx.test.filters.SdkSuppress
 import io.github.shayahok.poskeyboard.compose.theme.PosKeyboardDefaults
 import io.github.shayahok.poskeyboard.core.event.PosKeyEvent
 import io.github.shayahok.poskeyboard.core.layout.keyboardLayout
@@ -95,6 +96,7 @@ class CustomKeyboardTest {
     }
 
     @Test
+    @SdkSuppress(minSdkVersion = 26) // captureToImage needs API 26+
     fun theme_colorsDimensionsAreCustomizableWithoutLibraryChanges() {
         val base = PosKeyboardDefaults.theme()
         val red = Color(0xFFFF0000)

@@ -146,9 +146,11 @@ class PosKeyboardSwitchingTest {
         ).fetchSemanticsNodes()
         val keyNodes = nodes.filter { it.config.getOrNull(SemanticsProperties.Role) == Role.Button }
         assertTrue("expected many keys, got ${keyNodes.size}", keyNodes.size >= 28)
-        val minPx = 48f * rule.activity.resources.displayMetrics.density
+        // Keys are at least 48dp tall; on narrow phones 10-key letter rows are necessarily narrower than 48dp wide.
+        val density = rule.activity.resources.displayMetrics.density
         keyNodes.forEach {
-            assertTrue("key too small: ${it.size}", it.size.width >= minPx - 1 && it.size.height >= minPx - 1)
+            assertTrue("key too short: ${it.size}", it.size.height >= 48f * density - 1)
+            assertTrue("key too narrow: ${it.size}", it.size.width >= 20f * density)
         }
     }
 

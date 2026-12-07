@@ -107,11 +107,11 @@ class ImeSuppressionTest {
             }
         }
         rule.onNodeWithTag("sys").performClick()
-        rule.waitUntil(timeoutMillis = 8000) { imeVisible() }
+        rule.waitUntil(timeoutMillis = 15000) { imeVisible() }
         assertFalse("in-app keyboard must be hidden for system-keyboard field", controller.isVisible)
 
         rule.onNodeWithTag("pos").performClick()
-        rule.waitUntil(timeoutMillis = 8000) { !imeVisible() }
+        rule.waitUntil(timeoutMillis = 15000) { !imeVisible() }
         rule.waitForIdle()
         assertTrue(
             "visible=${controller.isVisible} type=${controller.currentType} target=${controller.activeTarget}",

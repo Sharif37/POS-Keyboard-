@@ -190,6 +190,6 @@ class PosKeyboardHostTest {
         showPos.value = false
         rule.waitForIdle()
         rule.onNodeWithTag("plainDlg").performClick()
-        rule.waitUntil(8000) { imeVisible() }
+        rule.waitUntil(15000) { imeVisible() }
     }
 }

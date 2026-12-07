@@ -10,7 +10,7 @@ POSKeyBoard runs inside your own UI. It needs no `InputMethodService`, never ope
 | `pos-keyboard-compose` | Compose UI: `PosKeyboardHost`, `PosKeyboardField`, keyboards, theming, IME suppression, `PosKeyboardView` for XML. |
 | `sample` | A POS demo app with 7 real-world scenarios. |
 
-Requirements: `minSdk 23`, Compose BOM, Kotlin 2.2+. The libraries do **not** depend on Material 3.
+Requirements: `minSdk 23` (compiled against API 36, tested on Android 6 through Android 17), Compose BOM, Kotlin 2.2+. The libraries do **not** depend on Material 3.
 
 ## Install
 
@@ -135,7 +135,7 @@ val theme = PosKeyboardDefaults.theme().let {
 PosKeyboardHost(theme = theme) { /* ... */ }
 ```
 
-Presets: `lightTheme()`, `darkTheme()`, `highContrastTheme()`. Default numeric keys are `64.dp` high and every key has at least a 48dp touch target.
+Presets: `lightTheme()`, `darkTheme()`, `highContrastTheme()`. Default numeric keys are `64.dp` high and every key is at least 48dp tall (letter keys on narrow phones are narrower than 48dp wide, as on any QWERTY keyboard).
 
 ## XML / View system
 
@@ -174,7 +174,7 @@ PosKeyboardField(
 
 ## Accessibility
 
-Every key exposes `Role.Button`, a content description and a >= 48dp target; Shift / Caps Lock expose a dynamic `stateDescription`. For masked fields (`isMasked = true`) the field is a password node with masked text, the full-screen preview is masked, and digit keys do not announce the digit in their click hint.
+Every key exposes `Role.Button`, a content description and a >= 48dp tall target; Shift / Caps Lock expose a dynamic `stateDescription`. For masked fields (`isMasked = true`) the field is a password node with masked text, the full-screen preview is masked, and digit keys do not announce the digit in their click hint.
 
 ## Build, test, docs
 
