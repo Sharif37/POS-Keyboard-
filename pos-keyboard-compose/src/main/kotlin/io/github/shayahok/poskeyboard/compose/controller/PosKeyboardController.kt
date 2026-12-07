@@ -6,7 +6,8 @@ import androidx.compose.runtime.State
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.listSaver
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.staticCompositionLocalOf
 import io.github.shayahok.poskeyboard.compose.ui.internal.toPosKeyEvent
@@ -99,6 +100,10 @@ public class PosKeyboardController(
         )
     }
 
+    internal fun restoreUiState(shift: ShiftState, pageId: String?) {
+        _state.value = _state.value.copy(shiftState = shift, activePageId = pageId)
+    }
+
     public fun updateConfig(config: KeyboardConfig) {
         this.config = config
     }
@@ -169,14 +174,27 @@ public class PosKeyboardController(
     }
 }
 
-/** Remembers a [PosKeyboardController] across recompositions. */
+/**
+ * Remembers a [PosKeyboardController] across recompositions **and** configuration changes
+ * (keyboard type, shift state and active page survive; visibility resets because focus is lost on
+ * recreation).
+ */
 @Composable
 public fun rememberPosKeyboardController(
     initialType: KeyboardType = KeyboardType.NUMERIC,
     initialVisible: Boolean = false,
     config: KeyboardConfig = KeyboardConfig(),
     customLayout: KeyboardLayout? = null
-): PosKeyboardController = remember {
+): PosKeyboardController = rememberSaveable(
+    saver = listSaver(
+        save = { c -> listOf(c.currentType.name, c.shiftState.name, c.activePageId.orEmpty()) },
+        restore = { saved ->
+            PosKeyboardController(KeyboardType.valueOf(saved[0]), false, config, customLayout).also {
+                it.restoreUiState(ShiftState.valueOf(saved[1]), saved[2].ifEmpty { null })
+            }
+        }
+    )
+) {
     PosKeyboardController(initialType, initialVisible, config, customLayout)
 }
 
