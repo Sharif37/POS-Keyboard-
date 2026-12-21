@@ -2,6 +2,7 @@
 package io.github.sharif37.poskeyboard.sample
 
 import android.content.Intent
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -46,6 +47,8 @@ fun PlaygroundScenario() {
     }
     val posTheme = when (theme) {
         "Dark" -> PosKeyboardDefaults.darkTheme()
+        "Gboard" -> PosKeyboardDefaults.gboardLightTheme()
+        "GboardDark" -> PosKeyboardDefaults.gboardDarkTheme()
         "Contrast" -> PosKeyboardDefaults.highContrastTheme()
         else -> PosKeyboardDefaults.lightTheme()
     }
@@ -61,8 +64,8 @@ fun PlaygroundScenario() {
                     FilterChip(selected = mode == m, onClick = { mode = m }, label = { Text(m) }, modifier = Modifier.testTag("mode_$m"))
                 }
             }
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                listOf("Light", "Dark", "Contrast").forEach { t ->
+            Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                listOf("Light", "Dark", "Contrast", "Gboard", "GboardDark").forEach { t ->
                     FilterChip(selected = theme == t, onClick = { theme = t }, label = { Text(t) }, modifier = Modifier.testTag("theme_$t"))
                 }
             }

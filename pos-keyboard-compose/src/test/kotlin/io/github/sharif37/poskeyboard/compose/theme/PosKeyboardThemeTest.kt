@@ -23,4 +23,14 @@ class PosKeyboardThemeTest {
         assertEquals(Color.Magenta, custom.colors.submitKeyBackground)
         assertEquals(t.dimensions, custom.dimensions)
     }
+
+    @Test fun `gboard-like themes differ from defaults and keep POS key height`() {
+        val light = PosKeyboardDefaults.gboardLightTheme()
+        val dark = PosKeyboardDefaults.gboardDarkTheme()
+        assertNotEquals(light.colors, PosKeyboardDefaults.lightTheme().colors)
+        assertNotEquals(light.colors, dark.colors)
+        assertEquals(light.shapes, dark.shapes)
+        assertEquals(PosKeyboardDefaults.dimensions().numericKeyHeight, light.dimensions.numericKeyHeight)
+        assertEquals(0, light.dimensions.keyElevation.value.toInt())
+    }
 }

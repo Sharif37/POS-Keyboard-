@@ -109,5 +109,11 @@ class ScreenshotsTest {
         rule.onNodeWithTag("theme_Contrast").performClick()
         focus("pg_price")
         shot("09-high-contrast-theme")
+        rule.onNodeWithTag("theme_Gboard").performClick()
+        focus("pg_price")
+        shot("10-gboard-like-theme")
+        rule.onNodeWithTag("theme_GboardDark").performClick()
+        focus("pg_price")
+        shot("11-gboard-like-dark-theme")
     }
 }

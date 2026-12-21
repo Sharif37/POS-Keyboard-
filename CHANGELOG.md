@@ -6,6 +6,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+### Added
+- `PosKeyboardDefaults.gboardLightTheme()` / `gboardDarkTheme()` (plus their color, dimension, shape and typography parts) for a Gboard-like look.
+
 ## [0.1.0] - 2026-12-07
 
 ### Added

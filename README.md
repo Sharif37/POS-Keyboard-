@@ -38,6 +38,10 @@ Captured from the `sample` app on a Pixel 7 (Android 17). Regenerate them with
 | :---: | :---: |
 | ![High-contrast theme](docs/screenshots/09-high-contrast-theme.png) | ![Sample app](docs/screenshots/00-sample-home.png) |
 
+| Gboard-style light | Gboard-style dark |
+| :---: | :---: |
+| ![Gboard-style light theme](docs/screenshots/10-gboard-like-theme.png) | ![Gboard-style dark theme](docs/screenshots/11-gboard-like-dark-theme.png) |
+
 ## Install
 
 ```kotlin
@@ -161,7 +165,7 @@ val theme = PosKeyboardDefaults.theme().let {
 PosKeyboardHost(theme = theme) { /* ... */ }
 ```
 
-Presets: `lightTheme()`, `darkTheme()`, `highContrastTheme()`. Default numeric keys are `64.dp` high and every key is at least 48dp tall (letter keys on narrow phones are narrower than 48dp wide, as on any QWERTY keyboard).
+Presets: `lightTheme()`, `darkTheme()`, `highContrastTheme()`, and Gboard-style `gboardLightTheme()` / `gboardDarkTheme()` (an approximation of Gboard's look: flat keys, light lettering, blue action key; not a copy and it does not follow the system's Material You palette). Default numeric keys are `64.dp` high and every key is at least 48dp tall (letter keys on narrow phones are narrower than 48dp wide, as on any QWERTY keyboard).
 
 ## XML / View system
 

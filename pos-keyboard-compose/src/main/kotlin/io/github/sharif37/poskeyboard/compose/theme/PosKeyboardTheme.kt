@@ -252,6 +252,90 @@ public object PosKeyboardDefaults {
     /** Dark theme preset. */
     public fun darkTheme(): PosKeyboardTheme = theme(colors = darkColors())
 
+    /** Gboard-style light palette: light grey panel, white letter keys, blue action key. */
+    public fun gboardLightColors(): PosKeyboardColors = PosKeyboardColors(
+        containerBackground = Color(0xFFECEFF1),
+        containerBorder = Color(0xFFECEFF1),
+        characterKeyBackground = Color(0xFFFFFFFF),
+        characterKeyPressedBackground = Color(0xFFDADCE0),
+        characterKeyContent = Color(0xFF202124),
+        functionKeyBackground = Color(0xFFDADCE0),
+        functionKeyPressedBackground = Color(0xFFC4C7CC),
+        functionKeyContent = Color(0xFF202124),
+        submitKeyBackground = Color(0xFF1A73E8),
+        submitKeyPressedBackground = Color(0xFF1558B0),
+        submitKeyContent = Color(0xFFFFFFFF),
+        clearKeyBackground = Color(0xFFDADCE0),
+        clearKeyPressedBackground = Color(0xFFC4C7CC),
+        clearKeyContent = Color(0xFFD93025),
+        shiftActiveBackground = Color(0xFF1A73E8),
+        shiftActiveContent = Color(0xFFFFFFFF),
+        disabledKeyBackground = Color(0xFFECEFF1),
+        disabledKeyContent = Color(0xFF9AA0A6)
+    )
+
+    /** Gboard-style dark palette: charcoal panel, grey keys, light-blue action key. */
+    public fun gboardDarkColors(): PosKeyboardColors = PosKeyboardColors(
+        containerBackground = Color(0xFF202124),
+        containerBorder = Color(0xFF202124),
+        characterKeyBackground = Color(0xFF3C4043),
+        characterKeyPressedBackground = Color(0xFF5F6368),
+        characterKeyContent = Color(0xFFE8EAED),
+        functionKeyBackground = Color(0xFF2D2E31),
+        functionKeyPressedBackground = Color(0xFF4A4C50),
+        functionKeyContent = Color(0xFFE8EAED),
+        submitKeyBackground = Color(0xFF8AB4F8),
+        submitKeyPressedBackground = Color(0xFF669DF6),
+        submitKeyContent = Color(0xFF202124),
+        clearKeyBackground = Color(0xFF2D2E31),
+        clearKeyPressedBackground = Color(0xFF4A4C50),
+        clearKeyContent = Color(0xFFF28B82),
+        shiftActiveBackground = Color(0xFF8AB4F8),
+        shiftActiveContent = Color(0xFF202124),
+        disabledKeyBackground = Color(0xFF2D2E31),
+        disabledKeyContent = Color(0xFF80868B)
+    )
+
+    /** Flat, tightly spaced Gboard-style sizing (keys stay >= 64dp tall for POS use). */
+    public fun gboardDimensions(): PosKeyboardDimensions = PosKeyboardDimensions(
+        horizontalSpacing = 4.dp,
+        verticalSpacing = 4.dp,
+        containerPadding = PaddingValues(horizontal = 4.dp, vertical = 6.dp),
+        keyElevation = 0.dp,
+        containerElevation = 0.dp
+    )
+
+    /** Square panel with softly rounded keys, as on Gboard. */
+    public fun gboardShapes(): PosKeyboardShapes = PosKeyboardShapes(
+        containerShape = RoundedCornerShape(0.dp),
+        keyShape = RoundedCornerShape(8.dp)
+    )
+
+    /** Lighter key lettering, as on Gboard. */
+    public fun gboardTypography(): PosKeyboardTypography = PosKeyboardTypography(
+        characterKey = TextStyle(fontSize = 22.sp, fontWeight = FontWeight.Normal),
+        numericKey = TextStyle(fontSize = 26.sp, fontWeight = FontWeight.Normal),
+        functionKey = TextStyle(fontSize = 15.sp, fontWeight = FontWeight.Medium),
+        submitKey = TextStyle(fontSize = 16.sp, fontWeight = FontWeight.Medium),
+        secondaryLabel = TextStyle(fontSize = 11.sp, fontWeight = FontWeight.Normal)
+    )
+
+    /** Light theme that visually resembles Gboard (an approximation, not a copy). */
+    public fun gboardLightTheme(): PosKeyboardTheme = theme(
+        colors = gboardLightColors(),
+        dimensions = gboardDimensions(),
+        shapes = gboardShapes(),
+        typography = gboardTypography()
+    )
+
+    /** Dark theme that visually resembles Gboard (an approximation, not a copy). */
+    public fun gboardDarkTheme(): PosKeyboardTheme = theme(
+        colors = gboardDarkColors(),
+        dimensions = gboardDimensions(),
+        shapes = gboardShapes(),
+        typography = gboardTypography()
+    )
+
     /** High-contrast theme preset. */
     public fun highContrastTheme(): PosKeyboardTheme = theme(colors = highContrastColors())
 
