@@ -115,6 +115,35 @@ PosKeyboardHost(presentationMode = KeyboardPresentationMode.FullScreen())       
 
 Dialogs are separate windows, so use `PosKeyboardDialogHost { ... }` (or wrap your own dialog / bottom-sheet content in `SuppressSoftKeyboard { ... }`).
 
+### Tablet POS setup
+
+```kotlin
+PosKeyboardHost(
+    presentationMode = KeyboardPresentationMode.BottomAnchored(
+        maxHeightFraction = 0.45f,          // a full QWERTY never takes more than 45% of the screen
+        compactNumericWidth = 360.dp        // number / money / PIN keypads docked bottom-right
+    )
+) { AppContent() }
+```
+
+Back hides the keyboard (and clears focus) before your own back handlers run, and a tap on empty content does the same.
+Turn either off with `dismissOnBack = false` / `dismissOnOutsideTap = false`.
+
+### Existing `TextFieldValue` fields
+
+```kotlin
+var value by remember { mutableStateOf(TextFieldValue()) }
+BasicTextField(
+    value = value,
+    onValueChange = { value = it },
+    visualTransformation = PasswordVisualTransformation(),
+    modifier = Modifier.posKeyboardTarget(value, { value = it }, KeyboardType.NUMERIC, isMasked = true)
+)
+```
+
+Per-field QWERTY rules: `qwertyConfig = QwertyConfig(variant = QwertyVariant.EMAIL)` for email addresses, or
+`QwertyConfig(submitInsertsNewline = true)` for notes.
+
 `rememberPosKeyboardController()` survives configuration changes (type, shift state and page).
 
 ## Standalone, event-driven keyboards

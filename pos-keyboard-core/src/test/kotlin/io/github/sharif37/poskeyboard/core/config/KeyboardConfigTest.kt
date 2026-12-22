@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 package io.github.sharif37.poskeyboard.core.config
 
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -16,6 +17,8 @@ class KeyboardConfigTest {
         assertFalse(config.decimal.showDoubleZeroKey)
         assertTrue(config.decimal.autoPrefixLeadingZero)
         assertFalse(config.qwerty.showNumberRow)
+        assertEquals(QwertyVariant.TEXT, config.qwerty.variant)
+        assertFalse(config.qwerty.submitInsertsNewline)
     }
 
     @Test(expected = IllegalArgumentException::class)

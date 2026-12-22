@@ -19,6 +19,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.composed
@@ -32,18 +33,23 @@ import androidx.compose.ui.semantics.password
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.input.TextFieldValue
 import io.github.sharif37.poskeyboard.compose.controller.LocalPosKeyboardController
 import io.github.sharif37.poskeyboard.compose.controller.PosKeyboardController
+import io.github.sharif37.poskeyboard.compose.controller.PosKeyboardTarget
 import io.github.sharif37.poskeyboard.compose.controller.TextFieldStateTarget
+import io.github.sharif37.poskeyboard.compose.controller.TextFieldValueTarget
 import io.github.sharif37.poskeyboard.compose.controller.rememberPosKeyboardController
 import io.github.sharif37.poskeyboard.compose.ime.SuppressSoftKeyboard
 import io.github.sharif37.poskeyboard.compose.theme.PosKeyboardDefaults
 import io.github.sharif37.poskeyboard.core.config.DecimalConfig
 import io.github.sharif37.poskeyboard.core.config.InputConstraints
+import io.github.sharif37.poskeyboard.core.config.QwertyConfig
 import io.github.sharif37.poskeyboard.core.input.DecimalValidator
 import io.github.sharif37.poskeyboard.core.model.KeyAction
 import io.github.sharif37.poskeyboard.core.model.KeyboardLayout
 import io.github.sharif37.poskeyboard.core.model.KeyboardType
+import kotlinx.coroutines.flow.collectLatest
 
 /**
  * Text field wired to a [PosKeyboardController]: the Android system keyboard is suppressed
@@ -219,6 +225,9 @@ public fun PosKeyboardField(
 /**
  * Turns any existing text field backed by [state] (for example a Material 3 `OutlinedTextField`)
  * into a keyboard target. The system keyboard is suppressed by the surrounding keyboard host.
+ *
+ * [qwertyConfig] sets per-field QWERTY rules, such as the email variant or a submit key that inserts
+ * a line break in a multi-line field.
  */
 public fun Modifier.posKeyboardTarget(
     state: TextFieldState,
@@ -233,14 +242,13 @@ public fun Modifier.posKeyboardTarget(
     onHardwareScan: ((String) -> Unit)? = null,
     useSystemKeyboard: Boolean = false,
     hardwareInputConfig: HardwareInputConfig = HardwareInputConfig(),
-    isMasked: Boolean = false
+    isMasked: Boolean = false,
+    qwertyConfig: QwertyConfig? = null
 ): Modifier = composed {
-    val resolved = controller ?: LocalPosKeyboardController.current
-        ?: error("posKeyboardTarget requires a PosKeyboardController (pass one or wrap in a keyboard host).")
+    val resolved = resolveController(controller)
     val currentSubmit by rememberUpdatedState(onSubmit)
-    val currentScan by rememberUpdatedState(onHardwareScan)
     val target = remember(
-        state, keyboardType, constraints, decimalConfig, customLayout,
+        state, keyboardType, constraints, decimalConfig, customLayout, qwertyConfig,
         autoShowOnFocus, autoHideOnSubmit, useSystemKeyboard, isMasked
     ) {
         TextFieldStateTarget(
@@ -253,19 +261,95 @@ public fun Modifier.posKeyboardTarget(
             autoHideOnSubmit = autoHideOnSubmit,
             useSystemKeyboard = useSystemKeyboard,
             isMasked = isMasked,
+            submitCallback = { currentSubmit?.invoke() },
+            qwertyConfig = qwertyConfig
+        )
+    }
+    keyboardTargetNode(resolved, target, onHardwareScan, hardwareInputConfig)
+}
+
+/**
+ * Turns an existing text field driven by [value] / [onValueChange] (for example
+ * `BasicTextField(value: TextFieldValue, …)`, which supports a `VisualTransformation`) into a keyboard
+ * target. Keys edit at the field's caret and selection. The system keyboard is suppressed by the
+ * surrounding keyboard host.
+ *
+ * The field stays the owner of the text: whatever [onValueChange] accepts (or sanitizes) is what the
+ * next key press edits.
+ */
+public fun Modifier.posKeyboardTarget(
+    value: TextFieldValue,
+    onValueChange: (TextFieldValue) -> Unit,
+    keyboardType: KeyboardType,
+    controller: PosKeyboardController? = null,
+    constraints: InputConstraints = InputConstraints(),
+    decimalConfig: DecimalConfig? = null,
+    customLayout: KeyboardLayout? = null,
+    qwertyConfig: QwertyConfig? = null,
+    autoShowOnFocus: Boolean = true,
+    autoHideOnSubmit: Boolean = true,
+    onSubmit: (() -> Unit)? = null,
+    onHardwareScan: ((String) -> Unit)? = null,
+    useSystemKeyboard: Boolean = false,
+    hardwareInputConfig: HardwareInputConfig = HardwareInputConfig(),
+    isMasked: Boolean = false
+): Modifier = composed {
+    val resolved = resolveController(controller)
+    val currentSubmit by rememberUpdatedState(onSubmit)
+    val target = remember(
+        keyboardType, constraints, decimalConfig, customLayout, qwertyConfig,
+        autoShowOnFocus, autoHideOnSubmit, useSystemKeyboard, isMasked
+    ) {
+        TextFieldValueTarget(
+            value = value,
+            onValueChange = onValueChange,
+            keyboardType = keyboardType,
+            constraints = constraints,
+            decimalConfig = decimalConfig,
+            customLayout = customLayout,
+            qwertyConfig = qwertyConfig,
+            autoShowOnFocus = autoShowOnFocus,
+            autoHideOnSubmit = autoHideOnSubmit,
+            useSystemKeyboard = useSystemKeyboard,
+            isMasked = isMasked,
             submitCallback = { currentSubmit?.invoke() }
         )
     }
+    target.value = value
+    target.onValueChange = onValueChange
+    LaunchedEffect(target) {
+        snapshotFlow { target.commitCount }.collectLatest {
+            // Two frames give the field a chance to recompose with the accepted value.
+            withFrameNanos { }
+            withFrameNanos { }
+            target.clearPending()
+        }
+    }
+    keyboardTargetNode(resolved, target, onHardwareScan, hardwareInputConfig)
+}
+
+@Composable
+private fun resolveController(controller: PosKeyboardController?): PosKeyboardController = controller ?: LocalPosKeyboardController.current
+    ?: error("posKeyboardTarget requires a PosKeyboardController (pass one or wrap in a keyboard host).")
+
+@Composable
+private fun keyboardTargetNode(
+    resolved: PosKeyboardController,
+    target: PosKeyboardTarget,
+    onHardwareScan: ((String) -> Unit)?,
+    hardwareInputConfig: HardwareInputConfig
+): Modifier {
+    val currentScan by rememberUpdatedState(onHardwareScan)
     val systemKeyboard = LocalSoftwareKeyboardController.current
     var focused by remember { mutableStateOf(false) }
     DisposableEffect(resolved, target, focused) {
         if (focused) {
             resolved.attachTarget(target)
-            if (!useSystemKeyboard) systemKeyboard?.hide()
+            if (!target.useSystemKeyboard) systemKeyboard?.hide()
         }
         onDispose { if (focused) resolved.detachTarget(target) }
     }
-    Modifier
+    return Modifier
         .hardwareInputBridge(
             config = hardwareInputConfig,
             onHardwareScan = { code -> currentScan?.invoke(code) ?: resolved.dispatchAction(KeyAction.Submit, "hardware") },
@@ -275,7 +359,7 @@ public fun Modifier.posKeyboardTarget(
         .pointerInput(resolved, target) {
             // Re-show the in-app keyboard when an already-focused field is tapped again.
             awaitPointerEventScopeObserveDown {
-                if (focused && autoShowOnFocus && !useSystemKeyboard) {
+                if (focused && target.autoShowOnFocus && !target.useSystemKeyboard) {
                     resolved.show(target.keyboardType, target.customLayout)
                 }
             }
