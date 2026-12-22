@@ -1,10 +1,13 @@
 // SPDX-License-Identifier: Apache-2.0
 package io.github.sharif37.poskeyboard.compose.ui
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.expandVertically
 import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.background
+import androidx.compose.foundation.gestures.awaitEachGesture
+import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.gestures.detectDragGestures
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -28,9 +31,12 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.input.pointer.PointerEventPass
+import androidx.compose.ui.input.pointer.isOutOfBounds
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -38,6 +44,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.isSpecified
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import io.github.sharif37.poskeyboard.compose.controller.LocalPosKeyboardController
@@ -48,17 +55,36 @@ import io.github.sharif37.poskeyboard.compose.theme.LocalPosKeyboardTheme
 import io.github.sharif37.poskeyboard.compose.theme.PosKeyboardDefaults
 import io.github.sharif37.poskeyboard.compose.theme.PosKeyboardTheme
 import io.github.sharif37.poskeyboard.core.event.PosKeyEvent
+import io.github.sharif37.poskeyboard.core.model.KeyboardType
 import kotlin.math.roundToInt
 
 /** Where and how [PosKeyboardHost] presents the keyboard. */
 public sealed interface KeyboardPresentationMode {
-    /** Docked to the bottom edge; pushes content up unless [overlayContent] is `true`. */
+    /**
+     * Docked to the bottom edge; pushes content up unless [overlayContent] is `true`.
+     *
+     * On tablets, set [maxHeightFraction] so a full QWERTY never takes more than that share of the
+     * host height, and [compactNumericWidth] so numeric, decimal and custom keypads are docked as a
+     * narrow panel at [compactAlignment] instead of stretching across the screen.
+     */
     public data class BottomAnchored(
         /** When `true` the keyboard overlays content instead of pushing it up. */
         public val overlayContent: Boolean = false,
         /** Whether showing/hiding is animated. */
-        public val animateVisibility: Boolean = true
-    ) : KeyboardPresentationMode
+        public val animateVisibility: Boolean = true,
+        /** Largest share of the host height the keyboard may take (`0 < fraction <= 1`); `1` disables the cap. */
+        public val maxHeightFraction: Float = 1f,
+        /** Width of a docked numeric / decimal / custom keypad; unspecified keeps it full width. QWERTY stays full width. */
+        public val compactNumericWidth: Dp = Dp.Unspecified,
+        /** Horizontal position of the compact keypad. */
+        public val compactAlignment: Alignment.Horizontal = Alignment.End
+    ) : KeyboardPresentationMode {
+        init {
+            require(maxHeightFraction > 0f && maxHeightFraction <= 1f) {
+                "maxHeightFraction must be in (0, 1], was $maxHeightFraction."
+            }
+        }
+    }
 
     /** Draggable panel clamped inside the host bounds. */
     public data class Floating(
@@ -87,6 +113,10 @@ public sealed interface KeyboardPresentationMode {
  * Hosts [content] and presents the in-app keyboard driven by [controller] in the chosen
  * [presentationMode]. The Android system keyboard is suppressed for all text fields inside [content]
  * (except targets with `useSystemKeyboard = true`).
+ *
+ * While the keyboard is visible, Back hides it and clears focus before any other back handler runs
+ * ([dismissOnBack]). A tap on [content] that nothing else handles (not a field, button or scroll)
+ * hides it and clears focus too ([dismissOnOutsideTap]), as on a phone.
  */
 @Composable
 public fun PosKeyboardHost(
@@ -97,6 +127,8 @@ public fun PosKeyboardHost(
     keyboardHeight: Dp = Dp.Unspecified,
     maxKeyboardWidth: Dp = Dp.Unspecified,
     onKeyEvent: ((PosKeyEvent) -> Unit)? = null,
+    dismissOnBack: Boolean = true,
+    dismissOnOutsideTap: Boolean = true,
     content: @Composable () -> Unit
 ) {
     CompositionLocalProvider(
@@ -104,7 +136,7 @@ public fun PosKeyboardHost(
         LocalPosKeyboardTheme provides theme
     ) {
         ControllerSoftKeyboardGuard(controller) {
-            val keyboard: @Composable (Modifier) -> Unit = { m ->
+            val keyboard: KeyboardSlot = { m, maxHeight ->
                 PosKeyboard(
                     type = controller.currentType,
                     modifier = m,
@@ -112,18 +144,34 @@ public fun PosKeyboardHost(
                     theme = theme,
                     keyboardHeight = keyboardHeight,
                     maxKeyboardWidth = maxKeyboardWidth,
+                    maxKeyboardHeight = maxHeight,
                     onKeyEvent = { onKeyEvent?.invoke(it) }
                 )
             }
+            val focusManager = LocalFocusManager.current
+            val dismiss = {
+                controller.hide()
+                focusManager.clearFocus(force = true)
+            }
+            val contentModifier = Modifier.dismissKeyboardOnOutsideTap(dismissOnOutsideTap, controller, dismiss)
             when (presentationMode) {
-                is KeyboardPresentationMode.BottomAnchored -> BottomHost(modifier, controller, presentationMode, content, keyboard)
-                is KeyboardPresentationMode.Floating -> FloatingHost(modifier, controller, presentationMode, content, keyboard)
+                is KeyboardPresentationMode.BottomAnchored ->
+                    BottomHost(modifier, controller, presentationMode, contentModifier, content, keyboard)
+
+                is KeyboardPresentationMode.Floating ->
+                    FloatingHost(modifier, controller, presentationMode, contentModifier, content, keyboard)
+
                 KeyboardPresentationMode.Inline -> Column(modifier) {
-                    Box(Modifier.fillMaxWidth()) { content() }
-                    if (controller.isVisible) keyboard(Modifier.testTag(KEYBOARD_TAG))
+                    Box(Modifier.fillMaxWidth().then(contentModifier)) { content() }
+                    if (controller.isVisible) keyboard(Modifier.testTag(KEYBOARD_TAG), Dp.Unspecified)
                 }
+
                 is KeyboardPresentationMode.FullScreen ->
                     FullScreenHost(modifier, controller, presentationMode, theme, content, keyboard)
+            }
+            // Composed after the content and only while visible, so it registers last and runs first.
+            if (dismissOnBack && controller.isVisible) {
+                BackHandler { dismiss() }
             }
         }
     }
@@ -132,47 +180,96 @@ public fun PosKeyboardHost(
 /** Test tag of the keyboard container rendered by [PosKeyboardHost]. */
 public const val KEYBOARD_TAG: String = "pos_keyboard"
 
+private typealias KeyboardSlot = @Composable (modifier: Modifier, maxHeight: Dp) -> Unit
+
 @Composable
 private fun BottomHost(
     modifier: Modifier,
     controller: PosKeyboardController,
     mode: KeyboardPresentationMode.BottomAnchored,
+    contentModifier: Modifier,
     content: @Composable () -> Unit,
-    keyboard: @Composable (Modifier) -> Unit
+    keyboard: KeyboardSlot
 ) {
-    val kb: @Composable () -> Unit = {
-        if (mode.animateVisibility) {
-            AnimatedVisibility(
-                visible = controller.isVisible,
-                enter = expandVertically(expandFrom = Alignment.Top),
-                exit = shrinkVertically(shrinkTowards = Alignment.Top)
-            ) { keyboard(Modifier.testTag(KEYBOARD_TAG)) }
-        } else if (controller.isVisible) {
-            keyboard(Modifier.testTag(KEYBOARD_TAG))
+    BoxWithConstraints(modifier) {
+        val maxHeight = if (mode.maxHeightFraction < 1f && constraints.hasBoundedHeight) {
+            this.maxHeight * mode.maxHeightFraction
+        } else {
+            Dp.Unspecified
         }
-    }
-    if (mode.overlayContent) {
-        Box(modifier) {
-            content()
-            Box(Modifier.align(Alignment.BottomCenter)) { kb() }
+        val docked: @Composable () -> Unit = {
+            val compact = mode.compactNumericWidth.isSpecified && controller.currentType != KeyboardType.QWERTY
+            if (compact) {
+                Column(Modifier.fillMaxWidth(), horizontalAlignment = mode.compactAlignment) {
+                    keyboard(Modifier.width(mode.compactNumericWidth).testTag(KEYBOARD_TAG), maxHeight)
+                }
+            } else {
+                keyboard(Modifier.testTag(KEYBOARD_TAG), maxHeight)
+            }
         }
-    } else {
-        Column(modifier) {
-            Box(Modifier.weight(1f).fillMaxWidth()) { content() }
-            kb()
+        val kb: @Composable () -> Unit = {
+            if (mode.animateVisibility) {
+                AnimatedVisibility(
+                    visible = controller.isVisible,
+                    enter = expandVertically(expandFrom = Alignment.Top),
+                    exit = shrinkVertically(shrinkTowards = Alignment.Top)
+                ) { docked() }
+            } else if (controller.isVisible) {
+                docked()
+            }
+        }
+        if (mode.overlayContent) {
+            Box(Modifier.fillMaxSize()) {
+                Box(Modifier.fillMaxSize().then(contentModifier)) { content() }
+                Box(Modifier.align(Alignment.BottomCenter)) { kb() }
+            }
+        } else {
+            Column(Modifier.fillMaxSize()) {
+                Box(Modifier.weight(1f).fillMaxWidth().then(contentModifier)) { content() }
+                kb()
+            }
         }
     }
 }
+
+/**
+ * Hides the keyboard and clears focus when a tap on this node ends without anything below it having
+ * consumed it: text fields, buttons and scrolls consume their own gestures, so only taps on empty
+ * content dismiss.
+ */
+private fun Modifier.dismissKeyboardOnOutsideTap(enabled: Boolean, controller: PosKeyboardController, onDismiss: () -> Unit): Modifier =
+    if (!enabled) {
+        this
+    } else {
+        pointerInput(controller) {
+            awaitEachGesture {
+                val down = awaitFirstDown(requireUnconsumed = false, pass = PointerEventPass.Initial)
+                if (controller.activeTarget == null && !controller.isVisible) return@awaitEachGesture
+                // Follow this pointer on the Final pass, after every child had its turn to consume it.
+                while (true) {
+                    val change = awaitPointerEvent(PointerEventPass.Final).changes.firstOrNull { it.id == down.id }
+                        ?: return@awaitEachGesture
+                    if (change.isConsumed || change.isOutOfBounds(size, extendedTouchPadding)) return@awaitEachGesture
+                    if (!change.pressed) {
+                        onDismiss()
+                        return@awaitEachGesture
+                    }
+                }
+            }
+        }
+    }
 
 @Composable
 private fun FloatingHost(
     modifier: Modifier,
     controller: PosKeyboardController,
     mode: KeyboardPresentationMode.Floating,
+    contentModifier: Modifier,
     content: @Composable () -> Unit,
-    keyboard: @Composable (Modifier) -> Unit
+    keyboard: KeyboardSlot
 ) {
     BoxWithConstraints(modifier) {
+        Box(Modifier.matchParentSize().then(contentModifier))
         content()
         if (controller.isVisible) {
             val density = LocalDensity.current
@@ -229,7 +326,7 @@ private fun FloatingHost(
                         )
                     }
                 }
-                keyboard(Modifier)
+                keyboard(Modifier, Dp.Unspecified)
             }
         }
     }
@@ -245,7 +342,7 @@ private fun FullScreenHost(
     mode: KeyboardPresentationMode.FullScreen,
     theme: PosKeyboardTheme,
     content: @Composable () -> Unit,
-    keyboard: @Composable (Modifier) -> Unit
+    keyboard: KeyboardSlot
 ) {
     Box(modifier) {
         content()
@@ -262,7 +359,7 @@ private fun FullScreenHost(
                     )
                 }
                 Box(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.BottomCenter) {
-                    keyboard(Modifier)
+                    keyboard(Modifier, Dp.Unspecified)
                 }
             }
         }
@@ -286,6 +383,8 @@ public fun PosKeyboardDialogHost(
     theme: PosKeyboardTheme = PosKeyboardDefaults.theme(),
     properties: DialogProperties = DialogProperties(usePlatformDefaultWidth = false),
     onKeyEvent: ((PosKeyEvent) -> Unit)? = null,
+    dismissOnBack: Boolean = true,
+    dismissOnOutsideTap: Boolean = true,
     content: @Composable () -> Unit
 ) {
     Dialog(onDismissRequest = onDismissRequest, properties = properties) {
@@ -295,6 +394,8 @@ public fun PosKeyboardDialogHost(
             presentationMode = presentationMode,
             theme = theme,
             onKeyEvent = onKeyEvent,
+            dismissOnBack = dismissOnBack,
+            dismissOnOutsideTap = dismissOnOutsideTap,
             content = content
         )
     }

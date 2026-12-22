@@ -8,6 +8,25 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ### Added
 - `PosKeyboardDefaults.gboardLightTheme()` / `gboardDarkTheme()` (plus their color, dimension, shape and typography parts) for a Gboard-like look.
+- `PosKeyboardHost(dismissOnBack = true)`: while the keyboard is visible, Back hides it and clears focus before any
+  other back handler (also inside `PosKeyboardDialogHost`, so the first Back no longer closes the dialog).
+- `PosKeyboardHost(dismissOnOutsideTap = true)`: a tap on content that nothing handles hides the keyboard and clears
+  focus. Taps on fields, buttons and scrolls keep it open.
+- `KeyboardPresentationMode.BottomAnchored(maxHeightFraction)`: caps the keyboard at a share of the host height by
+  shrinking key rows (never below 40dp). `PosKeyboard(maxKeyboardHeight)` does the same for a controller-driven keyboard.
+- `KeyboardPresentationMode.BottomAnchored(compactNumericWidth, compactAlignment)`: docks numeric, decimal and custom
+  keypads as a narrow panel (bottom-right by default) while QWERTY stays full width.
+- `Modifier.posKeyboardTarget(value: TextFieldValue, onValueChange, …)` and `TextFieldValueTarget` for an existing
+  `BasicTextField(value: TextFieldValue)`, including fields with a `VisualTransformation`. Keys edit at the field's caret
+  and selection; the field stays the owner of the text.
+- `QwertyConfig.variant = QwertyVariant.EMAIL` (`@`, `.`, `.com` on the letters bottom row) and
+  `QwertyConfig.submitInsertsNewline` for multi-line fields.
+- Per-field QWERTY rules: `PosKeyboardTarget.qwertyConfig` and a `qwertyConfig` parameter on both `posKeyboardTarget`
+  modifiers.
+
+### Changed
+- `pos-keyboard-compose` depends on `androidx.activity:activity-compose` (for `BackHandler`).
+- `BottomAnchored` hosts fill the size their parent allows (they used to wrap their content in overlay mode).
 
 ## [0.1.0] - 2026-12-07
 

@@ -42,6 +42,7 @@ internal fun KeyboardGridRenderer(
     keyboardHeight: Dp,
     maxKeyboardWidth: Dp,
     modifier: Modifier = Modifier,
+    maxKeyboardHeight: Dp = Dp.Unspecified,
     keyContent: (@Composable (KeyDefinition, KeyVisualState, defaultContent: @Composable () -> Unit) -> Unit)? = null,
     maskCharacterAnnouncements: Boolean = false,
     onKeyAction: (key: KeyDefinition, resolvedAction: KeyAction, isLongClick: Boolean) -> Unit
@@ -59,6 +60,8 @@ internal fun KeyboardGridRenderer(
     } else {
         defaultRowHeight
     }
+
+    val rowHeight = cappedRowHeight(resolvedRowHeight, page.rows.size, theme, maxKeyboardHeight)
 
     val widthConstraintModifier = if (maxKeyboardWidth.isSpecified) {
         Modifier.widthIn(max = maxKeyboardWidth)
@@ -92,7 +95,7 @@ internal fun KeyboardGridRenderer(
                             Spacer(
                                 modifier = Modifier
                                     .weight(key.weight)
-                                    .height(resolvedRowHeight)
+                                    .height(rowHeight)
                             )
                         } else {
                             val isShifted = shiftState != ShiftState.OFF
@@ -108,7 +111,7 @@ internal fun KeyboardGridRenderer(
                                 isNumericStyle = isNumericStyle,
                                 modifier = Modifier
                                     .weight(key.weight)
-                                    .height(resolvedRowHeight),
+                                    .height(rowHeight),
                                 keyContent = keyContent,
                                 maskCharacterAnnouncements = maskCharacterAnnouncements,
                                 onLongClick = if (key.role == KeyRole.SHIFT) {
@@ -126,4 +129,21 @@ internal fun KeyboardGridRenderer(
             }
         }
     }
+}
+
+/** Smallest row height the cap may shrink keys to. */
+internal val MIN_CAPPED_ROW_HEIGHT: Dp = 40.dp
+
+/**
+ * Shrinks [rowHeight] so the whole keyboard (rows, spacing and vertical container padding) fits in
+ * [maxKeyboardHeight], never below [MIN_CAPPED_ROW_HEIGHT].
+ */
+internal fun cappedRowHeight(rowHeight: Dp, rowCount: Int, theme: PosKeyboardTheme, maxKeyboardHeight: Dp): Dp {
+    if (!maxKeyboardHeight.isSpecified || rowCount == 0) return rowHeight
+    val spacing = theme.dimensions.verticalSpacing * (rowCount - 1)
+    val padding = theme.dimensions.containerPadding
+    val verticalPadding = padding.calculateTopPadding() + padding.calculateBottomPadding()
+    val natural = rowHeight * rowCount + spacing + verticalPadding
+    if (natural <= maxKeyboardHeight) return rowHeight
+    return ((maxKeyboardHeight - spacing - verticalPadding) / rowCount).coerceAtLeast(MIN_CAPPED_ROW_HEIGHT)
 }

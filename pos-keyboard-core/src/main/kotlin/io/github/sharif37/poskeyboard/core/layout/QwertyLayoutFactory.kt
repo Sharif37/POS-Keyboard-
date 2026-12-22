@@ -3,6 +3,7 @@ package io.github.sharif37.poskeyboard.core.layout
 
 import io.github.sharif37.poskeyboard.core.config.QwertyConfig
 import io.github.sharif37.poskeyboard.core.config.QwertyLayoutProvider
+import io.github.sharif37.poskeyboard.core.config.QwertyVariant
 import io.github.sharif37.poskeyboard.core.model.KeyAction
 import io.github.sharif37.poskeyboard.core.model.KeyDefinition
 import io.github.sharif37.poskeyboard.core.model.KeyRole
@@ -48,6 +49,12 @@ public object QwertyLayoutFactory {
 
     /** Key id of the key switching to the primary symbols page. */
     public const val KEY_TO_PRIMARY: String = "key_to_primary"
+
+    /** Key id of the `@` key on the [QwertyVariant.EMAIL] bottom row. */
+    public const val KEY_AT: String = "key_at"
+
+    /** Key id of the `.com` key on the [QwertyVariant.EMAIL] bottom row. */
+    public const val KEY_DOT_COM: String = "key_dot_com"
 
     /** Creates the layout using [QwertyConfig.layoutProvider] or [DefaultEnglishQwertyLayoutProvider]. */
     public fun create(config: QwertyConfig = QwertyConfig()): KeyboardLayout =
@@ -128,7 +135,24 @@ public object DefaultEnglishQwertyLayoutProvider : QwertyLayoutProvider {
             emptyList()
         }
 
+        val at = vis(KeyDefinition(QwertyLayoutFactory.KEY_AT, "@", KeyAction.InsertText("@"), contentDescription = "At sign"))
+        val dotCom = vis(
+            KeyDefinition(
+                QwertyLayoutFactory.KEY_DOT_COM,
+                ".com",
+                KeyAction.InsertText(".com"),
+                weight = 1.5f,
+                contentDescription = "dot com"
+            )
+        )
+
         fun bottomRow(modeKey: KeyDefinition) = KeyboardRow(listOf(modeKey) + hideKey + listOf(comma, space, period, submit))
+
+        fun alphaBottomRow(modeKey: KeyDefinition) = when (config.variant) {
+            QwertyVariant.TEXT -> bottomRow(modeKey)
+            QwertyVariant.EMAIL ->
+                KeyboardRow(listOf(modeKey) + hideKey + listOf(at, space.copy(weight = 3f), period, dotCom, submit))
+        }
 
         val numberRow = KeyboardRow("1234567890".map(::digit))
         val alphaRows = buildList {
@@ -151,7 +175,7 @@ public object DefaultEnglishQwertyLayoutProvider : QwertyLayoutProvider {
                     ) + "zxcvbnm".map(::letter) + backspace
                 )
             )
-            add(bottomRow(switchKey(QwertyLayoutFactory.KEY_TO_SYMBOLS, "?123", QwertyLayoutFactory.PAGE_SYMBOLS_PRIMARY, "Symbols")))
+            add(alphaBottomRow(switchKey(QwertyLayoutFactory.KEY_TO_SYMBOLS, "?123", QwertyLayoutFactory.PAGE_SYMBOLS_PRIMARY, "Symbols")))
         }
 
         val primaryRows = listOf(

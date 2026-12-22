@@ -27,7 +27,8 @@ import io.github.sharif37.poskeyboard.core.model.KeyboardType
  *   and keeps shift/page state. [type] and [config] are only used when no controller is given.
  * * Without a controller: renders the keyboard for [type] and reports interactions via [onKeyEvent].
  *
- * [onKeyEvent] is invoked in both modes.
+ * [onKeyEvent] is invoked in both modes. [maxKeyboardHeight] shrinks the key rows so the keyboard fits
+ * (controller mode only; keys never get shorter than 40dp).
  */
 @Composable
 public fun PosKeyboard(
@@ -39,6 +40,7 @@ public fun PosKeyboard(
     theme: PosKeyboardTheme = PosKeyboardTheme.current,
     keyboardHeight: Dp = Dp.Unspecified,
     maxKeyboardWidth: Dp = Dp.Unspecified,
+    maxKeyboardHeight: Dp = Dp.Unspecified,
     keyContent: (@Composable (KeyDefinition, KeyVisualState, defaultContent: @Composable () -> Unit) -> Unit)? = null,
     onKeyEvent: (PosKeyEvent) -> Unit = {}
 ) {
@@ -56,7 +58,10 @@ public fun PosKeyboard(
             val decimal = target?.decimalConfig ?: cfg.decimal
             remember(decimal) { DecimalLayoutFactory.create(decimal) }
         }
-        KeyboardType.QWERTY -> remember(cfg.qwerty) { QwertyLayoutFactory.create(cfg.qwerty) }
+        KeyboardType.QWERTY -> {
+            val qwerty = target?.qwertyConfig ?: cfg.qwerty
+            remember(qwerty) { QwertyLayoutFactory.create(qwerty) }
+        }
         KeyboardType.CUSTOM ->
             controller.customLayout ?: customLayout
                 ?: remember { NumericLayoutFactory.create() }
@@ -75,6 +80,7 @@ public fun PosKeyboard(
         keyboardHeight = keyboardHeight,
         maxKeyboardWidth = maxKeyboardWidth,
         modifier = modifier,
+        maxKeyboardHeight = maxKeyboardHeight,
         keyContent = keyContent,
         maskCharacterAnnouncements = target?.isMasked == true
     ) { key, action, _ ->

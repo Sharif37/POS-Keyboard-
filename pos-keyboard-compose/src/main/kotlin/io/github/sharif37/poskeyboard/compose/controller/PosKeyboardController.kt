@@ -149,8 +149,12 @@ public class PosKeyboardController(
             is KeyAction.InsertText, KeyAction.Space, KeyAction.Backspace, KeyAction.Clear -> applyEdit(action)
             KeyAction.Submit -> {
                 val target = activeTarget
-                target?.onSubmit()
-                if (target?.autoHideOnSubmit == true) hide()
+                if (target != null && insertsNewlineOnSubmit(target)) {
+                    applyEdit(KeyAction.InsertText("\n"))
+                } else {
+                    target?.onSubmit()
+                    if (target?.autoHideOnSubmit == true) hide()
+                }
             }
             KeyAction.ToggleShift -> {
                 val now = clock()
@@ -166,6 +170,9 @@ public class PosKeyboardController(
         }
         action.toPosKeyEvent(keyId, shiftState)?.let { _events.tryEmit(it) }
     }
+
+    private fun insertsNewlineOnSubmit(target: PosKeyboardTarget): Boolean =
+        target.keyboardType == KeyboardType.QWERTY && (target.qwertyConfig ?: config.qwerty).submitInsertsNewline
 
     private fun setShift(next: ShiftState) {
         _state.value = _state.value.copy(shiftState = next)

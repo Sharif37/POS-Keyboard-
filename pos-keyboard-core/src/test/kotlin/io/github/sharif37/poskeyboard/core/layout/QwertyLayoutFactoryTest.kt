@@ -2,6 +2,7 @@
 package io.github.sharif37.poskeyboard.core.layout
 
 import io.github.sharif37.poskeyboard.core.config.QwertyConfig
+import io.github.sharif37.poskeyboard.core.config.QwertyVariant
 import io.github.sharif37.poskeyboard.core.model.KeyAction
 import io.github.sharif37.poskeyboard.core.model.KeyRole
 import org.junit.Assert.assertEquals
@@ -57,6 +58,27 @@ class QwertyLayoutFactoryTest {
         assertTrue(ids(QwertyConfig(showHideKey = true)).any { it.id == "key_hide" })
         assertFalse(ids(QwertyConfig(showHideKey = false)).any { it.id == "key_hide" })
         assertFalse(ids(QwertyConfig(hiddenKeyIds = setOf("key_x"))).first { it.id == "key_x" }.isVisible)
+    }
+
+    @Test fun `email variant puts at sign and dot com on the letters bottom row`() {
+        val email = QwertyLayoutFactory.create(QwertyConfig(variant = QwertyVariant.EMAIL))
+        val bottom = email.pageOrDefault("alpha").rows.last().keys
+        assertEquals(KeyAction.InsertText("@"), bottom.first { it.id == QwertyLayoutFactory.KEY_AT }.action)
+        assertEquals(KeyAction.InsertText(".com"), bottom.first { it.id == QwertyLayoutFactory.KEY_DOT_COM }.action)
+        assertTrue(bottom.any { it.id == "key_period" })
+        assertFalse(bottom.any { it.id == "key_comma" })
+        assertEquals(3f, bottom.first { it.role == KeyRole.SPACE }.weight)
+    }
+
+    @Test fun `email variant keeps the symbol pages unchanged`() {
+        val email = QwertyLayoutFactory.create(QwertyConfig(variant = QwertyVariant.EMAIL))
+        assertEquals(layout.pageOrDefault("symbols_primary"), email.pageOrDefault("symbols_primary"))
+        assertTrue(email.pageOrDefault("symbols_primary").rows.last().keys.any { it.id == "key_comma" })
+    }
+
+    @Test fun `text variant has no email keys`() {
+        val keys = layout.pageOrDefault("alpha").rows.flatMap { it.keys }
+        assertFalse(keys.any { it.id == QwertyLayoutFactory.KEY_AT || it.id == QwertyLayoutFactory.KEY_DOT_COM })
     }
 
     @Test fun `custom layout provider overrides default`() {

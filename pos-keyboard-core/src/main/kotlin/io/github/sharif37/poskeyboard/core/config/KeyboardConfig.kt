@@ -120,6 +120,17 @@ public fun interface QwertyLayoutProvider {
 }
 
 /**
+ * Content-specific variant of the QWERTY letters page.
+ */
+public enum class QwertyVariant {
+    /** General text: the bottom row has `,` and `.` next to Space. */
+    TEXT,
+
+    /** Email addresses: the bottom row has `@`, `.` and `.com` next to a narrower Space. */
+    EMAIL
+}
+
+/**
  * Configuration for [io.github.sharif37.poskeyboard.core.model.KeyboardType.QWERTY].
  */
 public data class QwertyConfig(
@@ -134,7 +145,14 @@ public data class QwertyConfig(
     /** Ids of keys that are hidden (replaced by an invisible spacer). */
     public val hiddenKeyIds: Set<String> = emptySet(),
     /** Optional custom [QwertyLayoutProvider]; the English default is used when `null`. */
-    public val layoutProvider: QwertyLayoutProvider? = null
+    public val layoutProvider: QwertyLayoutProvider? = null,
+    /** Bottom-row variant of the letters page (text or email). */
+    public val variant: QwertyVariant = QwertyVariant.TEXT,
+    /**
+     * When `true` the submit key inserts a line break instead of submitting, for multi-line fields
+     * such as notes. The submit callback is not invoked and the keyboard stays open.
+     */
+    public val submitInsertsNewline: Boolean = false
 )
 
 /**
