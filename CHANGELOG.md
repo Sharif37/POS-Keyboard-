@@ -6,6 +6,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-22
+
 ### Added
 - `PosKeyboardDefaults.gboardLightTheme()` / `gboardDarkTheme()` (plus their color, dimension, shape and typography parts) for a Gboard-like look.
 - `PosKeyboardHost(dismissOnBack = true)`: while the keyboard is visible, Back hides it and clears focus before any
