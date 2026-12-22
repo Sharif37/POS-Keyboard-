@@ -239,7 +239,9 @@ class PosKeyboardDismissTest {
         openKeyboard("f")
         val host = rule.onNodeWithTag("host").getBoundsInRoot()
         val pad = rule.onNodeWithTag(KEYBOARD_TAG).getBoundsInRoot()
-        assertTrue("numpad width ${pad.width}", abs((pad.width - 360.dp).value) < 1f)
+        // 360dp, or the whole host on a screen narrower than that.
+        val expectedWidth = minOf(360.dp, host.width)
+        assertTrue("numpad width ${pad.width}, expected $expectedWidth", abs((pad.width - expectedWidth).value) < 1f)
         assertTrue("numpad right ${pad.right} host right ${host.right}", abs((pad.right - host.right).value) < 1f)
 
         rule.onNodeWithTag("g").performClick()
@@ -253,10 +255,11 @@ class PosKeyboardDismissTest {
         rule.setContent {
             PosKeyboardHost(
                 controller = PosKeyboardController(),
-                modifier = Modifier.size(900.dp, 500.dp).testTag("host"),
+                // 400dp tall fits the smallest CI phone screen; a 0.5 cap is 200dp.
+                modifier = Modifier.fillMaxWidth().height(400.dp).testTag("host"),
                 presentationMode = KeyboardPresentationMode.BottomAnchored(
                     animateVisibility = false,
-                    maxHeightFraction = 0.4f
+                    maxHeightFraction = 0.5f
                 )
             ) {
                 PosKeyboardField(rememberTextFieldState(), KeyboardType.QWERTY, Modifier.testTag("f"))
@@ -264,7 +267,13 @@ class PosKeyboardDismissTest {
         }
         openKeyboard()
 
+        val host = rule.onNodeWithTag("host").getBoundsInRoot()
         val kb = rule.onNodeWithTag(KEYBOARD_TAG).getBoundsInRoot()
-        assertTrue("keyboard height ${kb.height}", kb.height.value <= 200f + 1f)
+        val cap = host.height * 0.5f
+        val density = rule.activity.resources.displayMetrics.density
+        assertTrue(
+            "keyboard height ${kb.height}, cap $cap (host ${host.height}, density $density)",
+            kb.height.value <= cap.value + 1f
+        )
     }
 }

@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 package io.github.sharif37.poskeyboard.compose.ui
 
+import android.os.Build
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.expandVertically
@@ -17,6 +18,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicText
@@ -31,6 +33,9 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.focus.focusTarget
 import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.isOutOfBounds
 import androidx.compose.ui.input.pointer.pointerInput
@@ -149,31 +154,54 @@ public fun PosKeyboardHost(
                 )
             }
             val focusManager = LocalFocusManager.current
-            val dismiss = {
+            val focusSink = remember { FocusRequester() }
+            val dismiss: () -> Unit = {
                 controller.hide()
-                focusManager.clearFocus(force = true)
+                if (PARKS_FOCUS_ON_DISMISS) {
+                    focusSink.requestFocus()
+                } else {
+                    focusManager.clearFocus(force = true)
+                }
             }
             val contentModifier = Modifier.dismissKeyboardOnOutsideTap(dismissOnOutsideTap, controller, dismiss)
+            val hostedContent: @Composable () -> Unit = {
+                FocusSink(focusSink)
+                content()
+            }
             when (presentationMode) {
                 is KeyboardPresentationMode.BottomAnchored ->
-                    BottomHost(modifier, controller, presentationMode, contentModifier, content, keyboard)
+                    BottomHost(modifier, controller, presentationMode, contentModifier, hostedContent, keyboard)
 
                 is KeyboardPresentationMode.Floating ->
-                    FloatingHost(modifier, controller, presentationMode, contentModifier, content, keyboard)
+                    FloatingHost(modifier, controller, presentationMode, contentModifier, hostedContent, keyboard)
 
                 KeyboardPresentationMode.Inline -> Column(modifier) {
-                    Box(Modifier.fillMaxWidth().then(contentModifier)) { content() }
+                    Box(Modifier.fillMaxWidth().then(contentModifier)) { hostedContent() }
                     if (controller.isVisible) keyboard(Modifier.testTag(KEYBOARD_TAG), Dp.Unspecified)
                 }
 
                 is KeyboardPresentationMode.FullScreen ->
-                    FullScreenHost(modifier, controller, presentationMode, theme, content, keyboard)
+                    FullScreenHost(modifier, controller, presentationMode, theme, hostedContent, keyboard)
             }
             // Composed after the content and only while visible, so it registers last and runs first.
             if (dismissOnBack && controller.isVisible) {
                 BackHandler { dismiss() }
             }
         }
+    }
+}
+
+/**
+ * Before Android 9, `clearFocus()` hands focus straight back to the first focusable view (the text
+ * field just dismissed), which would reopen the keyboard. There the host parks focus on [FocusSink].
+ */
+private val PARKS_FOCUS_ON_DISMISS: Boolean = Build.VERSION.SDK_INT < Build.VERSION_CODES.P
+
+/** Invisible focus target the host moves focus to on dismiss where [PARKS_FOCUS_ON_DISMISS] applies. */
+@Composable
+private fun FocusSink(requester: FocusRequester) {
+    if (PARKS_FOCUS_ON_DISMISS) {
+        Box(Modifier.size(0.dp).focusRequester(requester).focusTarget())
     }
 }
 

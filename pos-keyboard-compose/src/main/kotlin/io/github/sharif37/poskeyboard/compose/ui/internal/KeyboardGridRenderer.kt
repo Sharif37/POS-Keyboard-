@@ -17,6 +17,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.isSpecified
@@ -28,6 +29,7 @@ import io.github.sharif37.poskeyboard.core.model.KeyDefinition
 import io.github.sharif37.poskeyboard.core.model.KeyRole
 import io.github.sharif37.poskeyboard.core.model.KeyboardPage
 import io.github.sharif37.poskeyboard.core.state.ShiftState
+import kotlin.math.floor
 
 @Composable
 internal fun KeyboardGridRenderer(
@@ -61,7 +63,10 @@ internal fun KeyboardGridRenderer(
         defaultRowHeight
     }
 
-    val rowHeight = cappedRowHeight(resolvedRowHeight, page.rows.size, theme, maxKeyboardHeight)
+    val capped = cappedRowHeight(resolvedRowHeight, page.rows.size, theme, maxKeyboardHeight)
+    val density = LocalDensity.current
+    // A capped row is rounded down to whole pixels so the rows never add up to more than the cap.
+    val rowHeight = if (capped != resolvedRowHeight) with(density) { floor(capped.toPx()).toDp() } else resolvedRowHeight
 
     val widthConstraintModifier = if (maxKeyboardWidth.isSpecified) {
         Modifier.widthIn(max = maxKeyboardWidth)
