@@ -6,6 +6,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [0.3.1] - 2026-12-23
+
+### Fixed
+- The keyboard stayed open when its focused field left the screen (for example its sheet or dialog closed). Compose
+  clears focus before the field is disposed, so the field never detached; it now detaches and the keyboard hides.
+
 ## [0.3.0] - 2026-12-23
 
 ### Added
