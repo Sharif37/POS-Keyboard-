@@ -6,6 +6,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [0.2.1] - 2026-12-23
+
+### Fixed
+- `pos-keyboard-compose` consumer ProGuard rules used a `//` comment, which R8 rejects (`Expected char '-'`), so every app that minified with the library failed its release build. The file now uses `#`.
+
 ## [0.2.0] - 2026-12-22
 
 ### Added
