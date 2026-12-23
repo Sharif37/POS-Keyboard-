@@ -66,6 +66,8 @@ class PosKeyboardFieldRemovedTest {
 
     @Test
     fun removingTheFocusedFieldHidesTheKeyboard() {
+        // One field only: before API 28 Android moves focus to the next focusable view, which would reopen the keyboard.
+        second.value = false
         setContent()
         rule.onNodeWithTag("first").performClick()
         rule.onNodeWithTag(KEYBOARD_TAG).assertIsDisplayed()
