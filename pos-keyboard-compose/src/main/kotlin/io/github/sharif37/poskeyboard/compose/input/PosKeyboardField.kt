@@ -343,11 +343,13 @@ private fun keyboardTargetNode(
     val systemKeyboard = LocalSoftwareKeyboardController.current
     var focused by remember { mutableStateOf(false) }
     DisposableEffect(resolved, target, focused) {
-        if (focused) {
+        // Read once: when a focused field leaves composition, focus is cleared before onDispose runs.
+        val attached = focused
+        if (attached) {
             resolved.attachTarget(target)
             if (!target.useSystemKeyboard) systemKeyboard?.hide()
         }
-        onDispose { if (focused) resolved.detachTarget(target) }
+        onDispose { if (attached) resolved.detachTarget(target) }
     }
     return Modifier
         .hardwareInputBridge(
