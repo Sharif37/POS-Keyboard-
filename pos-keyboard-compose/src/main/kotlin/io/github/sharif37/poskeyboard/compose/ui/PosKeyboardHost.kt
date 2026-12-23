@@ -24,6 +24,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -39,6 +40,8 @@ import androidx.compose.ui.focus.focusTarget
 import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.isOutOfBounds
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.boundsInWindow
+import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalFocusManager
@@ -142,9 +145,10 @@ public fun PosKeyboardHost(
     ) {
         ControllerSoftKeyboardGuard(controller) {
             val keyboard: KeyboardSlot = { m, maxHeight ->
+                DisposableEffect(controller) { onDispose { controller.keyboardBounds = null } }
                 PosKeyboard(
                     type = controller.currentType,
-                    modifier = m,
+                    modifier = m.onGloballyPositioned { controller.keyboardBounds = it.boundsInWindow() },
                     controller = controller,
                     theme = theme,
                     keyboardHeight = keyboardHeight,

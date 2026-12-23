@@ -10,6 +10,7 @@ import androidx.compose.runtime.saveable.listSaver
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.staticCompositionLocalOf
+import androidx.compose.ui.geometry.Rect
 import io.github.sharif37.poskeyboard.compose.ui.internal.toPosKeyEvent
 import io.github.sharif37.poskeyboard.core.config.KeyboardConfig
 import io.github.sharif37.poskeyboard.core.event.PosKeyEvent
@@ -63,6 +64,13 @@ public class PosKeyboardController(
     /** The focused target receiving key actions, if any. */
     public var activeTarget: PosKeyboardTarget? by mutableStateOf(null)
         private set
+
+    /**
+     * Where the docked keyboard is drawn, in window coordinates, or `null` while it is not on screen.
+     * Read it through `Modifier.posKeyboardPadding()` to keep content clear of an overlaid keyboard.
+     */
+    public var keyboardBounds: Rect? by mutableStateOf(null)
+        internal set
 
     /** Whether the keyboard is visible. */
     public val isVisible: Boolean get() = _state.value.isVisible

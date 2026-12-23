@@ -6,6 +6,16 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-23
+
+### Added
+- `PosKeyboardController.keyboardBounds`: where the docked keyboard is drawn, in window coordinates, or `null` while it
+  is not on screen.
+- `Modifier.posKeyboardPadding()`: pads an element at the bottom by the part of it that an overlaid keyboard covers
+  (`BottomAnchored(overlayContent = true)`), like `imePadding()` for the system keyboard. Content beside a compact
+  keypad is not padded. Put it on a fixed-size container (for example before `verticalScroll`) so a focused field
+  scrolls above the keyboard, or on a full-height box that centers a dialog card.
+
 ## [0.2.1] - 2026-12-23
 
 ### Fixed

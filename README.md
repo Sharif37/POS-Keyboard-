@@ -47,7 +47,7 @@ Captured from the `sample` app on a Pixel 7 (Android 17). Regenerate them with
 ```kotlin
 // build.gradle.kts
 dependencies {
-    implementation("io.github.sharif37:pos-keyboard-compose:0.2.1")
+    implementation("io.github.sharif37:pos-keyboard-compose:0.3.0")
 }
 ```
 
